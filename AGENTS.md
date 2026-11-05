@@ -44,6 +44,9 @@ same relative paths (`experiments/<dir>/results/...`, `experiments/<dir>/data/..
   *before* submitting jobs. If the push is rejected, `git pull --rebase`; if your id is now taken, take the next one.
 - RUNNING.md row format: `| start | <name>: session label | what | files it will create/edit | job ids | status |`. Mark it done
   (with the ledger id) when you finish. Rows older than 24 h that are not done are flagged by `check_records.py`.
+- On Spartan the project root `/data/gpfs/projects/punim2888/InteractionMEM-TTT` **is** the git checkout, shared by several sessions.
+  Use `git pull --rebase --autostash`; stage only the files you changed (`git add <paths>`, never `git add -A` in a shared
+  checkout), then commit and push right after the report / ledger / record edit, so the other person sees it.
 - Small commits, one experiment or one record change each. Commit message: `<id>: <what>` (e.g. `ovo-79: report + ledger row`).
 - `ledger.csv` conflicts: keep both rows (append-only file), re-run `check_records.py --freeze`. SYNTHESIS/DESIGN conflicts: do not
   auto-merge; rebase, re-read the other person's change, then redo your edit on top.
