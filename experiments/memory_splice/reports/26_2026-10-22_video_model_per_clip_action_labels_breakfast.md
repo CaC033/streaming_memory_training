@@ -1,0 +1,5 @@
+## Video model per-clip action labels, Breakfast (bf_vlmclip.py, results/bfc*_*.json, 2026-10-22)
+Ask 'what is the person doing' per 8 s / 16 s clip (1 fps), group clips by answer text. First prompt contained examples ('crack egg', 'pour milk', 'take cup') that became the top answers (prompt bias); rerun without examples (bfc2_*).
+Without examples, within-video P(same answer | same action) vs P(same answer | different action): 9B 8 s 0.241 / 0.239, 9B 16 s 0.339 / 0.313, Qwen3-VL-8B 8 s 0.258 / 0.217, 16 s 0.313 / 0.268.
+ARI by exact answer 0.071 / 0.263 / 0.092 / 0.200 (per-video ARI averaging inflates trivial baselines when all clips of a video have different actions: 'every clip separate' 0.074 at 8 s, 0.294 at 16 s).
+Answers are generic ('stirring food' for crack/fry/pour oil) or wrong ('cutting vegetables' in a coffee video). Conclusion: 8-9B video models at 1 fps / 320x240 do not give action-level semantic labels on Breakfast; not usable as a segmentation teacher. The model's own summary-token hidden states (pair AUC ~0.69) carry more action information than its text answers.

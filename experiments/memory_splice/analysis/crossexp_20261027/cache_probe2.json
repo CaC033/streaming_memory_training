@@ -1,0 +1,705 @@
+[
+ {
+  "file": "/memory_splice/results/lab/lvb_p0.pt",
+  "size_MB": 2476.761603,
+  "structure": {
+   "list[15] first": {
+    "video": "'uusf1qG_uZ4'",
+    "T": "7985",
+    "chunk_times": {
+     "list[499] first": {
+      "tuple[2] first": "0"
+     }
+    },
+    "F8": {
+     "list[499] first": "tensor(80, 4096) float16"
+    },
+    "evicted": {
+     "list[494] first": "0"
+    },
+    "questions": {
+     "list[18] first": {
+      "uid": "'3166'",
+      "video": "'uusf1qG_uZ4'",
+      "question": "'What is the first exercise the substitute daycare teacher d",
+      "answer": "'D'",
+      "a": "50",
+      "b": "57",
+      "duration": "7985.433333",
+      "qtype": {
+       "list[1] first": "'entity recognition'"
+      },
+      "vtype": "'selfmedia'"
+     }
+    }
+   }
+  },
+  "n_items": 15,
+  "first_keys": [
+   "video",
+   "T",
+   "chunk_times",
+   "F8",
+   "evicted",
+   "questions"
+  ]
+ },
+ {
+  "file": "/memory_splice/results/lab2/lvb_p0.pt",
+  "size_MB": 2229.226435,
+  "structure": {
+   "list[15] first": {
+    "video": "'uusf1qG_uZ4'",
+    "chunk_times": {
+     "list[499] first": {
+      "tuple[2] first": "0"
+     }
+    },
+    "feats": {
+     "list[499] first": "tensor(9, 8, 4096) float16"
+    },
+    "evicted": {
+     "list[494] first": "0"
+    },
+    "questions": {
+     "list[18] first": {
+      "uid": "'3166'",
+      "video": "'uusf1qG_uZ4'",
+      "question": "'What is the first exercise the substitute daycare teacher d",
+      "answer": "'D'",
+      "a": "50",
+      "b": "57",
+      "duration": "7985.433333",
+      "qtype": {
+       "list[1] first": "'entity recognition'"
+      },
+      "vtype": "'selfmedia'"
+     }
+    }
+   }
+  },
+  "n_items": 15,
+  "first_keys": [
+   "video",
+   "chunk_times",
+   "feats",
+   "evicted",
+   "questions"
+  ]
+ },
+ {
+  "file": "/memory_splice/results/lvb_forkcap/ihfjEFGdZdc_mem.pt",
+  "size_MB": 524.568167,
+  "structure": {
+   "video": "'ihfjEFGdZdc'",
+   "other": "'lDlA7cfNk8A'",
+   "mp": "30370",
+   "chunks": "184",
+   "fork_own": {
+    "list[8] first": {
+     "tuple[2] first": "tensor(1, 4, 4001, 256) float16"
+    }
+   },
+   "fork_own_pos": "tensor(4001,) int64",
+   "fork_oth": {
+    "list[8] first": {
+     "tuple[2] first": "tensor(1, 4, 4001, 256) float16"
+    }
+   },
+   "fork_oth_pos": "tensor(4001,) int64",
+   "text_own": {
+    "list[8] first": {
+     "tuple[2] first": "tensor(1, 4, 4001, 256) float16"
+    }
+   },
+   "text_oth": {
+    "list[8] first": {
+     "tuple[2] first": "tensor(1, 4, 4001, 256) float16"
+    }
+   },
+   "text_own_pos": "tensor(4001,) int64",
+   "text_oth_pos": "tensor(4001,) int64",
+   "n_store": {
+    "list[2] first": "2048"
+   },
+   "text_last_pos": {
+    "list[2] first": "30369"
+   }
+  }
+ },
+ {
+  "file": "/memory_splice/results/loc/feat.pt",
+  "size_MB": 1255.879877,
+  "structure": {
+   "uusf1qG_uZ4": {
+    "X": "tensor(494, 8, 4096) float16",
+    "qs": {
+     "list[18] first": {
+      "uid": "'3166'",
+      "ev": {
+       "list[1] first": "3"
+      },
+      "q": "tensor(4, 4096) float16"
+     }
+    }
+   },
+   "KktLi3UifPY": {
+    "X": "tensor(373, 8, 4096) float16",
+    "qs": {
+     "list[11] first": {
+      "uid": "'1167'",
+      "ev": {
+       "list[5] first": "14"
+      },
+      "q": "tensor(4, 4096) float16"
+     }
+    }
+   },
+   "oZEVgDXJwCc": {
+    "X": "tensor(363, 8, 4096) float16",
+    "qs": {
+     "list[15] first": {
+      "uid": "'3523'",
+      "ev": {
+       "list[7] first": "1"
+      },
+      "q": "tensor(4, 4096) float16"
+     }
+    }
+   },
+   "moALQl818ZY": {
+    "X": "tensor(312, 8, 4096) float16",
+    "qs": {
+     "list[17] first": {
+      "uid": "'5253'",
+      "ev": {
+       "list[1] first": "12"
+      },
+      "q": "tensor(4, 4096) float16"
+     }
+    }
+   },
+   "8NHmfpkxTSw": {
+    "X": "tensor(311, 8, 4096) float16",
+    "qs": {
+     "list[11] first": {
+      "uid": "'1851'",
+      "ev": {
+       "list[2] first": "43"
+      },
+      "q": "tensor(4, 4096) float16"
+     }
+    }
+   },
+   "VTCDQYYKA9o": {
+    "X": "tensor(294, 8, 4096) float16",
+    "qs": {
+     "list[7] first": {
+      "uid": "'4083'",
+      "ev": {
+       "list[1] first": "11"
+      },
+      "q": "tensor(4, 4096) float16"
+     }
+    }
+   },
+   "YlQugR7KSKg": {
+    "X": "tensor(245, 8, 4096) float16",
+    "qs": {
+     "list[11] first": {
+      "uid": "'1878'",
+      "ev": {
+       "list[10] first": "0"
+      },
+      "q": "tensor(4, 4096) float16"
+     }
+    }
+   },
+   "20lTg3yUrO4": {
+    "X": "tensor(224, 8, 4096) float16",
+    "qs": {
+     "list[17] first": {
+      "uid": "'5157'",
+      "ev": {
+       "list[3] first": "0"
+      },
+      "q": "tensor(4, 4096) float16"
+     }
+    }
+   },
+   "vaL_vSdZKZo": {
+    "X": "tensor(212, 8, 4096) float16",
+    "qs": {
+     "list[17] first": {
+      "uid": "'1611'",
+      "ev": {
+       "list[2] first": "22"
+      },
+      "q": "tensor(4, 4096) float16"
+     }
+    }
+   },
+   "cXDT44zT8JY": {
+    "X": "tensor(166, 8, 4096) float16",
+    "qs": {
+     "list[10] first": {
+      "uid": "'4039'",
+      "ev": {
+       "list[153] first": "13"
+      },
+      "q": "tensor(4, 4096) float16"
+     }
+    }
+   },
+   "o-gLbgpzCc8": {
+    "X": "tensor(166, 8, 4096) float16",
+    "qs": {
+     "list[14] first": {
+      "uid": "'2392'",
+      "ev": {
+       "list[166] first": "0"
+      },
+      "q": "tensor(4, 4096) float16"
+     }
+    }
+   },
+   "JTa_Ue2MSwc": {
+    "X": "tensor(148, 8, 4096) float16",
+    "qs": {
+     "list[23] first": {
+      "uid": "'5127'",
+      "ev": {
+       "list[1] first": "0"
+      },
+      "q": "tensor(4, 4096) float16"
+     }
+    }
+   },
+   "AeEYQ62t8hA": {
+    "X": "tensor(145, 8, 4096) float16",
+    "qs": {
+     "list[12] first": {
+      "uid": "'4771'",
+      "ev": {
+       "list[2] first": "1"
+      },
+      "q": "tensor(4, 4096) float16"
+     }
+    }
+   },
+   "jp2M1hIEtsk": {
+    "X": "tensor(128, 8, 4096) float16",
+    "qs": {
+     "list[16] first": {
+      "uid": "'3462'",
+      "ev": {
+       "list[2] first": "3"
+      },
+      "q": "tensor(4, 4096) float16"
+     }
+    }
+   },
+   "...": "76 keys total; e.g. k2FIFQIYBvA, xECIRjlxM3U, vZV2WCKMsKs, T1yhBv1ytzw, 8QdE--Y-x7U"
+  }
+ },
+ {
+  "file": "/memory_splice/results/kvres/dump_3141532836_2_240.pt",
+  "size_MB": 117.804487,
+  "structure": {
+   "qid": "'3141532836_2'",
+   "d": "240",
+   "score": "tensor(14345,) float32",
+   "chid": "tensor(14345,) int64",
+   "uid": "tensor(14345,) int64",
+   "layers": {
+    "7": {
+     "k": "tensor(14345, 4, 256) float16",
+     "v": "tensor(14345, 4, 256) float16"
+    },
+    "23": {
+     "k": "tensor(14345, 4, 256) float16",
+     "v": "tensor(14345, 4, 256) float16"
+    }
+   }
+  }
+ },
+ {
+  "file": "/memory_splice/results/cdata/cWEnogdsW78.pt",
+  "size_MB": 442.149224,
+  "structure": {
+   "video": "'cWEnogdsW78'",
+   "chunks": {
+    "list[112] first": "0"
+   },
+   "n_chunks": "117",
+   "layers": {
+    "3": {
+     "K": "tensor(4, 8098, 256) bfloat16",
+     "V": "tensor(4, 8098, 256) bfloat16",
+     "Q": "tensor(16, 1342, 256) bfloat16",
+     "O": "tensor(16, 1342, 256) bfloat16",
+     "L": "tensor(16, 1342) float32",
+     "n_question_q": "406"
+    },
+    "7": {
+     "K": "tensor(4, 8098, 256) bfloat16",
+     "V": "tensor(4, 8098, 256) bfloat16",
+     "Q": "tensor(16, 1342, 256) bfloat16",
+     "O": "tensor(16, 1342, 256) bfloat16",
+     "L": "tensor(16, 1342) float32",
+     "n_question_q": "406"
+    },
+    "11": {
+     "K": "tensor(4, 8098, 256) bfloat16",
+     "V": "tensor(4, 8098, 256) bfloat16",
+     "Q": "tensor(16, 1342, 256) bfloat16",
+     "O": "tensor(16, 1342, 256) bfloat16",
+     "L": "tensor(16, 1342) float32",
+     "n_question_q": "406"
+    },
+    "15": {
+     "K": "tensor(4, 8098, 256) bfloat16",
+     "V": "tensor(4, 8098, 256) bfloat16",
+     "Q": "tensor(16, 1342, 256) bfloat16",
+     "O": "tensor(16, 1342, 256) bfloat16",
+     "L": "tensor(16, 1342) float32",
+     "n_question_q": "406"
+    },
+    "19": {
+     "K": "tensor(4, 8098, 256) bfloat16",
+     "V": "tensor(4, 8098, 256) bfloat16",
+     "Q": "tensor(16, 1342, 256) bfloat16",
+     "O": "tensor(16, 1342, 256) bfloat16",
+     "L": "tensor(16, 1342) float32",
+     "n_question_q": "406"
+    },
+    "23": {
+     "K": "tensor(4, 8098, 256) bfloat16",
+     "V": "tensor(4, 8098, 256) bfloat16",
+     "Q": "tensor(16, 1342, 256) bfloat16",
+     "O": "tensor(16, 1342, 256) bfloat16",
+     "L": "tensor(16, 1342) float32",
+     "n_question_q": "406"
+    },
+    "27": {
+     "K": "tensor(4, 8098, 256) bfloat16",
+     "V": "tensor(4, 8098, 256) bfloat16",
+     "Q": "tensor(16, 1342, 256) bfloat16",
+     "O": "tensor(16, 1342, 256) bfloat16",
+     "L": "tensor(16, 1342) float32",
+     "n_question_q": "406"
+    },
+    "31": {
+     "K": "tensor(4, 8098, 256) bfloat16",
+     "V": "tensor(4, 8098, 256) bfloat16",
+     "Q": "tensor(16, 1342, 256) bfloat16",
+     "O": "tensor(16, 1342, 256) bfloat16",
+     "L": "tensor(16, 1342) float32",
+     "n_question_q": "406"
+    }
+   },
+   "chunk_id": "tensor(8098,) int64",
+   "grp_fixed": "tensor(8098,) int64",
+   "grp_sem": "tensor(8098,) int64",
+   "count_fixed": "tensor(14,) int64",
+   "count_sem": "tensor(2,) int64",
+   "n_members": "80981"
+  }
+ },
+ {
+  "file": "/memory_splice/results/lvb_route3/p0.jsonl",
+  "row_fields": {
+   "uid": "'1734'",
+   "video": "'-WnyRMZqV1U'",
+   "answer": "'C'",
+   "a": "59",
+   "b": "59",
+   "duration": "5616.243967",
+   "qtype": {
+    "list[1] first": "'entity recognition'"
+   },
+   "res": [
+    "full KV",
+    "window + 4096 tokens by full-context question attention, per layer",
+    "window + 4096 tokens by old bound (window-context question, all tokens, shared)"
+   ],
+   "diag": {
+    "evidence tokens": "712",
+    "evidence share of chosen 4096, full-context": "0.0381",
+    "evidence share of chosen 4096, old bound": "0.0264",
+    "evidence recall of chosen 4096, full-context": "0.2191",
+    "evidence share of chosen 8192, full-context": "0.0266",
+    "evidence share of chosen 8192, old bound": "0.0216",
+    "evidence recall of chosen 8192, full-context": "0.3064"
+   },
+   "ev_chunks": "1",
+   "ev_evicted": "1",
+   "kind": "'q'"
+  }
+ },
+ {
+  "file": "/memory_splice/results/lvb_textstream/p0.jsonl",
+  "row_fields": {
+   "uid": "'1734'",
+   "video": "'-WnyRMZqV1U'",
+   "answer": "'C'",
+   "a": "59",
+   "b": "59",
+   "qtype": {
+    "list[1] first": "'entity recognition'"
+   },
+   "duration": "5616.243967",
+   "res": [
+    "text stream alone, other video",
+    "text stream alone, own",
+    "visual + store"
+   ],
+   "kind": "'q'"
+  }
+ },
+ {
+  "file": "/memory_splice/results/lvb_capevid/p0.jsonl",
+  "row_fields": {
+   "uid": "'1734'",
+   "video": "'-WnyRMZqV1U'",
+   "answer": "'C'",
+   "a": "59",
+   "b": "59",
+   "qtype": {
+    "list[1] first": "'entity recognition'"
+   },
+   "duration": "5616.243967",
+   "n_ev": "1",
+   "n_ev_evicted": "1",
+   "n_ev_whole": "1",
+   "ev_truncated": "False",
+   "ev_tokens": "67",
+   "rnd_tokens": "86",
+   "store_tokens": {
+    "frag": "2048",
+    "ev": "2048",
+    "rnd": "2048"
+   },
+   "n_rnd_whole": "1",
+   "ev_whole_ids": {
+    "list[1] first": "3"
+   },
+   "rnd_ids": {
+    "list[1] first": "268"
+   },
+   "ev_in_frag": "19",
+   "ev_in_window": "list[0]",
+   "res": [
+    "caption KV, evidence captions whole",
+    "caption KV, random non-evidence captions whole",
+    "caption KV, token fragments"
+   ],
+   "kind": "'q'"
+  }
+ },
+ {
+  "file": "/memory_splice/results/lvb_boost/p0.jsonl",
+  "row_fields": {
+   "uid": "'1734'",
+   "video": "'-WnyRMZqV1U'",
+   "answer": "'C'",
+   "kind": "'q'",
+   "res": [
+    "grp alpha 1",
+    "grp evidence only",
+    "grp evidence x1024"
+   ],
+   "res_mass": {
+    "grp alpha 1": {
+     "evidence": "7e-05",
+     "random": "0.0004"
+    },
+    "grp evidence x4": {
+     "evidence": "0.00029",
+     "random": "0.0004"
+    },
+    "grp evidence x16": {
+     "evidence": "0.0023",
+     "random": "0.00043"
+    },
+    "grp evidence x64": {
+     "evidence": "0.01093",
+     "random": "0.00043"
+    },
+    "grp evidence x256": {
+     "evidence": "0.02327",
+     "random": "0.00041"
+    },
+    "grp evidence x1024": {
+     "evidence": "0.03376",
+     "random": "0.00044"
+    },
+    "grp random x16": {
+     "evidence": "7e-05",
+     "random": "0.00609"
+    },
+    "grp random x256": {
+     "evidence": "6e-05",
+     "random": "0.05605"
+    },
+    "grp random x1024": {
+     "evidence": "4e-05",
+     "random": "0.11932"
+    },
+    "tok alpha 1": {
+     "evidence": "1e-05",
+     "random": "0.00014"
+    },
+    "tok evidence x4": {
+     "evidence": "2e-05",
+     "random": "0.00014"
+    },
+    "tok evidence x16": {
+     "evidence": "8e-05",
+     "random": "0.00014"
+    },
+    "tok evidence x64": {
+     "evidence": "0.00032",
+     "random": "0.00014"
+    },
+    "tok evidence x256": {
+     "evidence": "0.00123",
+     "random": "0.00014"
+    },
+    "...": "18 keys total; e.g. tok evidence x1024, tok random x16, tok random x256, tok random x1024"
+   },
+   "grp_n_store": "21872",
+   "grp_n_evidence": "12",
+   "grp_n_random": "12",
+   "tok_n_store": "4096",
+   "tok_n_evidence": "1",
+   "tok_n_random": "1"
+  }
+ },
+ {
+  "file": "/memory_splice/results/lvb_forkread/p0.jsonl",
+  "row_fields": {
+   "uid": "'3166'",
+   "video": "'uusf1qG_uZ4'",
+   "answer": "'D'",
+   "qtype": {
+    "list[1] first": "'entity recognition'"
+   },
+   "res": [
+    "+ fork caption KV",
+    "+ fork caption KV + other-video caption state 0.25 all",
+    "+ fork caption KV + other-video caption state 0.25 high"
+   ],
+   "kind": "'q'"
+  }
+ },
+ {
+  "file": "/memory_splice/results/lvb_unified/fold0.jsonl",
+  "row_fields": {
+   "uid": "'1734'",
+   "video": "'-WnyRMZqV1U'",
+   "fold": "0",
+   "answer": "'C'",
+   "a": "59",
+   "b": "59",
+   "duration": "5616.243967",
+   "qtype": {
+    "list[1] first": "'entity recognition'"
+   },
+   "res": [
+    "base, grouped representatives + count 1024",
+    "base, grouped representatives + count 2048",
+    "base, grouped representatives + count 4096"
+   ],
+   "n_entries": {
+    "None_0_1": "0",
+    "tok_1024_0": "1024",
+    "grp_1024_1": "7020",
+    "tok_2048_0": "2048",
+    "grp_2048_1": "12666",
+    "tok_4096_0": "4096",
+    "grp_4096_1": "21872",
+    "tok_8192_0": "8192",
+    "grp_8192_1": "37189",
+    "grp_4096_0": "4096",
+    "grp_other_4096_1": "18766"
+   },
+   "kind": "'q'"
+  }
+ },
+ {
+  "file": "/memory_splice/results/lvb_evonly/p0.jsonl",
+  "row_fields": {
+   "uid": "'1734'",
+   "video": "'-WnyRMZqV1U'",
+   "answer": "'C'",
+   "a": "59",
+   "b": "59",
+   "duration": "5616.243967",
+   "qtype": {
+    "list[1] first": "'entity recognition'"
+   },
+   "res": [
+    "evidence only, 1 fps, 320x240",
+    "evidence only, 2 fps, 448x336",
+    "question only"
+   ],
+   "ntok": {
+    "ev1": "514",
+    "ev2": "1559"
+   },
+   "sec": "33.4"
+  }
+ },
+ {
+  "file": "/memory_splice/results/lvb_capcheck/p0.jsonl",
+  "row_fields": {
+   "uid": "'1734'",
+   "video": "'-WnyRMZqV1U'",
+   "answer": "'C'",
+   "a": "59.0",
+   "b": "59.0",
+   "n_chunks": "1",
+   "span_secs": {
+    "list[2] first": "59"
+   },
+   "union_secs": {
+    "list[2] first": "48"
+   },
+   "n_frames": "2",
+   "n_frames_union": "16",
+   "qtype": {
+    "list[1] first": "'entity recognition'"
+   },
+   "res": [
+    "evidence clip as video",
+    "per-chunk captions",
+    "question only"
+   ],
+   "text": {
+    "union caption (covered chunks, not cut)": "'The video begins with a woman in a white dress standing on ",
+    "span caption (evidence only), same budget": "'In this clip from a longer video, a man in a red suit is se",
+    "span caption (evidence only), 80 tokens": "'In this clip from a longer video, a man in a red suit is se"
+   },
+   "gen": {
+    "union caption (covered chunks, not cut)": {
+     "list[2] first": "53"
+    },
+    "span caption (evidence only), same budget": {
+     "list[2] first": "80"
+    },
+    "span caption (evidence only), 80 tokens": {
+     "list[2] first": "80"
+    }
+   },
+   "tokens": {
+    "per_chunk": "50",
+    "union caption (covered chunks, not cut)": "50",
+    "span caption (evidence only), same budget": "80",
+    "span caption (evidence only), 80 tokens": "80"
+   },
+   "sec": "42.3",
+   "kind": "'q'"
+  }
+ }
+]

@@ -1,0 +1,7 @@
+[{"name": "fixed time, 4 units", "rule": "time", "K": 4},
+ {"name": "oracle boundaries (true content switches), 4 units", "rule": "oracle_bound", "K": 4},
+ {"name": "fixed time, 8 units", "rule": "time", "K": 8},
+ {"name": "oracle boundaries (true content switches), 8 units", "rule": "oracle_bound", "K": 8},
+ {"name": "semantic, layer 23 centered, merge most similar adjacent pair, 8 units", "rule": "agg_adj", "layer": 23, "center": true, "K": 8},
+ {"name": "semantic, layer 23 centered, join previous unit if similarity > 0.2, 8 units", "rule": "adj_thr", "layer": 23, "tau": 0.2, "center": true, "K": 8},
+ {"name": "oracle: each evidence visit in its own unit, rest by time, 8 units", "rule": "oracle_visit", "K": 8}]

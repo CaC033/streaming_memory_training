@@ -1,0 +1,898 @@
+id,video,task,grp
+2,qAIRFyR6NyQ,entity recognition,right
+8,qAIRFyR6NyQ,entity recognition,lost
+10,qAIRFyR6NyQ,reasoning,right
+15,qAIRFyR6NyQ,key information retrieval,right
+17,qAIRFyR6NyQ,key information retrieval,right
+19,qAIRFyR6NyQ,event understanding,right
+21,qAIRFyR6NyQ,key information retrieval,right
+22,qAIRFyR6NyQ,event understanding,lost
+25,qAIRFyR6NyQ,event understanding,lost
+26,Za2Z_JRxCuk,key information retrieval,right
+35,Za2Z_JRxCuk,event understanding,lost
+36,Za2Z_JRxCuk,event understanding,lost
+41,Za2Z_JRxCuk,event understanding,right
+44,Za2Z_JRxCuk,entity recognition,right
+45,Za2Z_JRxCuk,entity recognition,right
+46,Za2Z_JRxCuk,event understanding,right
+50,Za2Z_JRxCuk,reasoning,right
+55,Cm73ma6Ibcs,key information retrieval,right
+56,Cm73ma6Ibcs,event understanding,right
+61,Cm73ma6Ibcs,summarization,right
+62,Cm73ma6Ibcs,event understanding,right
+67,Cm73ma6Ibcs,entity recognition,lost
+68,Cm73ma6Ibcs,event understanding,right
+75,Cm73ma6Ibcs,entity recognition,right
+78,Cm73ma6Ibcs,reasoning,right
+79,Cm73ma6Ibcs,event understanding,right
+80,Cm73ma6Ibcs,event understanding,right
+115,q01CUy_gwdU,summarization,lost
+117,q01CUy_gwdU,event understanding,right
+121,q01CUy_gwdU,event understanding,right
+125,q01CUy_gwdU,entity recognition,right
+127,q01CUy_gwdU,event understanding,right
+128,q01CUy_gwdU,entity recognition,lost
+130,q01CUy_gwdU,event understanding,right
+132,q01CUy_gwdU,event understanding,right
+133,q01CUy_gwdU,summarization,lost
+136,q01CUy_gwdU,event understanding,right
+137,q01CUy_gwdU,event understanding,right
+200,28CIeC8cZks,entity recognition,right
+202,28CIeC8cZks,entity recognition,right
+203,28CIeC8cZks,reasoning,right
+213,28CIeC8cZks,temporal grounding,right
+214,28CIeC8cZks,event understanding,right
+218,28CIeC8cZks,entity recognition,right
+219,28CIeC8cZks,temporal grounding,right
+221,28CIeC8cZks,event understanding,lost
+250,TJR1oYDDTwg,key information retrieval,right
+254,TJR1oYDDTwg,entity recognition,right
+255,TJR1oYDDTwg,reasoning,right
+258,TJR1oYDDTwg,entity recognition,right
+259,TJR1oYDDTwg,entity recognition,right
+268,TJR1oYDDTwg,event understanding,lost
+273,TJR1oYDDTwg,entity recognition,right
+277,TJR1oYDDTwg,event understanding,lost
+278,TJR1oYDDTwg,reasoning,right
+279,TJR1oYDDTwg,entity recognition,right
+281,qYMnM5blZIE,event understanding,lost
+284,qYMnM5blZIE,event understanding,lost
+286,qYMnM5blZIE,entity recognition,right
+288,qYMnM5blZIE,entity recognition,right
+292,qYMnM5blZIE,event understanding,lost
+297,qYMnM5blZIE,event understanding,lost
+301,qYMnM5blZIE,event understanding,lost
+302,qYMnM5blZIE,event understanding,right
+305,qYMnM5blZIE,entity recognition,right
+307,qYMnM5blZIE,entity recognition,lost
+308,qYMnM5blZIE,key information retrieval,right
+341,gXnhqF0TqqI,event understanding,right
+343,gXnhqF0TqqI,event understanding,right
+346,gXnhqF0TqqI,entity recognition,right
+349,gXnhqF0TqqI,event understanding,right
+357,gXnhqF0TqqI,event understanding,right
+359,gXnhqF0TqqI,event understanding,right
+407,HfEVEGf1A8Q,reasoning,lost
+410,HfEVEGf1A8Q,reasoning,right
+416,HfEVEGf1A8Q,entity recognition,right
+421,HfEVEGf1A8Q,key information retrieval,right
+477,SRq0weUKskM,event understanding,right
+478,SRq0weUKskM,reasoning,right
+479,SRq0weUKskM,entity recognition,right
+480,SRq0weUKskM,entity recognition,right
+484,SRq0weUKskM,entity recognition,right
+487,SRq0weUKskM,entity recognition,right
+490,SRq0weUKskM,event understanding,lost
+493,SRq0weUKskM,entity recognition,right
+499,SRq0weUKskM,entity recognition,right
+503,2sriHX3PbXw,entity recognition,right
+506,2sriHX3PbXw,entity recognition,right
+508,2sriHX3PbXw,event understanding,right
+513,2sriHX3PbXw,event understanding,right
+516,2sriHX3PbXw,entity recognition,right
+529,2sriHX3PbXw,reasoning,right
+531,2sriHX3PbXw,key information retrieval,right
+532,2sriHX3PbXw,entity recognition,lost
+534,81SbCR6p3Z0,event understanding,lost
+538,81SbCR6p3Z0,event understanding,right
+540,81SbCR6p3Z0,entity recognition,right
+542,81SbCR6p3Z0,reasoning,lost
+550,81SbCR6p3Z0,entity recognition,right
+554,81SbCR6p3Z0,entity recognition,lost
+556,81SbCR6p3Z0,reasoning,right
+560,81SbCR6p3Z0,event understanding,right
+561,81SbCR6p3Z0,entity recognition,right
+594,S8vPx-u9p_A,event understanding,right
+595,S8vPx-u9p_A,entity recognition,right
+596,S8vPx-u9p_A,entity recognition,lost
+600,S8vPx-u9p_A,entity recognition,lost
+601,S8vPx-u9p_A,event understanding,right
+602,S8vPx-u9p_A,entity recognition,right
+603,S8vPx-u9p_A,entity recognition,right
+609,S8vPx-u9p_A,entity recognition,lost
+611,S8vPx-u9p_A,event understanding,right
+612,S8vPx-u9p_A,event understanding,right
+616,S8vPx-u9p_A,entity recognition,right
+617,S8vPx-u9p_A,entity recognition,right
+620,QgWRyDV9Ozs,entity recognition,right
+629,QgWRyDV9Ozs,entity recognition,right
+633,QgWRyDV9Ozs,entity recognition,right
+637,QgWRyDV9Ozs,temporal grounding,right
+638,QgWRyDV9Ozs,temporal grounding,lost
+646,QgWRyDV9Ozs,entity recognition,right
+651,_zrgbA3FMVE,entity recognition,right
+657,_zrgbA3FMVE,event understanding,right
+659,_zrgbA3FMVE,key information retrieval,right
+661,_zrgbA3FMVE,event understanding,right
+665,_zrgbA3FMVE,key information retrieval,right
+666,_zrgbA3FMVE,event understanding,right
+668,_zrgbA3FMVE,entity recognition,lost
+671,_zrgbA3FMVE,temporal grounding,right
+673,_zrgbA3FMVE,entity recognition,right
+727,pXD3txG2bVQ,event understanding,right
+728,pXD3txG2bVQ,event understanding,right
+729,pXD3txG2bVQ,event understanding,lost
+730,pXD3txG2bVQ,event understanding,lost
+735,pXD3txG2bVQ,event understanding,lost
+737,pXD3txG2bVQ,entity recognition,right
+743,pXD3txG2bVQ,event understanding,right
+746,pXD3txG2bVQ,reasoning,right
+747,pXD3txG2bVQ,event understanding,right
+750,pXD3txG2bVQ,event understanding,right
+752,pXD3txG2bVQ,entity recognition,right
+753,pXD3txG2bVQ,event understanding,right
+760,RjDrZkBwzho,reasoning,right
+771,RjDrZkBwzho,event understanding,lost
+772,RjDrZkBwzho,entity recognition,lost
+778,RjDrZkBwzho,entity recognition,right
+779,RjDrZkBwzho,event understanding,right
+780,RjDrZkBwzho,temporal grounding,right
+783,RjDrZkBwzho,event understanding,right
+784,RjDrZkBwzho,entity recognition,right
+797,XNtNNplAwiI,event understanding,right
+803,XNtNNplAwiI,entity recognition,lost
+806,XNtNNplAwiI,event understanding,right
+808,XNtNNplAwiI,event understanding,right
+810,XNtNNplAwiI,event understanding,right
+812,XNtNNplAwiI,event understanding,right
+813,XNtNNplAwiI,event understanding,lost
+842,TiQBTesZUJQ,entity recognition,right
+843,TiQBTesZUJQ,reasoning,right
+848,TiQBTesZUJQ,event understanding,right
+850,TiQBTesZUJQ,entity recognition,right
+851,TiQBTesZUJQ,event understanding,right
+854,TiQBTesZUJQ,entity recognition,right
+856,TiQBTesZUJQ,entity recognition,right
+860,TiQBTesZUJQ,entity recognition,lost
+869,TiQBTesZUJQ,reasoning,right
+899,5dZ_lvDgevk,event understanding,right
+900,5dZ_lvDgevk,key information retrieval,lost
+903,5dZ_lvDgevk,reasoning,right
+911,5dZ_lvDgevk,entity recognition,right
+913,5dZ_lvDgevk,key information retrieval,right
+914,5dZ_lvDgevk,event understanding,lost
+917,5dZ_lvDgevk,entity recognition,right
+918,5dZ_lvDgevk,event understanding,right
+977,GcRKREorGSc,entity recognition,lost
+978,GcRKREorGSc,entity recognition,lost
+984,GcRKREorGSc,entity recognition,right
+985,GcRKREorGSc,entity recognition,right
+999,GcRKREorGSc,event understanding,lost
+1000,GcRKREorGSc,event understanding,lost
+1055,xi6r3hZe5Tg,event understanding,right
+1070,xi6r3hZe5Tg,entity recognition,right
+1071,xi6r3hZe5Tg,reasoning,lost
+1077,xi6r3hZe5Tg,entity recognition,lost
+1079,xi6r3hZe5Tg,entity recognition,right
+1082,xi6r3hZe5Tg,entity recognition,right
+1083,xi6r3hZe5Tg,entity recognition,lost
+1090,EpMLAQbSYAw,key information retrieval,right
+1092,EpMLAQbSYAw,entity recognition,right
+1097,EpMLAQbSYAw,entity recognition,lost
+1098,EpMLAQbSYAw,entity recognition,right
+1102,EpMLAQbSYAw,entity recognition,lost
+1106,EpMLAQbSYAw,entity recognition,right
+1107,EpMLAQbSYAw,event understanding,right
+1108,EpMLAQbSYAw,entity recognition,right
+1112,Z4HGQL_McDQ,entity recognition,right
+1114,Z4HGQL_McDQ,event understanding,lost
+1115,Z4HGQL_McDQ,event understanding,right
+1117,Z4HGQL_McDQ,entity recognition,lost
+1118,Z4HGQL_McDQ,event understanding,right
+1120,Z4HGQL_McDQ,entity recognition,right
+1122,Z4HGQL_McDQ,entity recognition,lost
+1126,Z4HGQL_McDQ,event understanding,right
+1128,Z4HGQL_McDQ,entity recognition,lost
+1129,Z4HGQL_McDQ,event understanding,right
+1132,Z4HGQL_McDQ,key information retrieval,right
+1134,Z4HGQL_McDQ,entity recognition,right
+1135,Z4HGQL_McDQ,entity recognition,right
+1136,Z4HGQL_McDQ,summarization,right
+1167,KktLi3UifPY,reasoning,right
+1170,KktLi3UifPY,key information retrieval,lost
+1174,KktLi3UifPY,key information retrieval,right
+1177,KktLi3UifPY,event understanding,right
+1184,KktLi3UifPY,summarization,right
+1187,KktLi3UifPY,event understanding,right
+1192,KktLi3UifPY,reasoning,right
+1194,KktLi3UifPY,key information retrieval,right
+1225,aJI8XTa_DII,entity recognition,right
+1229,aJI8XTa_DII,entity recognition,right
+1231,aJI8XTa_DII,event understanding,right
+1232,aJI8XTa_DII,entity recognition,right
+1233,aJI8XTa_DII,entity recognition,right
+1234,aJI8XTa_DII,entity recognition,lost
+1241,aJI8XTa_DII,entity recognition,right
+1246,aJI8XTa_DII,event understanding,right
+1247,aJI8XTa_DII,key information retrieval,lost
+1248,aJI8XTa_DII,event understanding,right
+1249,aJI8XTa_DII,entity recognition,right
+1316,wNCPgIVz15c,event understanding,right
+1319,wNCPgIVz15c,entity recognition,right
+1320,wNCPgIVz15c,entity recognition,right
+1323,wNCPgIVz15c,entity recognition,right
+1330,wNCPgIVz15c,event understanding,right
+1333,wNCPgIVz15c,entity recognition,lost
+1337,wNCPgIVz15c,reasoning,right
+1338,wNCPgIVz15c,event understanding,right
+1339,wNCPgIVz15c,entity recognition,right
+1341,uW9mcG0rdLY,summarization,right
+1342,uW9mcG0rdLY,reasoning,right
+1344,uW9mcG0rdLY,event understanding,lost
+1348,uW9mcG0rdLY,reasoning,right
+1352,uW9mcG0rdLY,temporal grounding,right
+1353,uW9mcG0rdLY,event understanding,lost
+1354,uW9mcG0rdLY,reasoning,right
+1360,uW9mcG0rdLY,reasoning,right
+1417,TZ0j6kr4ZJ0,reasoning,right
+1418,TZ0j6kr4ZJ0,reasoning,right
+1419,TZ0j6kr4ZJ0,entity recognition,right
+1420,TZ0j6kr4ZJ0,entity recognition,lost
+1426,TZ0j6kr4ZJ0,event understanding,right
+1428,TZ0j6kr4ZJ0,reasoning,right
+1429,TZ0j6kr4ZJ0,entity recognition,right
+1432,TZ0j6kr4ZJ0,event understanding,right
+1433,TZ0j6kr4ZJ0,entity recognition,right
+1434,TZ0j6kr4ZJ0,event understanding,right
+1436,TZ0j6kr4ZJ0,key information retrieval,right
+1437,TZ0j6kr4ZJ0,entity recognition,lost
+1558,IsdbCjlZ5cQ,entity recognition,right
+1564,IsdbCjlZ5cQ,reasoning,right
+1569,IsdbCjlZ5cQ,entity recognition,right
+1575,IsdbCjlZ5cQ,event understanding,right
+1581,ihfjEFGdZdc,key information retrieval,right
+1583,ihfjEFGdZdc,entity recognition,right
+1586,ihfjEFGdZdc,temporal grounding,right
+1588,ihfjEFGdZdc,event understanding,lost
+1591,ihfjEFGdZdc,entity recognition,right
+1593,ihfjEFGdZdc,reasoning,right
+1595,ihfjEFGdZdc,entity recognition,right
+1598,ihfjEFGdZdc,event understanding,right
+1599,ihfjEFGdZdc,key information retrieval,right
+1600,ihfjEFGdZdc,entity recognition,right
+1603,ihfjEFGdZdc,entity recognition,right
+1611,vaL_vSdZKZo,entity recognition,right
+1612,vaL_vSdZKZo,event understanding,lost
+1622,vaL_vSdZKZo,entity recognition,right
+1630,vaL_vSdZKZo,entity recognition,right
+1632,vaL_vSdZKZo,key information retrieval,lost
+1636,vaL_vSdZKZo,event understanding,right
+1663,t-RtDI2RWQs,entity recognition,right
+1664,t-RtDI2RWQs,event understanding,right
+1665,t-RtDI2RWQs,key information retrieval,right
+1666,t-RtDI2RWQs,key information retrieval,lost
+1673,t-RtDI2RWQs,event understanding,right
+1676,t-RtDI2RWQs,entity recognition,right
+1678,t-RtDI2RWQs,key information retrieval,right
+1679,t-RtDI2RWQs,event understanding,right
+1681,t-RtDI2RWQs,entity recognition,right
+1682,t-RtDI2RWQs,temporal grounding,right
+1687,t-RtDI2RWQs,reasoning,right
+1690,t-RtDI2RWQs,entity recognition,lost
+1696,t-RtDI2RWQs,event understanding,right
+1697,t-RtDI2RWQs,event understanding,lost
+1698,t-RtDI2RWQs,event understanding,right
+1699,t-RtDI2RWQs,event understanding,lost
+1735,-WnyRMZqV1U,reasoning,right
+1738,-WnyRMZqV1U,entity recognition,right
+1744,-WnyRMZqV1U,event understanding,right
+1749,-WnyRMZqV1U,event understanding,right
+1750,-WnyRMZqV1U,summarization,right
+1756,-WnyRMZqV1U,event understanding,right
+1758,-WnyRMZqV1U,key information retrieval,right
+1819,7HjNIPIgUg4,key information retrieval,right
+1823,7HjNIPIgUg4,entity recognition,right
+1828,7HjNIPIgUg4,event understanding,right
+1830,7HjNIPIgUg4,event understanding,lost
+1835,7HjNIPIgUg4,event understanding,right
+1838,7HjNIPIgUg4,reasoning,right
+1840,7HjNIPIgUg4,entity recognition,lost
+1841,7HjNIPIgUg4,key information retrieval,right
+1842,7HjNIPIgUg4,entity recognition,right
+1846,7HjNIPIgUg4,event understanding,right
+1851,8NHmfpkxTSw,entity recognition,right
+1853,8NHmfpkxTSw,entity recognition,right
+1860,8NHmfpkxTSw,entity recognition,right
+1861,8NHmfpkxTSw,key information retrieval,right
+1886,YlQugR7KSKg,entity recognition,right
+1904,YlQugR7KSKg,entity recognition,lost
+1909,lDlA7cfNk8A,entity recognition,right
+1913,lDlA7cfNk8A,entity recognition,right
+1915,lDlA7cfNk8A,entity recognition,right
+1921,lDlA7cfNk8A,event understanding,lost
+1922,lDlA7cfNk8A,event understanding,lost
+1923,lDlA7cfNk8A,event understanding,lost
+1928,lDlA7cfNk8A,entity recognition,right
+1929,lDlA7cfNk8A,key information retrieval,right
+1932,lDlA7cfNk8A,entity recognition,right
+1934,lDlA7cfNk8A,entity recognition,right
+1937,lDlA7cfNk8A,entity recognition,right
+1938,8QdE--Y-x7U,entity recognition,right
+1944,8QdE--Y-x7U,event understanding,right
+1945,8QdE--Y-x7U,entity recognition,right
+1948,8QdE--Y-x7U,entity recognition,right
+1957,8QdE--Y-x7U,entity recognition,right
+1959,8QdE--Y-x7U,event understanding,right
+1962,8QdE--Y-x7U,temporal grounding,right
+2064,f8DKD78BrQA,event understanding,right
+2065,f8DKD78BrQA,key information retrieval,right
+2067,f8DKD78BrQA,entity recognition,right
+2071,f8DKD78BrQA,key information retrieval,right
+2072,f8DKD78BrQA,event understanding,right
+2076,f8DKD78BrQA,reasoning,lost
+2079,f8DKD78BrQA,key information retrieval,right
+2083,f8DKD78BrQA,key information retrieval,lost
+2092,f8DKD78BrQA,event understanding,right
+2093,FaV0tIaWWEg,event understanding,right
+2096,FaV0tIaWWEg,key information retrieval,right
+2097,FaV0tIaWWEg,entity recognition,right
+2099,FaV0tIaWWEg,entity recognition,right
+2112,FaV0tIaWWEg,entity recognition,lost
+2113,FaV0tIaWWEg,key information retrieval,right
+2117,FaV0tIaWWEg,entity recognition,right
+2118,FaV0tIaWWEg,temporal grounding,lost
+2119,FaV0tIaWWEg,key information retrieval,right
+2120,FaV0tIaWWEg,entity recognition,lost
+2122,FaV0tIaWWEg,temporal grounding,lost
+2153,rk24OUu_kJQ,event understanding,right
+2157,rk24OUu_kJQ,entity recognition,right
+2160,rk24OUu_kJQ,event understanding,lost
+2179,rk24OUu_kJQ,entity recognition,right
+2243,16Z-XQh9jhk,entity recognition,right
+2244,16Z-XQh9jhk,entity recognition,right
+2245,16Z-XQh9jhk,event understanding,right
+2248,16Z-XQh9jhk,entity recognition,right
+2250,16Z-XQh9jhk,entity recognition,right
+2251,16Z-XQh9jhk,entity recognition,right
+2262,16Z-XQh9jhk,entity recognition,right
+2265,16Z-XQh9jhk,entity recognition,right
+2267,16Z-XQh9jhk,entity recognition,right
+2270,16Z-XQh9jhk,event understanding,right
+2271,16Z-XQh9jhk,reasoning,right
+2273,16Z-XQh9jhk,summarization,right
+2274,idZkam9zqAs,event understanding,right
+2282,idZkam9zqAs,entity recognition,right
+2283,idZkam9zqAs,entity recognition,right
+2284,idZkam9zqAs,entity recognition,right
+2286,idZkam9zqAs,event understanding,right
+2290,idZkam9zqAs,entity recognition,right
+2292,idZkam9zqAs,entity recognition,right
+2293,idZkam9zqAs,key information retrieval,right
+2296,idZkam9zqAs,key information retrieval,right
+2362,xECIRjlxM3U,event understanding,lost
+2367,xECIRjlxM3U,temporal grounding,right
+2370,xECIRjlxM3U,entity recognition,right
+2375,xECIRjlxM3U,event understanding,right
+2376,xECIRjlxM3U,event understanding,lost
+2378,xECIRjlxM3U,temporal grounding,lost
+2379,xECIRjlxM3U,event understanding,right
+2380,xECIRjlxM3U,event understanding,right
+2381,xECIRjlxM3U,key information retrieval,right
+2387,xECIRjlxM3U,event understanding,right
+2390,xECIRjlxM3U,event understanding,right
+2391,xECIRjlxM3U,event understanding,right
+2392,o-gLbgpzCc8,event understanding,right
+2393,o-gLbgpzCc8,entity recognition,right
+2395,o-gLbgpzCc8,entity recognition,right
+2396,o-gLbgpzCc8,entity recognition,right
+2407,o-gLbgpzCc8,entity recognition,right
+2417,o-gLbgpzCc8,event understanding,right
+2454,QWXlvx1GoTY,temporal grounding,right
+2456,QWXlvx1GoTY,entity recognition,right
+2463,QWXlvx1GoTY,event understanding,right
+2473,QWXlvx1GoTY,entity recognition,lost
+2475,QWXlvx1GoTY,key information retrieval,right
+2479,QB7FoIpx8os,entity recognition,right
+2480,QB7FoIpx8os,key information retrieval,right
+2481,QB7FoIpx8os,entity recognition,right
+2482,QB7FoIpx8os,event understanding,right
+2483,QB7FoIpx8os,reasoning,right
+2487,QB7FoIpx8os,event understanding,right
+2489,QB7FoIpx8os,key information retrieval,lost
+2491,QB7FoIpx8os,entity recognition,right
+2492,QB7FoIpx8os,entity recognition,lost
+2495,QB7FoIpx8os,event understanding,right
+2501,QB7FoIpx8os,event understanding,right
+2502,QB7FoIpx8os,entity recognition,lost
+2561,-hgaSElC3wU,entity recognition,right
+2574,-hgaSElC3wU,event understanding,right
+2580,-hgaSElC3wU,key information retrieval,lost
+2584,KbahC-QCKU8,entity recognition,right
+2593,KbahC-QCKU8,key information retrieval,right
+2597,KbahC-QCKU8,temporal grounding,lost
+2599,KbahC-QCKU8,summarization,lost
+2600,KbahC-QCKU8,event understanding,lost
+2604,KbahC-QCKU8,event understanding,lost
+2605,KbahC-QCKU8,event understanding,right
+2607,KbahC-QCKU8,entity recognition,right
+2642,hROKtPqktO8,event understanding,right
+2646,hROKtPqktO8,entity recognition,right
+2647,hROKtPqktO8,key information retrieval,right
+2651,hROKtPqktO8,entity recognition,right
+2654,hROKtPqktO8,key information retrieval,right
+2658,hROKtPqktO8,summarization,right
+2664,tH_5YbklevQ,event understanding,right
+2665,tH_5YbklevQ,event understanding,right
+2672,tH_5YbklevQ,entity recognition,right
+2673,tH_5YbklevQ,entity recognition,right
+2675,tH_5YbklevQ,reasoning,lost
+2677,tH_5YbklevQ,event understanding,lost
+2678,tH_5YbklevQ,event understanding,right
+2680,tH_5YbklevQ,entity recognition,right
+2684,tH_5YbklevQ,event understanding,right
+2685,tH_5YbklevQ,event understanding,right
+2689,tH_5YbklevQ,reasoning,right
+2692,tH_5YbklevQ,entity recognition,right
+2723,USfvmoalqsw,key information retrieval,right
+2728,USfvmoalqsw,reasoning,right
+2729,USfvmoalqsw,event understanding,right
+2731,USfvmoalqsw,key information retrieval,right
+2736,USfvmoalqsw,event understanding,lost
+2739,USfvmoalqsw,summarization,lost
+2746,USfvmoalqsw,event understanding,right
+2747,USfvmoalqsw,reasoning,right
+2751,USfvmoalqsw,event understanding,lost
+2754,evYm0cELO3I,entity recognition,right
+2762,evYm0cELO3I,summarization,right
+2763,evYm0cELO3I,temporal grounding,right
+2764,evYm0cELO3I,temporal grounding,right
+2766,evYm0cELO3I,entity recognition,right
+2769,evYm0cELO3I,entity recognition,right
+2771,evYm0cELO3I,event understanding,right
+2778,evYm0cELO3I,entity recognition,right
+2780,evYm0cELO3I,key information retrieval,right
+2781,evYm0cELO3I,entity recognition,lost
+2783,RbpKkvlHYTw,key information retrieval,right
+2786,RbpKkvlHYTw,entity recognition,lost
+2788,RbpKkvlHYTw,entity recognition,right
+2790,RbpKkvlHYTw,entity recognition,lost
+2804,RbpKkvlHYTw,key information retrieval,right
+2805,RbpKkvlHYTw,event understanding,right
+2806,RbpKkvlHYTw,entity recognition,right
+2807,RbpKkvlHYTw,reasoning,lost
+2809,RbpKkvlHYTw,key information retrieval,right
+2812,RbpKkvlHYTw,event understanding,right
+2817,Mcggugol2ts,key information retrieval,right
+2819,Mcggugol2ts,event understanding,right
+2821,Mcggugol2ts,event understanding,right
+2822,Mcggugol2ts,entity recognition,lost
+2824,Mcggugol2ts,key information retrieval,right
+2825,Mcggugol2ts,key information retrieval,lost
+2827,Mcggugol2ts,entity recognition,lost
+2828,Mcggugol2ts,entity recognition,right
+2837,Mcggugol2ts,event understanding,lost
+2869,_T2Avd3tFHc,event understanding,right
+2871,_T2Avd3tFHc,event understanding,right
+2873,_T2Avd3tFHc,entity recognition,right
+2877,_T2Avd3tFHc,entity recognition,lost
+2887,_T2Avd3tFHc,entity recognition,right
+2888,_T2Avd3tFHc,event understanding,right
+2890,_T2Avd3tFHc,reasoning,right
+2894,_T2Avd3tFHc,entity recognition,right
+2898,RCAqKnvu_P0,temporal grounding,lost
+2899,RCAqKnvu_P0,key information retrieval,right
+2900,RCAqKnvu_P0,reasoning,right
+2901,RCAqKnvu_P0,temporal grounding,right
+2906,RCAqKnvu_P0,key information retrieval,right
+2908,RCAqKnvu_P0,entity recognition,right
+2912,RCAqKnvu_P0,reasoning,right
+2913,RCAqKnvu_P0,event understanding,lost
+2914,RCAqKnvu_P0,event understanding,lost
+2915,RCAqKnvu_P0,event understanding,lost
+2917,RCAqKnvu_P0,event understanding,right
+2958,JPPMz8fEml0,key information retrieval,right
+2963,JPPMz8fEml0,key information retrieval,right
+2965,JPPMz8fEml0,key information retrieval,right
+2975,JPPMz8fEml0,reasoning,right
+2984,JPPMz8fEml0,event understanding,lost
+2987,JPPMz8fEml0,event understanding,right
+3023,iA_69g87Ilw,entity recognition,right
+3025,iA_69g87Ilw,entity recognition,right
+3027,iA_69g87Ilw,event understanding,right
+3034,iA_69g87Ilw,event understanding,right
+3040,iA_69g87Ilw,entity recognition,right
+3044,iA_69g87Ilw,summarization,right
+3045,iA_69g87Ilw,event understanding,right
+3047,iA_69g87Ilw,key information retrieval,right
+3078,wgBlACG927Y,key information retrieval,right
+3080,wgBlACG927Y,entity recognition,right
+3084,wgBlACG927Y,entity recognition,right
+3093,wgBlACG927Y,event understanding,right
+3094,wgBlACG927Y,entity recognition,right
+3097,wgBlACG927Y,reasoning,right
+3098,wgBlACG927Y,entity recognition,right
+3103,wgBlACG927Y,event understanding,right
+3108,2zkJFv-ro4A,entity recognition,right
+3113,2zkJFv-ro4A,event understanding,right
+3122,2zkJFv-ro4A,entity recognition,right
+3124,2zkJFv-ro4A,event understanding,lost
+3126,2zkJFv-ro4A,event understanding,right
+3128,2zkJFv-ro4A,event understanding,lost
+3166,uusf1qG_uZ4,entity recognition,right
+3177,uusf1qG_uZ4,reasoning,right
+3178,uusf1qG_uZ4,entity recognition,lost
+3180,uusf1qG_uZ4,key information retrieval,lost
+3181,uusf1qG_uZ4,reasoning,right
+3183,uusf1qG_uZ4,key information retrieval,right
+3186,uusf1qG_uZ4,entity recognition,lost
+3221,LLSJrEgOOtw,event understanding,right
+3222,LLSJrEgOOtw,entity recognition,right
+3224,LLSJrEgOOtw,event understanding,right
+3229,LLSJrEgOOtw,summarization,lost
+3235,LLSJrEgOOtw,reasoning,lost
+3237,LLSJrEgOOtw,entity recognition,right
+3238,LLSJrEgOOtw,entity recognition,right
+3305,Va_9Q6ekm60,entity recognition,right
+3308,Va_9Q6ekm60,event understanding,right
+3312,Va_9Q6ekm60,entity recognition,right
+3317,Va_9Q6ekm60,event understanding,right
+3318,Va_9Q6ekm60,event understanding,lost
+3321,Va_9Q6ekm60,event understanding,lost
+3330,Va_9Q6ekm60,entity recognition,right
+3331,Va_9Q6ekm60,entity recognition,right
+3335,O14bbpvy2x0,event understanding,right
+3336,O14bbpvy2x0,event understanding,right
+3339,O14bbpvy2x0,key information retrieval,right
+3341,O14bbpvy2x0,entity recognition,right
+3343,O14bbpvy2x0,entity recognition,lost
+3347,O14bbpvy2x0,entity recognition,right
+3352,O14bbpvy2x0,event understanding,right
+3356,O14bbpvy2x0,event understanding,lost
+3357,O14bbpvy2x0,entity recognition,right
+3358,O14bbpvy2x0,event understanding,right
+3361,O14bbpvy2x0,entity recognition,right
+3363,O14bbpvy2x0,event understanding,right
+3367,O14bbpvy2x0,reasoning,right
+3369,O14bbpvy2x0,temporal grounding,right
+3371,3_upA09AntU,entity recognition,right
+3372,3_upA09AntU,event understanding,right
+3377,3_upA09AntU,key information retrieval,lost
+3380,3_upA09AntU,entity recognition,right
+3389,3_upA09AntU,event understanding,lost
+3390,3_upA09AntU,reasoning,right
+3393,3_upA09AntU,event understanding,right
+3395,3_upA09AntU,reasoning,right
+3399,3_upA09AntU,reasoning,right
+3401,1FsiZgGZU70,reasoning,right
+3404,1FsiZgGZU70,entity recognition,lost
+3409,1FsiZgGZU70,entity recognition,right
+3413,1FsiZgGZU70,reasoning,right
+3416,1FsiZgGZU70,entity recognition,right
+3419,1FsiZgGZU70,entity recognition,right
+3420,1FsiZgGZU70,entity recognition,right
+3421,1FsiZgGZU70,event understanding,lost
+3422,1FsiZgGZU70,reasoning,right
+3428,1FsiZgGZU70,entity recognition,right
+3431,1FsiZgGZU70,event understanding,right
+3432,1FsiZgGZU70,event understanding,right
+3436,gbDR39yIs3Y,entity recognition,right
+3437,gbDR39yIs3Y,event understanding,lost
+3438,gbDR39yIs3Y,entity recognition,right
+3439,gbDR39yIs3Y,reasoning,right
+3442,gbDR39yIs3Y,event understanding,right
+3444,gbDR39yIs3Y,event understanding,right
+3446,gbDR39yIs3Y,entity recognition,right
+3451,gbDR39yIs3Y,reasoning,lost
+3453,gbDR39yIs3Y,event understanding,right
+3457,gbDR39yIs3Y,key information retrieval,right
+3459,gbDR39yIs3Y,event understanding,right
+3463,jp2M1hIEtsk,key information retrieval,right
+3469,jp2M1hIEtsk,reasoning,right
+3472,jp2M1hIEtsk,summarization,right
+3474,jp2M1hIEtsk,reasoning,right
+3476,jp2M1hIEtsk,key information retrieval,right
+3477,jp2M1hIEtsk,entity recognition,lost
+3479,jp2M1hIEtsk,event understanding,right
+3483,jp2M1hIEtsk,event understanding,lost
+3485,jp2M1hIEtsk,key information retrieval,lost
+3488,jp2M1hIEtsk,event understanding,right
+3490,jp2M1hIEtsk,event understanding,right
+3523,oZEVgDXJwCc,temporal grounding,right
+3524,oZEVgDXJwCc,temporal grounding,lost
+3525,oZEVgDXJwCc,event understanding,right
+3528,oZEVgDXJwCc,entity recognition,right
+3529,oZEVgDXJwCc,reasoning,lost
+3530,oZEVgDXJwCc,entity recognition,right
+3533,oZEVgDXJwCc,key information retrieval,right
+3534,oZEVgDXJwCc,entity recognition,right
+3535,oZEVgDXJwCc,reasoning,lost
+3540,oZEVgDXJwCc,key information retrieval,right
+3541,oZEVgDXJwCc,reasoning,right
+3542,oZEVgDXJwCc,event understanding,right
+3543,oZEVgDXJwCc,entity recognition,right
+3544,oZEVgDXJwCc,event understanding,lost
+3628,rSE2YPcv89U,key information retrieval,lost
+3629,rSE2YPcv89U,summarization,right
+3633,rSE2YPcv89U,key information retrieval,right
+3634,rSE2YPcv89U,event understanding,right
+3640,rSE2YPcv89U,key information retrieval,right
+3641,rSE2YPcv89U,key information retrieval,right
+3642,rSE2YPcv89U,reasoning,right
+3646,rSE2YPcv89U,entity recognition,right
+3773,T1yhBv1ytzw,event understanding,right
+3785,T1yhBv1ytzw,entity recognition,right
+3786,T1yhBv1ytzw,entity recognition,right
+3789,T1yhBv1ytzw,event understanding,lost
+3790,T1yhBv1ytzw,key information retrieval,right
+3793,T1yhBv1ytzw,reasoning,lost
+3796,T1yhBv1ytzw,temporal grounding,lost
+3801,T1yhBv1ytzw,event understanding,right
+3802,T1yhBv1ytzw,event understanding,right
+3927,Hf-n1yfd8II,entity recognition,right
+3929,Hf-n1yfd8II,key information retrieval,right
+3932,Hf-n1yfd8II,key information retrieval,right
+3934,Hf-n1yfd8II,temporal grounding,lost
+3937,Hf-n1yfd8II,entity recognition,right
+3938,Hf-n1yfd8II,reasoning,right
+3944,Hf-n1yfd8II,key information retrieval,right
+3946,Xjf5N9S3jAA,event understanding,right
+3948,Xjf5N9S3jAA,reasoning,right
+3955,Xjf5N9S3jAA,event understanding,right
+3961,Xjf5N9S3jAA,reasoning,right
+3963,Xjf5N9S3jAA,reasoning,right
+3964,Xjf5N9S3jAA,event understanding,right
+3966,Xjf5N9S3jAA,entity recognition,right
+3968,Xjf5N9S3jAA,entity recognition,lost
+3974,Xjf5N9S3jAA,event understanding,lost
+3977,tKIFQI9cH2c,summarization,right
+3978,tKIFQI9cH2c,event understanding,lost
+3986,tKIFQI9cH2c,reasoning,right
+3990,tKIFQI9cH2c,event understanding,right
+3997,tKIFQI9cH2c,key information retrieval,lost
+3998,tKIFQI9cH2c,event understanding,right
+4004,JlrzSvCsIjE,event understanding,right
+4005,JlrzSvCsIjE,summarization,lost
+4024,JlrzSvCsIjE,summarization,right
+4025,JlrzSvCsIjE,reasoning,right
+4028,JlrzSvCsIjE,entity recognition,right
+4029,JlrzSvCsIjE,event understanding,right
+4039,cXDT44zT8JY,entity recognition,right
+4041,cXDT44zT8JY,entity recognition,right
+4050,cXDT44zT8JY,event understanding,lost
+4054,cXDT44zT8JY,entity recognition,right
+4056,cXDT44zT8JY,entity recognition,right
+4058,cWEnogdsW78,entity recognition,right
+4062,cWEnogdsW78,key information retrieval,right
+4063,cWEnogdsW78,event understanding,right
+4067,cWEnogdsW78,entity recognition,lost
+4075,cWEnogdsW78,event understanding,right
+4081,cWEnogdsW78,reasoning,right
+4083,VTCDQYYKA9o,entity recognition,lost
+4089,VTCDQYYKA9o,entity recognition,right
+4090,VTCDQYYKA9o,event understanding,right
+4104,VTCDQYYKA9o,entity recognition,right
+4107,rp4NKWb7dXk,event understanding,right
+4108,rp4NKWb7dXk,event understanding,right
+4109,rp4NKWb7dXk,event understanding,right
+4110,rp4NKWb7dXk,key information retrieval,right
+4114,rp4NKWb7dXk,event understanding,right
+4120,rp4NKWb7dXk,key information retrieval,right
+4121,rp4NKWb7dXk,event understanding,right
+4125,rp4NKWb7dXk,key information retrieval,right
+4126,rp4NKWb7dXk,key information retrieval,right
+4128,rp4NKWb7dXk,entity recognition,lost
+4129,rp4NKWb7dXk,entity recognition,lost
+4132,rp4NKWb7dXk,entity recognition,right
+4134,rp4NKWb7dXk,key information retrieval,right
+4135,rp4NKWb7dXk,event understanding,lost
+4146,Aiem1w_TvaA,event understanding,lost
+4155,Aiem1w_TvaA,key information retrieval,right
+4158,Aiem1w_TvaA,summarization,right
+4161,Aiem1w_TvaA,reasoning,lost
+4166,Aiem1w_TvaA,key information retrieval,right
+4172,KLIa2UaE2KE,entity recognition,right
+4177,KLIa2UaE2KE,entity recognition,right
+4182,KLIa2UaE2KE,key information retrieval,lost
+4187,KLIa2UaE2KE,entity recognition,right
+4189,KLIa2UaE2KE,entity recognition,right
+4192,Z86xysw5Ncc,event understanding,right
+4193,Z86xysw5Ncc,key information retrieval,right
+4197,Z86xysw5Ncc,key information retrieval,right
+4199,Z86xysw5Ncc,key information retrieval,right
+4200,Z86xysw5Ncc,event understanding,right
+4201,Z86xysw5Ncc,event understanding,lost
+4202,Z86xysw5Ncc,key information retrieval,right
+4203,Z86xysw5Ncc,key information retrieval,right
+4207,Z86xysw5Ncc,key information retrieval,right
+4212,Z86xysw5Ncc,event understanding,right
+4215,Z86xysw5Ncc,event understanding,right
+4216,Z86xysw5Ncc,event understanding,right
+4221,Z86xysw5Ncc,event understanding,right
+4222,hjoDzK0siaM,key information retrieval,right
+4223,hjoDzK0siaM,key information retrieval,right
+4238,hjoDzK0siaM,event understanding,right
+4239,hjoDzK0siaM,entity recognition,right
+4241,hjoDzK0siaM,event understanding,right
+4242,hjoDzK0siaM,entity recognition,right
+4243,hjoDzK0siaM,event understanding,right
+4246,hjoDzK0siaM,entity recognition,lost
+4301,2LH3JCGkEBU,key information retrieval,right
+4303,2LH3JCGkEBU,key information retrieval,right
+4304,2LH3JCGkEBU,key information retrieval,lost
+4305,2LH3JCGkEBU,event understanding,right
+4312,2LH3JCGkEBU,entity recognition,right
+4319,2LH3JCGkEBU,event understanding,right
+4322,2LH3JCGkEBU,entity recognition,right
+4323,2LH3JCGkEBU,entity recognition,lost
+4324,2LH3JCGkEBU,entity recognition,right
+4329,2LH3JCGkEBU,event understanding,right
+4330,9-gOCOu_KGU,entity recognition,right
+4331,9-gOCOu_KGU,key information retrieval,right
+4332,9-gOCOu_KGU,reasoning,right
+4333,9-gOCOu_KGU,event understanding,lost
+4334,9-gOCOu_KGU,temporal grounding,right
+4339,9-gOCOu_KGU,entity recognition,right
+4343,9-gOCOu_KGU,event understanding,right
+4350,9-gOCOu_KGU,reasoning,right
+4351,9-gOCOu_KGU,reasoning,right
+4352,9-gOCOu_KGU,entity recognition,right
+4358,9-gOCOu_KGU,key information retrieval,right
+4450,CgvJqGxzRfE,event understanding,right
+4452,CgvJqGxzRfE,key information retrieval,right
+4459,CgvJqGxzRfE,entity recognition,right
+4461,CgvJqGxzRfE,entity recognition,right
+4467,CgvJqGxzRfE,entity recognition,right
+4471,CgvJqGxzRfE,entity recognition,lost
+4473,CgvJqGxzRfE,entity recognition,right
+4476,CgvJqGxzRfE,event understanding,right
+4477,CgvJqGxzRfE,entity recognition,right
+4478,CgvJqGxzRfE,entity recognition,right
+4490,EwskdNETNx8,entity recognition,right
+4491,EwskdNETNx8,entity recognition,lost
+4492,EwskdNETNx8,entity recognition,right
+4497,EwskdNETNx8,reasoning,right
+4503,EwskdNETNx8,key information retrieval,right
+4594,9tBsMSDoDqk,key information retrieval,right
+4599,9tBsMSDoDqk,event understanding,right
+4600,9tBsMSDoDqk,key information retrieval,right
+4607,9tBsMSDoDqk,temporal grounding,lost
+4608,9tBsMSDoDqk,summarization,right
+4613,9tBsMSDoDqk,entity recognition,right
+4683,vZV2WCKMsKs,entity recognition,right
+4684,vZV2WCKMsKs,reasoning,lost
+4689,vZV2WCKMsKs,key information retrieval,right
+4691,vZV2WCKMsKs,entity recognition,right
+4692,vZV2WCKMsKs,key information retrieval,right
+4693,vZV2WCKMsKs,entity recognition,right
+4702,vZV2WCKMsKs,event understanding,right
+4703,vZV2WCKMsKs,entity recognition,right
+4706,vZV2WCKMsKs,entity recognition,right
+4707,k2FIFQIYBvA,entity recognition,right
+4708,k2FIFQIYBvA,entity recognition,right
+4714,k2FIFQIYBvA,entity recognition,right
+4721,k2FIFQIYBvA,entity recognition,right
+4722,k2FIFQIYBvA,entity recognition,right
+4724,k2FIFQIYBvA,key information retrieval,right
+4725,k2FIFQIYBvA,entity recognition,right
+4729,k2FIFQIYBvA,entity recognition,right
+4731,k2FIFQIYBvA,entity recognition,right
+4734,k2FIFQIYBvA,event understanding,right
+4735,k2FIFQIYBvA,event understanding,right
+4739,sk00epALZps,event understanding,right
+4741,sk00epALZps,key information retrieval,right
+4742,sk00epALZps,key information retrieval,right
+4745,sk00epALZps,entity recognition,right
+4747,sk00epALZps,reasoning,right
+4748,sk00epALZps,entity recognition,right
+4751,sk00epALZps,entity recognition,right
+4754,sk00epALZps,entity recognition,right
+4757,sk00epALZps,entity recognition,right
+4759,sk00epALZps,entity recognition,right
+4760,sk00epALZps,key information retrieval,right
+4762,sk00epALZps,event understanding,right
+4764,sk00epALZps,event understanding,lost
+4769,sk00epALZps,summarization,lost
+4771,AeEYQ62t8hA,temporal grounding,right
+4777,AeEYQ62t8hA,entity recognition,right
+4783,AeEYQ62t8hA,event understanding,right
+4784,AeEYQ62t8hA,reasoning,lost
+4789,AeEYQ62t8hA,event understanding,right
+4791,AeEYQ62t8hA,event understanding,right
+4792,AeEYQ62t8hA,event understanding,right
+4793,AeEYQ62t8hA,entity recognition,right
+4794,AeEYQ62t8hA,event understanding,right
+4798,AeEYQ62t8hA,entity recognition,right
+4799,AeEYQ62t8hA,temporal grounding,lost
+4833,NzCO0G8AGLU,event understanding,right
+4838,NzCO0G8AGLU,temporal grounding,right
+4840,NzCO0G8AGLU,reasoning,right
+4841,NzCO0G8AGLU,entity recognition,right
+4845,NzCO0G8AGLU,entity recognition,right
+4846,NzCO0G8AGLU,reasoning,right
+4849,NzCO0G8AGLU,event understanding,right
+4853,NzCO0G8AGLU,entity recognition,lost
+4957,W-BnDvXXfOs,key information retrieval,right
+4958,W-BnDvXXfOs,event understanding,right
+4971,W-BnDvXXfOs,event understanding,right
+4975,W-BnDvXXfOs,temporal grounding,right
+4976,W-BnDvXXfOs,entity recognition,right
+4980,W-BnDvXXfOs,event understanding,right
+4982,4LA_tH-VSnQ,entity recognition,right
+4985,4LA_tH-VSnQ,key information retrieval,right
+5002,4LA_tH-VSnQ,reasoning,right
+5003,4LA_tH-VSnQ,reasoning,right
+5005,4LA_tH-VSnQ,reasoning,right
+5044,Vk_Af0htZGU,event understanding,lost
+5052,Vk_Af0htZGU,reasoning,right
+5054,Vk_Af0htZGU,event understanding,right
+5058,Vk_Af0htZGU,reasoning,right
+5061,Vk_Af0htZGU,entity recognition,right
+5063,Vk_Af0htZGU,key information retrieval,right
+5064,vHlSoxg8WHo,temporal grounding,right
+5067,vHlSoxg8WHo,entity recognition,right
+5068,vHlSoxg8WHo,entity recognition,right
+5069,vHlSoxg8WHo,event understanding,right
+5075,vHlSoxg8WHo,temporal grounding,right
+5080,vHlSoxg8WHo,event understanding,lost
+5086,vHlSoxg8WHo,key information retrieval,right
+5087,vHlSoxg8WHo,entity recognition,right
+5088,vHlSoxg8WHo,event understanding,right
+5094,vHlSoxg8WHo,summarization,right
+5095,pe_LddfHAUU,event understanding,right
+5102,pe_LddfHAUU,reasoning,right
+5104,pe_LddfHAUU,entity recognition,lost
+5110,pe_LddfHAUU,key information retrieval,right
+5113,pe_LddfHAUU,event understanding,right
+5114,pe_LddfHAUU,key information retrieval,right
+5116,pe_LddfHAUU,key information retrieval,right
+5118,pe_LddfHAUU,key information retrieval,right
+5120,pe_LddfHAUU,entity recognition,right
+5122,pe_LddfHAUU,entity recognition,lost
+5127,JTa_Ue2MSwc,key information retrieval,right
+5129,JTa_Ue2MSwc,entity recognition,right
+5130,JTa_Ue2MSwc,event understanding,right
+5131,JTa_Ue2MSwc,entity recognition,right
+5132,JTa_Ue2MSwc,event understanding,right
+5134,JTa_Ue2MSwc,event understanding,right
+5135,JTa_Ue2MSwc,key information retrieval,right
+5137,JTa_Ue2MSwc,key information retrieval,right
+5138,JTa_Ue2MSwc,key information retrieval,right
+5139,JTa_Ue2MSwc,event understanding,right
+5140,JTa_Ue2MSwc,key information retrieval,right
+5143,JTa_Ue2MSwc,entity recognition,right
+5145,JTa_Ue2MSwc,key information retrieval,right
+5146,JTa_Ue2MSwc,event understanding,right
+5147,JTa_Ue2MSwc,event understanding,lost
+5149,JTa_Ue2MSwc,key information retrieval,right
+5150,JTa_Ue2MSwc,key information retrieval,right
+5151,JTa_Ue2MSwc,entity recognition,right
+5154,JTa_Ue2MSwc,entity recognition,right
+5155,JTa_Ue2MSwc,event understanding,right
+5157,20lTg3yUrO4,key information retrieval,right
+5161,20lTg3yUrO4,event understanding,right
+5163,20lTg3yUrO4,event understanding,right
+5169,20lTg3yUrO4,entity recognition,right
+5170,20lTg3yUrO4,event understanding,right
+5171,20lTg3yUrO4,event understanding,right
+5172,20lTg3yUrO4,event understanding,right
+5173,20lTg3yUrO4,event understanding,right
+5177,20lTg3yUrO4,event understanding,right
+5180,20lTg3yUrO4,event understanding,right
+5183,20lTg3yUrO4,entity recognition,right
+5185,20lTg3yUrO4,entity recognition,right
+5253,moALQl818ZY,entity recognition,lost
+5260,moALQl818ZY,event understanding,lost
+5262,moALQl818ZY,event understanding,right
+5263,moALQl818ZY,event understanding,right
+5272,moALQl818ZY,entity recognition,right
+5275,moALQl818ZY,key information retrieval,right

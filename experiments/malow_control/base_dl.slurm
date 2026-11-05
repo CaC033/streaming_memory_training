@@ -1,0 +1,22 @@
+#!/bin/bash
+#SBATCH -A punim2888
+#SBATCH -p deeplearn
+#SBATCH --qos=gpgpudeeplearn
+#SBATCH --gres=gpu:1
+#SBATCH -c 8
+#SBATCH --mem=100G
+#SBATCH --time=00:40:00
+#SBATCH -o /data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/malow_control/logs/base_%A_%a.out
+#SBATCH -e /data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/malow_control/logs/base_%A_%a.err
+export NPARTS=8 PART=$SLURM_ARRAY_TASK_ID HISTORY_MODE=orig
+export TRITON_CACHE_DIR=/tmp/$SLURM_JOB_ID/triton MALOW_TRITON_CACHE_ROOT=/tmp/$SLURM_JOB_ID/triton
+export FORCE_QWENVL_VIDEO_READER=decord OMP_NUM_THREADS=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export PYTHONPATH=/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/malow_control/pylib:/data/gpfs/projects/punim2888/InteractionMEM-TTT/third_party/MaLoW/src:/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/lvu_oracle_ecbench/pylib
+OUT=/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/malow_control/results/full/base_last2s/part$PART
+test -f $OUT/rank_0_predictions.jsonl && exit 0; mkdir -p $(dirname $OUT); mkdir $OUT.claim 2>/dev/null || exit 0
+cd /data/gpfs/projects/punim2888/InteractionMEM-TTT/third_party/MaLoW
+/data/gpfs/projects/punim2888/anaconda3/envs/videoGen/bin/python /data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/malow_control/run_control.py --model-id /data/gpfs/projects/punim2888/models/Qwen3.5-9B --output-dir $OUT --batch-size 1 --dtype bfloat16 --device-map auto \
+  --video-fps 1.0 --video-min-pixels 1024 --video-max-pixels 262144 --video-total-pixels 0 --temperature 0 --system-prompt "" \
+  --enable-thinking false --last-2second-1fps --tasks ovo_backward --annotation-root /data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/malow_control/data/ovo-annotations \
+  --video-root /data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/malow_control/data/ovo_chunked_2fps --no-auto-download-videos --max-new-tokens 128 --num-beams 1
+

@@ -1,0 +1,5513 @@
+[
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/ucache",
+  "exists": true,
+  "n_files": 86,
+  "size_GB": 46.940600821,
+  "ext": {
+   ".pt": 76,
+   ".jsonl": 10
+  },
+  "name_patterns": {
+   "pN.jsonl": 10,
+   "KktLiNUifPY.pt": 1,
+   "uWNmcGNrdLY.pt": 1,
+   "NZ-XQhNjhk.pt": 1,
+   "TZNjNkrNZJN.pt": 1,
+   "CmNmaNIbcs.pt": 1,
+   "Vk_AfNhtZGU.pt": 1,
+   "cXDTNzTNJY.pt": 1
+  },
+  "sample_names": [
+   "-WnyRMZqV1U.pt",
+   "-hgaSElC3wU.pt",
+   "16Z-XQh9jhk.pt",
+   "1FsiZgGZU70.pt",
+   "20lTg3yUrO4.pt",
+   "2LH3JCGkEBU.pt"
+  ],
+  "probes": [
+   {
+    "file": "p8.jsonl",
+    "size_MB": 0.001661,
+    "structure": {
+     "video": "'5dZ_lvDgevk'",
+     "kind": "'video'",
+     "chunks": "429",
+     "frames": "6856",
+     "n_evicted": "307389",
+     "n_groups": "150602",
+     "mean_group": "1.7975856894330753",
+     "mean_count_top4096": "6.0",
+     "sec_build": "118.9",
+     "sec_stream": "166.0",
+     "mem_GB": "19.2"
+    }
+   },
+   {
+    "file": "pXD3txG2bVQ.pt",
+    "size_MB": 651.015843,
+    "structure": {
+     "video": "'pXD3txG2bVQ'",
+     "post": "'<|im_end|>\\n<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n'",
+     "mp": "33100",
+     "cache": {
+      "0": {
+       "tuple[2] first": "tensor(1, 32, 128, 128) bfloat16"
+      },
+      "1": {
+       "tuple[2] first": "tensor(1, 32, 128, 128) bfloat16"
+      },
+      "2": {
+       "tuple[2] first": "tensor(1, 32, 128, 128) bfloat16"
+      },
+      "3": {
+       "tuple[2] first": "tensor(1, 4, 3836, 256) bfloat16"
+      },
+      "4": {
+       "tuple[2] first": "tensor(1, 32, 128, 128) bfloat16"
+      },
+      "5": {
+       "tuple[2] first": "tensor(1, 32, 128, 128) bfloat16"
+      },
+      "6": {
+       "tuple[2] first": "tensor(1, 32, 128, 128) bfloat16"
+      },
+      "7": {
+       "tuple[2] first": "tensor(1, 4, 3836, 256) bfloat16"
+      },
+      "8": {
+       "tuple[2] first": "tensor(1, 32, 128, 128) bfloat16"
+      },
+      "9": {
+       "tuple[2] first": "tensor(1, 32, 128, 128) bfloat16"
+      },
+      "10": {
+       "tuple[2] first": "tensor(1, 32, 128, 128) bfloat16"
+      },
+      "11": {
+       "tuple[2] first": "tensor(1, 4, 3836, 256) bfloat16"
+      },
+      "12": {
+       "tuple[2] first": "tensor(1, 32, 128, 128) bfloat16"
+      },
+      "13": {
+       "tuple[2] first": "tensor(1, 32, 128, 128) bfloat16"
+      },
+      "...": "32 keys total; e.g. 14, 15, 16, 17, 18"
+     },
+     "tok": {
+      "K": {
+       "list[8] first": "tensor(4, 7013, 256) float16"
+      },
+      "V": {
+       "list[8] first": "tensor(4, 7013, 256) float16"
+      },
+      "score": "tensor(7013,) float32",
+      "count": "tensor(7013,) int64",
+      "chunk": "tensor(7013,) int64"
+     },
+     "grp": {
+      "K": {
+       "list[8] first": "tensor(4, 8192, 256) float16"
+      },
+      "V": {
+       "list[8] first": "tensor(4, 8192, 256) float16"
+      },
+      "score": "tensor(8192,) float32",
+      "count": "tensor(8192,) int64",
+      "chunk": "tensor(8192,) int64"
+     },
+     "questions": {
+      "list[18] first": {
+       "uid": "'727'",
+       "video": "'pXD3txG2bVQ'",
+       "question": "'What happens after the boy looks very down in the middle of",
+       "answer": "'D'",
+       "a": "199",
+       "b": "234",
+       "duration": "3205.32",
+       "qtype": {
+        "list[1] first": "'event understanding'"
+       },
+       "vtype": "'cartoon'"
+      }
+     },
+     "chunks": "201",
+     "n_evicted": "141405"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/rcache",
+  "exists": true,
+  "n_files": 86,
+  "size_GB": 26.008977622,
+  "ext": {
+   ".pt": 76,
+   ".jsonl": 10
+  },
+  "name_patterns": {
+   "log_N.jsonl": 10,
+   "KktLiNUifPY.pt": 1,
+   "uWNmcGNrdLY.pt": 1,
+   "NZ-XQhNjhk.pt": 1,
+   "TZNjNkrNZJN.pt": 1,
+   "CmNmaNIbcs.pt": 1,
+   "Vk_AfNhtZGU.pt": 1,
+   "cXDTNzTNJY.pt": 1
+  },
+  "sample_names": [
+   "-WnyRMZqV1U.pt",
+   "-hgaSElC3wU.pt",
+   "16Z-XQh9jhk.pt",
+   "1FsiZgGZU70.pt",
+   "20lTg3yUrO4.pt",
+   "2LH3JCGkEBU.pt"
+  ],
+  "probes": [
+   {
+    "file": "log_9.jsonl",
+    "size_MB": 0.000804,
+    "structure": {
+     "video": "'KktLi3UifPY'",
+     "kind": "'video'",
+     "chunks": "379",
+     "coarse_tokens": {
+      "fixed groups": "2703",
+      "segments": "735"
+     }
+    }
+   },
+   {
+    "file": "SRq0weUKskM.pt",
+    "size_MB": 332.661275,
+    "structure": {
+     "video": "'SRq0weUKskM'",
+     "post": "'<|im_end|>\\n<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n'",
+     "mp": "26611",
+     "cache": {
+      "0": {
+       "tuple[2] first": "tensor(1, 32, 128, 128) bfloat16"
+      },
+      "1": {
+       "tuple[2] first": "tensor(1, 32, 128, 128) bfloat16"
+      },
+      "2": {
+       "tuple[2] first": "tensor(1, 32, 128, 128) bfloat16"
+      },
+      "3": {
+       "tuple[2] first": "tensor(1, 4, 4109, 256) bfloat16"
+      },
+      "4": {
+       "tuple[2] first": "tensor(1, 32, 128, 128) bfloat16"
+      },
+      "5": {
+       "tuple[2] first": "tensor(1, 32, 128, 128) bfloat16"
+      },
+      "6": {
+       "tuple[2] first": "tensor(1, 32, 128, 128) bfloat16"
+      },
+      "7": {
+       "tuple[2] first": "tensor(1, 4, 4109, 256) bfloat16"
+      },
+      "8": {
+       "tuple[2] first": "tensor(1, 32, 128, 128) bfloat16"
+      },
+      "9": {
+       "tuple[2] first": "tensor(1, 32, 128, 128) bfloat16"
+      },
+      "10": {
+       "tuple[2] first": "tensor(1, 32, 128, 128) bfloat16"
+      },
+      "11": {
+       "tuple[2] first": "tensor(1, 4, 4109, 256) bfloat16"
+      },
+      "12": {
+       "tuple[2] first": "tensor(1, 32, 128, 128) bfloat16"
+      },
+      "13": {
+       "tuple[2] first": "tensor(1, 32, 128, 128) bfloat16"
+      },
+      "...": "32 keys total; e.g. 14, 15, 16, 17, 18"
+     },
+     "raw": {
+      "list[8] first": {
+       "tuple[2] first": "tensor(1, 4, 4096, 256) bfloat16"
+      }
+     },
+     "coarse": {
+      "list[8] first": {
+       "tuple[2] first": "tensor(1, 4, 1130, 256) bfloat16"
+      }
+     },
+     "questions": {
+      "list[13] first": {
+       "uid": "'477'",
+       "video": "'SRq0weUKskM'",
+       "question": "'What is the type of the video?\\n(A) Cartoon\\n(B) Vlog\\n(C) ",
+       "answer": "'A'",
+       "a": "0",
+       "b": "2586",
+       "duration": "2586.250333",
+       "qtype": {
+        "list[1] first": "'event understanding'"
+       },
+       "vtype": "'cartoon'"
+      }
+     },
+     "chunks": "162"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/cdata",
+  "exists": true,
+  "n_files": 76,
+  "size_GB": 67.708020576,
+  "ext": {
+   ".pt": 76
+  },
+  "name_patterns": {
+   "KktLiNUifPY.pt": 1,
+   "uWNmcGNrdLY.pt": 1,
+   "NZ-XQhNjhk.pt": 1,
+   "TZNjNkrNZJN.pt": 1,
+   "CmNmaNIbcs.pt": 1,
+   "Vk_AfNhtZGU.pt": 1,
+   "cXDTNzTNJY.pt": 1,
+   "pe_LddfHAUU.pt": 1
+  },
+  "sample_names": [
+   "-WnyRMZqV1U.pt",
+   "-hgaSElC3wU.pt",
+   "16Z-XQh9jhk.pt",
+   "1FsiZgGZU70.pt",
+   "20lTg3yUrO4.pt",
+   "2LH3JCGkEBU.pt"
+  ],
+  "probes": [
+   {
+    "file": "cWEnogdsW78.pt",
+    "size_MB": 442.149224,
+    "structure": {
+     "video": "'cWEnogdsW78'",
+     "chunks": {
+      "list[112] first": "0"
+     },
+     "n_chunks": "117",
+     "layers": {
+      "3": {
+       "K": "tensor(4, 8098, 256) bfloat16",
+       "V": "tensor(4, 8098, 256) bfloat16",
+       "Q": "tensor(16, 1342, 256) bfloat16",
+       "O": "tensor(16, 1342, 256) bfloat16",
+       "L": "tensor(16, 1342) float32",
+       "n_question_q": "406"
+      },
+      "7": {
+       "K": "tensor(4, 8098, 256) bfloat16",
+       "V": "tensor(4, 8098, 256) bfloat16",
+       "Q": "tensor(16, 1342, 256) bfloat16",
+       "O": "tensor(16, 1342, 256) bfloat16",
+       "L": "tensor(16, 1342) float32",
+       "n_question_q": "406"
+      },
+      "11": {
+       "K": "tensor(4, 8098, 256) bfloat16",
+       "V": "tensor(4, 8098, 256) bfloat16",
+       "Q": "tensor(16, 1342, 256) bfloat16",
+       "O": "tensor(16, 1342, 256) bfloat16",
+       "L": "tensor(16, 1342) float32",
+       "n_question_q": "406"
+      },
+      "15": {
+       "K": "tensor(4, 8098, 256) bfloat16",
+       "V": "tensor(4, 8098, 256) bfloat16",
+       "Q": "tensor(16, 1342, 256) bfloat16",
+       "O": "tensor(16, 1342, 256) bfloat16",
+       "L": "tensor(16, 1342) float32",
+       "n_question_q": "406"
+      },
+      "19": {
+       "K": "tensor(4, 8098, 256) bfloat16",
+       "V": "tensor(4, 8098, 256) bfloat16",
+       "Q": "tensor(16, 1342, 256) bfloat16",
+       "O": "tensor(16, 1342, 256) bfloat16",
+       "L": "tensor(16, 1342) float32",
+       "n_question_q": "406"
+      },
+      "23": {
+       "K": "tensor(4, 8098, 256) bfloat16",
+       "V": "tensor(4, 8098, 256) bfloat16",
+       "Q": "tensor(16, 1342, 256) bfloat16",
+       "O": "tensor(16, 1342, 256) bfloat16",
+       "L": "tensor(16, 1342) float32",
+       "n_question_q": "406"
+      },
+      "27": {
+       "K": "tensor(4, 8098, 256) bfloat16",
+       "V": "tensor(4, 8098, 256) bfloat16",
+       "Q": "tensor(16, 1342, 256) bfloat16",
+       "O": "tensor(16, 1342, 256) bfloat16",
+       "L": "tensor(16, 1342) float32",
+       "n_question_q": "406"
+      },
+      "31": {
+       "K": "tensor(4, 8098, 256) bfloat16",
+       "V": "tensor(4, 8098, 256) bfloat16",
+       "Q": "tensor(16, 1342, 256) bfloat16",
+       "O": "tensor(16, 1342, 256) bfloat16",
+       "L": "tensor(16, 1342) float32",
+       "n_question_q": "406"
+      }
+     },
+     "chunk_id": "tensor(8098,) int64",
+     "grp_fixed": "tensor(8098,) int64",
+     "grp_sem": "tensor(8098,) int64",
+     "count_fixed": "tensor(14,) int64",
+     "count_sem": "tensor(2,) int64",
+     "n_members": "80981"
+    }
+   },
+   {
+    "file": "Cm73ma6Ibcs.pt",
+    "size_MB": 861.876968,
+    "structure": {
+     "video": "'Cm73ma6Ibcs'",
+     "chunks": {
+      "list[224] first": "0"
+     },
+     "n_chunks": "229",
+     "layers": {
+      "3": {
+       "K": "tensor(4, 16251, 256) bfloat16",
+       "V": "tensor(4, 16251, 256) bfloat16",
+       "Q": "tensor(16, 2500, 256) bfloat16",
+       "O": "tensor(16, 2500, 256) bfloat16",
+       "L": "tensor(16, 2500) float32",
+       "n_question_q": "1344"
+      },
+      "7": {
+       "K": "tensor(4, 16251, 256) bfloat16",
+       "V": "tensor(4, 16251, 256) bfloat16",
+       "Q": "tensor(16, 2500, 256) bfloat16",
+       "O": "tensor(16, 2500, 256) bfloat16",
+       "L": "tensor(16, 2500) float32",
+       "n_question_q": "1344"
+      },
+      "11": {
+       "K": "tensor(4, 16251, 256) bfloat16",
+       "V": "tensor(4, 16251, 256) bfloat16",
+       "Q": "tensor(16, 2500, 256) bfloat16",
+       "O": "tensor(16, 2500, 256) bfloat16",
+       "L": "tensor(16, 2500) float32",
+       "n_question_q": "1344"
+      },
+      "15": {
+       "K": "tensor(4, 16251, 256) bfloat16",
+       "V": "tensor(4, 16251, 256) bfloat16",
+       "Q": "tensor(16, 2500, 256) bfloat16",
+       "O": "tensor(16, 2500, 256) bfloat16",
+       "L": "tensor(16, 2500) float32",
+       "n_question_q": "1344"
+      },
+      "19": {
+       "K": "tensor(4, 16251, 256) bfloat16",
+       "V": "tensor(4, 16251, 256) bfloat16",
+       "Q": "tensor(16, 2500, 256) bfloat16",
+       "O": "tensor(16, 2500, 256) bfloat16",
+       "L": "tensor(16, 2500) float32",
+       "n_question_q": "1344"
+      },
+      "23": {
+       "K": "tensor(4, 16251, 256) bfloat16",
+       "V": "tensor(4, 16251, 256) bfloat16",
+       "Q": "tensor(16, 2500, 256) bfloat16",
+       "O": "tensor(16, 2500, 256) bfloat16",
+       "L": "tensor(16, 2500) float32",
+       "n_question_q": "1344"
+      },
+      "27": {
+       "K": "tensor(4, 16251, 256) bfloat16",
+       "V": "tensor(4, 16251, 256) bfloat16",
+       "Q": "tensor(16, 2500, 256) bfloat16",
+       "O": "tensor(16, 2500, 256) bfloat16",
+       "L": "tensor(16, 2500) float32",
+       "n_question_q": "1344"
+      },
+      "31": {
+       "K": "tensor(4, 16251, 256) bfloat16",
+       "V": "tensor(4, 16251, 256) bfloat16",
+       "Q": "tensor(16, 2500, 256) bfloat16",
+       "O": "tensor(16, 2500, 256) bfloat16",
+       "L": "tensor(16, 2500) float32",
+       "n_question_q": "1344"
+      }
+     },
+     "chunk_id": "tensor(16251,) int64",
+     "grp_fixed": "tensor(16251,) int64",
+     "grp_sem": "tensor(16251,) int64",
+     "count_fixed": "tensor(28,) int64",
+     "count_sem": "tensor(6,) int64",
+     "n_members": "162517"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/lab",
+  "exists": true,
+  "n_files": 23,
+  "size_GB": 40.371821894,
+  "ext": {
+   ".pt": 23
+  },
+  "name_patterns": {
+   "splice_test_pN.pt": 8,
+   "splice_train_pN.pt": 8,
+   "lvb_pN.pt": 5,
+   "qbank.pt": 1,
+   "bf.pt": 1
+  },
+  "sample_names": [
+   "bf.pt",
+   "lvb_p0.pt",
+   "lvb_p1.pt",
+   "lvb_p2.pt",
+   "lvb_p3.pt",
+   "lvb_p4.pt"
+  ],
+  "probes": [
+   {
+    "file": "bf.pt",
+    "size_MB": 1013.242685,
+    "structure": {
+     "vid": {
+      "list[782] first": "'P03_cereals'"
+     },
+     "seg": {
+      "list[782] first": "0"
+     },
+     "cov": {
+      "list[782] first": {
+       "SIL": "29",
+       "take_bowl": "120",
+       "pour_cereals": "90.0"
+      }
+     },
+     "F8": {
+      "list[782] first": "tensor(80, 4096) float16"
+     },
+     "F0": {
+      "list[782] first": "tensor(80, 4096) float16"
+     },
+     "SUM": {
+      "list[782] first": "tensor(4096,) float16"
+     }
+    }
+   },
+   {
+    "file": "splice_test_p5.pt",
+    "size_MB": 1857.690105,
+    "structure": {
+     "list[37] first": {
+      "qid": "'6993049783_1'",
+      "question": "'what did the car do after the man in black walked away from",
+      "type": "'TN'",
+      "ev_chunks": {
+       "list[4] first": "2"
+      },
+      "cov": {
+       "list[38] first": {
+        "2906386126": "1.0"
+       }
+      },
+      "segments": {
+       "list[18] first": {
+        "video": "'2906386126'",
+        "start": "0.0",
+        "end": "42.54",
+        "role": "'filler'"
+       }
+      },
+      "F8": {
+       "list[36] first": "tensor(80, 4096) float16"
+      },
+      "F0": {
+       "list[36] first": "tensor(80, 4096) float16"
+      },
+      "asks": {
+       "240": {
+        "chunk": "20",
+        "evicted": "list[16]"
+       },
+       "480": {
+        "chunk": "35",
+        "evicted": "list[31]"
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/lab2",
+  "exists": true,
+  "n_files": 22,
+  "size_GB": 24.325547573,
+  "ext": {
+   ".pt": 22
+  },
+  "name_patterns": {
+   "splice_train_pN.pt": 10,
+   "splice_test_pN.pt": 6,
+   "lvb_pN.pt": 5,
+   "qbank.pt": 1
+  },
+  "sample_names": [
+   "lvb_p0.pt",
+   "lvb_p1.pt",
+   "lvb_p2.pt",
+   "lvb_p3.pt",
+   "lvb_p4.pt",
+   "qbank.pt"
+  ],
+  "probes": [
+   {
+    "file": "qbank.pt",
+    "size_MB": 541.533558,
+    "structure": {
+     "A famous football star comes to watch the game, who is he?\n(A) Aguero\n(B) Neymar\n(C) Ronaldo\n(D) Messi": "tensor(9, 4096) float16",
+     "After Andy's personal information and introduction, which person is next in the picture?\n(A) BETH\n(B) ABBY\n(C) PUAL\n(D) VIC": "tensor(9, 4096) float16",
+     "After Fisher scores , what does the white team No. 20 do?\n(A) He feels to the ground\n(B) He waves his elbow\n(C) He bows\n(D) He waves": "tensor(9, 4096) float16",
+     "After IBM is 155 and the tennis ball is out of bounds, what do the two people in green shirts at the top of the screen do?\n(A) They both raise the same arm\n(B) They run to pick up the ball\n(C) They do not move\n(D) Each of them raises one arm": "tensor(9, 4096) float16",
+     "After Men 100M round 1 heat 2, who is the first athletes that shows up?\n(A) Usain Bolt\n(B) Jaysuma Saidy Naure\n(C) Anna Rogowska\n(D) Asafa Powellfell": "tensor(9, 4096) float16",
+     "After athlete number 404 finished their performance, what does she do for the audience?\n(A) She blows kisses to the audience\n(B) She punches toward the audience\n(C) She waves to the audience\n(D) She whistles to the audience": "tensor(9, 4096) float16",
+     "After finding a row of switches, which switch does Sheriff Black Cat press?\n(A) Bottom switch\n(B) Red switch\n(C) Yellow switch\n(D) Top switch": "tensor(9, 4096) float16",
+     "After returning to school through the slide, where does the girl with orange hair appear?\n(A) In the vending machine\n(B) In a car\n(C) School toilet\n(D) In the trash can": "tensor(9, 4096) float16",
+     "After the competition, three athletes follow behind the staff. Among them, where is the champion positioned among the three?\n(A) The champion is not among these three people\n(B) Middle\n(C) At the very front\n(D) At the very back": "tensor(9, 4096) float16",
+     "After the game score is 3-5 and the point score is 30-30, what speed does the ball's display on the screen indicate for Venus's shot?\n(A) 138 km/h\n(B) 140 km/h\n(C) 130 km/h\n(D) 183 km/h": "tensor(9, 4096) float16",
+     "After the girl with long black hair presses the wrench on the machine, what picture appears?\n(A) Three apple icons appear\n(B) Three milk carton icons appear\n(C) Three cherry icons appear\n(D) Three ice cream icons appear": "tensor(9, 4096) float16",
+     "After the host let go of the hand of the man in the drab suit, what is the interaction with him and the man with the white beard?\n(A) They shake hands with each other\n(B) They hug together\n(C) They kiss each other\n(D) They cry together": "tensor(9, 4096) float16",
+     "After the king talk to the green Dragon, who embraces the king?\n(A) Prince\n(B) Green dragon\n(C) Queen\n(D) Princess": "tensor(9, 4096) float16",
+     "After the man with the gun threatens the cook, what does the protagonist do?\n(A) The protagonist pushes the table aside and stands up, confronting the man. After a series of quarrels, she kills the man and leaves the restaurant. The chef follows her\n(B) The protagonist pushes the table aside and stands up, confronting the man. After a series of quarrels, she injuries  the man and leaves the restaurant. The chef follows her\n(C) The protagonist pushes the table aside and stands up, taking out her gun and pointing at the man. After a series of quarrels, she kills the man and leaves the restaurant. The chef follows her\n(D) The protagonist pushes the table aside and stands up, taking out her gun and pointing at the man. After a series of quarrels, she kills the man and leaves the restaurant": "tensor(9, 4096) float16",
+     "...": "7303 keys total; e.g. After the opposing team scored an own goal, how does the Liverpool players celebrate?\n(A) They high-five the referee\n(B) They hug each other\n(C) They wave to the crowd\n(D) They do a victory dance, After the performance of TV headgear, what color are the lights in the next scene?\n(A) Blue\n(B) Pink\n(C) Red\n(D) Write, After the performance of three people riding on top of each other, what's the next performance?\n(A) Dance performance\n(B) Nunchaku performance\n(C) Somersault performance\n(D) Kite flying performance, After the press conference started, during the first video played, a yellow square appeared. What is the pattern in this yellow square?\n(A) Lock\n(B) Handbag\n(C) Coffee\n(D) Kettle, After the vlogger sees a dog with an advertisement from the company named Smitten, camera changes to the scene with ___.\n(A) Sea, rocks and mountain\n(B) Sea, beach and mountain\n(C) Sea, beach and trees\n(D) Sea, rocks and trees"
+    }
+   },
+   {
+    "file": "splice_test_p4.pt",
+    "size_MB": 1121.069781,
+    "structure": {
+     "list[50] first": {
+      "qid": "'3819750158_11'",
+      "question": "'how is the boy feeling while playing with the car bumpers?\\",
+      "ev_chunks": {
+       "list[4] first": "4"
+      },
+      "cov": {
+       "list[39] first": {
+        "9598464461": "1.0"
+       }
+      },
+      "feats": {
+       "list[38] first": "tensor(9, 8, 4096) float16"
+      },
+      "asks": {
+       "240": {
+        "chunk": "22",
+        "evicted": "list[18]"
+       },
+       "480": {
+        "chunk": "37",
+        "evicted": "list[33]"
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/lab2_dummy",
+  "exists": true,
+  "n_files": 3,
+  "size_GB": 0.018848561,
+  "ext": {
+   ".pt": 3
+  },
+  "name_patterns": {
+   "scorer_nolabel.pt": 1,
+   "label.pt": 1,
+   "scorer_label.pt": 1
+  },
+  "sample_names": [
+   "label.pt",
+   "scorer_label.pt",
+   "scorer_nolabel.pt"
+  ],
+  "probes": [
+   {
+    "file": "scorer_nolabel.pt",
+    "size_MB": 0.268835,
+    "structure": {
+     "mlp.0.weight": "tensor(256, 258) float32",
+     "mlp.0.bias": "tensor(256,) float32",
+     "mlp.2.weight": "tensor(1, 256) float32",
+     "mlp.2.bias": "tensor(1,) float32"
+    }
+   },
+   {
+    "file": "scorer_label.pt",
+    "size_MB": 1.383697,
+    "structure": {
+     "c.weight": "tensor(64, 4096) float32",
+     "c.bias": "tensor(64,) float32",
+     "mlp.0.weight": "tensor(256, 322) float32",
+     "mlp.0.bias": "tensor(256,) float32",
+     "mlp.2.weight": "tensor(1, 256) float32",
+     "mlp.2.bias": "tensor(1,) float32"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/lab3",
+  "exists": true,
+  "n_files": 10,
+  "size_GB": 12.530234038,
+  "ext": {
+   ".pt": 10
+  },
+  "name_patterns": {
+   "lvbfut_pN.pt": 10
+  },
+  "sample_names": [
+   "lvbfut_p0.pt",
+   "lvbfut_p1.pt",
+   "lvbfut_p2.pt",
+   "lvbfut_p3.pt",
+   "lvbfut_p4.pt",
+   "lvbfut_p5.pt"
+  ],
+  "probes": [
+   {
+    "file": "lvbfut_p9.pt",
+    "size_MB": 1206.878047,
+    "structure": {
+     "list[7] first": {
+      "video": "'KktLi3UifPY'",
+      "feats": {
+       "list[379] first": "tensor(9, 8, 4096) float16"
+      },
+      "scorer": {
+       "0": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "0",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "378"
+       },
+       "1": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "1",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "377"
+       },
+       "2": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "2",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "376"
+       },
+       "3": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "3",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "375"
+       },
+       "4": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "4",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "374"
+       },
+       "5": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "5",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "373"
+       },
+       "6": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "6",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "372"
+       },
+       "7": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "7",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "371"
+       },
+       "8": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "8",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "370"
+       },
+       "9": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "9",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "369"
+       },
+       "10": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "10",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "368"
+       },
+       "11": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "11",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "367"
+       },
+       "12": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "12",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "366"
+       },
+       "13": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "13",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "365"
+       },
+       "...": "379 keys total; e.g. 14, 15, 16, 17, 18"
+      }
+     }
+    }
+   },
+   {
+    "file": "lvbfut_p6.pt",
+    "size_MB": 1280.876739,
+    "structure": {
+     "list[8] first": {
+      "video": "'5dZ_lvDgevk'",
+      "feats": {
+       "list[429] first": "tensor(9, 8, 4096) float16"
+      },
+      "scorer": {
+       "0": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "0",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "428"
+       },
+       "1": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "1",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "427"
+       },
+       "2": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "2",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "426"
+       },
+       "3": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "3",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "425"
+       },
+       "4": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "4",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "424"
+       },
+       "5": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "5",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "423"
+       },
+       "6": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "6",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "422"
+       },
+       "7": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "7",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "421"
+       },
+       "8": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "8",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "420"
+       },
+       "9": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "9",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "419"
+       },
+       "10": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "10",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "418"
+       },
+       "11": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "11",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "417"
+       },
+       "12": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "12",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "416"
+       },
+       "13": {
+        "sel": "tensor(128,) int64",
+        "proj": "tensor(128, 256) float16",
+        "born": "13",
+        "use": "tensor(128,) float32",
+        "use_rank": "tensor(128,) float32",
+        "evicted": "True",
+        "fut_mean": "tensor(128,) float32",
+        "later_chunks": "415"
+       },
+       "...": "429 keys total; e.g. 14, 15, 16, 17, 18"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/lab3_fold0",
+  "exists": true,
+  "n_files": 3,
+  "size_GB": 0.018848817,
+  "ext": {
+   ".pt": 3
+  },
+  "name_patterns": {
+   "scorer_nolabel.pt": 1,
+   "label.pt": 1,
+   "scorer_label.pt": 1
+  },
+  "sample_names": [
+   "label.pt",
+   "scorer_label.pt",
+   "scorer_nolabel.pt"
+  ],
+  "probes": [
+   {
+    "file": "scorer_nolabel.pt",
+    "size_MB": 0.268899,
+    "structure": {
+     "mlp.0.weight": "tensor(256, 258) float32",
+     "mlp.0.bias": "tensor(256,) float32",
+     "mlp.2.weight": "tensor(1, 256) float32",
+     "mlp.2.bias": "tensor(1,) float32"
+    }
+   },
+   {
+    "file": "scorer_label.pt",
+    "size_MB": 1.383761,
+    "structure": {
+     "c.weight": "tensor(64, 4096) float32",
+     "c.bias": "tensor(64,) float32",
+     "mlp.0.weight": "tensor(256, 322) float32",
+     "mlp.0.bias": "tensor(256,) float32",
+     "mlp.2.weight": "tensor(1, 256) float32",
+     "mlp.2.bias": "tensor(1,) float32"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/lab3_fold1",
+  "exists": true,
+  "n_files": 3,
+  "size_GB": 0.018848817,
+  "ext": {
+   ".pt": 3
+  },
+  "name_patterns": {
+   "scorer_nolabel.pt": 1,
+   "label.pt": 1,
+   "scorer_label.pt": 1
+  },
+  "sample_names": [
+   "label.pt",
+   "scorer_label.pt",
+   "scorer_nolabel.pt"
+  ],
+  "probes": [
+   {
+    "file": "scorer_nolabel.pt",
+    "size_MB": 0.268899,
+    "structure": {
+     "mlp.0.weight": "tensor(256, 258) float32",
+     "mlp.0.bias": "tensor(256,) float32",
+     "mlp.2.weight": "tensor(1, 256) float32",
+     "mlp.2.bias": "tensor(1,) float32"
+    }
+   },
+   {
+    "file": "scorer_label.pt",
+    "size_MB": 1.383761,
+    "structure": {
+     "c.weight": "tensor(64, 4096) float32",
+     "c.bias": "tensor(64,) float32",
+     "mlp.0.weight": "tensor(256, 322) float32",
+     "mlp.0.bias": "tensor(256,) float32",
+     "mlp.2.weight": "tensor(1, 256) float32",
+     "mlp.2.bias": "tensor(1,) float32"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/lab_debug",
+  "exists": true,
+  "n_files": 6,
+  "size_GB": 0.053069355,
+  "ext": {
+   ".pt": 3,
+   ".json": 2,
+   ".csv": 1
+  },
+  "name_patterns": {
+   "question_LN.pt": 1,
+   "lvb_retrieval.json": 1,
+   "splice_retrieval.json": 1,
+   "summary.csv": 1,
+   "joint_LN.pt": 1,
+   "temporal+distill_LN.pt": 1
+  },
+  "sample_names": [
+   "joint_L8.pt",
+   "lvb_retrieval.json",
+   "question_L0.pt",
+   "splice_retrieval.json",
+   "summary.csv",
+   "temporal+distill_L8.pt"
+  ],
+  "probes": [
+   {
+    "file": "lvb_retrieval.json",
+    "size_MB": 0.112007,
+    "structure": {
+     "visual mean vs question mean (untrained)|L8": {
+      "list[216] first": {
+       "recall@3": "0.0",
+       "random recall@3": "0.006072874493927126",
+       "recall@10": "0.0",
+       "random recall@10": "0.020242914979757085",
+       "recall@30": "0.0",
+       "random recall@30": "0.06072874493927125",
+       "best evidence rank percentile": "0.17408906882591094",
+       "video": "'uusf1qG_uZ4'"
+      }
+     },
+     "joint|L8": {
+      "list[216] first": {
+       "recall@3": "0.0",
+       "random recall@3": "0.006072874493927126",
+       "recall@10": "0.0",
+       "random recall@10": "0.020242914979757085",
+       "recall@30": "0.0",
+       "random recall@30": "0.06072874493927125",
+       "best evidence rank percentile": "0.06477732793522267",
+       "video": "'uusf1qG_uZ4'"
+      }
+     }
+    }
+   },
+   {
+    "file": "temporal+distill_L8.pt",
+    "size_MB": 10.533293,
+    "structure": {
+     "ce": {
+      "q": "tensor(4, 512) float32",
+      "norm.weight": "tensor(4096,) float32",
+      "norm.bias": "tensor(4096,) float32",
+      "proj.weight": "tensor(512, 4096) float32",
+      "proj.bias": "tensor(512,) float32",
+      "out.weight": "tensor(256, 2048) float32",
+      "out.bias": "tensor(256,) float32"
+     },
+     "qe": "None"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/lab_summary",
+  "exists": true,
+  "n_files": 10,
+  "size_GB": 0.117207426,
+  "ext": {
+   ".pt": 7,
+   ".json": 2,
+   ".csv": 1
+  },
+  "name_patterns": {
+   "joint_LN.pt": 2,
+   "temporal_LN.pt": 2,
+   "question_LN.pt": 2,
+   "lvb_retrieval.json": 1,
+   "splice_retrieval.json": 1,
+   "summary.csv": 1,
+   "temporal+distill_LN.pt": 1
+  },
+  "sample_names": [
+   "joint_L0.pt",
+   "joint_L8.pt",
+   "lvb_retrieval.json",
+   "question_L0.pt",
+   "question_L8.pt",
+   "splice_retrieval.json"
+  ],
+  "probes": [
+   {
+    "file": "splice_retrieval.json",
+    "size_MB": 0.481897,
+    "structure": {
+     "visual mean vs question mean (untrained)|L8": {
+      "list[600] first": {
+       "recall@3": "0.0",
+       "random recall@3": "0.15789473684210525",
+       "recall@10": "0.5",
+       "random recall@10": "0.5263157894736842",
+       "best evidence rank percentile": "0.47368421052631576"
+      }
+     },
+     "question|L8": {
+      "list[600] first": {
+       "recall@3": "0.0",
+       "random recall@3": "0.15789473684210525",
+       "recall@10": "0.5",
+       "random recall@10": "0.5263157894736842",
+       "best evidence rank percentile": "0.3684210526315789"
+      }
+     },
+     "joint|L8": {
+      "list[600] first": {
+       "recall@3": "0.0",
+       "random recall@3": "0.15789473684210525",
+       "recall@10": "0.5",
+       "random recall@10": "0.5263157894736842",
+       "best evidence rank percentile": "0.21052631578947367"
+      }
+     },
+     "question|L0": {
+      "list[600] first": {
+       "recall@3": "0.0",
+       "random recall@3": "0.15789473684210525",
+       "recall@10": "0.5",
+       "random recall@10": "0.5263157894736842",
+       "best evidence rank percentile": "0.21052631578947367"
+      }
+     },
+     "joint|L0": {
+      "list[600] first": {
+       "recall@3": "0.0",
+       "random recall@3": "0.15789473684210525",
+       "recall@10": "0.5",
+       "random recall@10": "0.5263157894736842",
+       "best evidence rank percentile": "0.15789473684210525"
+      }
+     }
+    }
+   },
+   {
+    "file": "temporal+distill_L8.pt",
+    "size_MB": 10.533293,
+    "structure": {
+     "ce": {
+      "q": "tensor(4, 512) float32",
+      "norm.weight": "tensor(4096,) float32",
+      "norm.bias": "tensor(4096,) float32",
+      "proj.weight": "tensor(512, 4096) float32",
+      "proj.bias": "tensor(512,) float32",
+      "out.weight": "tensor(256, 2048) float32",
+      "out.bias": "tensor(256,) float32"
+     },
+     "qe": "None"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/lab2_summary",
+  "exists": true,
+  "n_files": 4,
+  "size_GB": 0.018850396,
+  "ext": {
+   ".pt": 3,
+   ".csv": 1
+  },
+  "name_patterns": {
+   "scorer_nolabel.pt": 1,
+   "summary.csv": 1,
+   "label.pt": 1,
+   "scorer_label.pt": 1
+  },
+  "sample_names": [
+   "label.pt",
+   "scorer_label.pt",
+   "scorer_nolabel.pt",
+   "summary.csv"
+  ],
+  "probes": [
+   {
+    "file": "scorer_nolabel.pt",
+    "size_MB": 0.268899,
+    "structure": {
+     "mlp.0.weight": "tensor(256, 258) float32",
+     "mlp.0.bias": "tensor(256,) float32",
+     "mlp.2.weight": "tensor(1, 256) float32",
+     "mlp.2.bias": "tensor(1,) float32"
+    }
+   },
+   {
+    "file": "scorer_label.pt",
+    "size_MB": 1.383761,
+    "structure": {
+     "c.weight": "tensor(64, 4096) float32",
+     "c.bias": "tensor(64,) float32",
+     "mlp.0.weight": "tensor(256, 322) float32",
+     "mlp.0.bias": "tensor(256,) float32",
+     "mlp.2.weight": "tensor(1, 256) float32",
+     "mlp.2.bias": "tensor(1,) float32"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/kvres",
+  "exists": true,
+  "n_files": 7,
+  "size_GB": 0.643354928,
+  "ext": {
+   ".json": 3,
+   ".pt": 4
+  },
+  "name_patterns": {
+   "dump_N_N_N.pt": 4,
+   "partN.json": 3
+  },
+  "sample_names": [
+   "dump_3141532836_2_240.pt",
+   "dump_3141532836_2_480.pt",
+   "dump_8625406771_2_240.pt",
+   "dump_8625406771_2_480.pt",
+   "part0.json",
+   "part1.json"
+  ],
+  "probes": [
+   {
+    "file": "part1.json",
+    "size_MB": 0.2197,
+    "structure": {
+     "list[39] first": {
+      "qid": "'6160350737_7'",
+      "d": "240",
+      "evicted_tokens": "17225",
+      "units": "8",
+      "per_layer": {
+       "3": {
+        "exact 512": "list[2]",
+        "all bytes as 2-bit tokens (2727)": "list[2]",
+        "all bytes as 4-bit tokens (1637)": "list[2]",
+        "memory 128 + exact 384": "list[2]",
+        "memory 128 only": "list[2]",
+        "memory 128 + 2-bit plain tokens": "list[2]",
+        "memory 128 + 2-bit residual tokens": "list[2]",
+        "2-bit residual tokens without memory tokens": "list[2]",
+        "  (count of 2-bit tokens with memory)": "list[2]",
+        "memory 128 + 4-bit plain tokens": "list[2]",
+        "memory 128 + 4-bit residual tokens": "list[2]",
+        "4-bit residual tokens without memory tokens": "list[2]",
+        "  (count of 4-bit tokens with memory)": "list[2]"
+       },
+       "7": {
+        "exact 512": "list[2]",
+        "all bytes as 2-bit tokens (2727)": "list[2]",
+        "all bytes as 4-bit tokens (1637)": "list[2]",
+        "memory 128 + exact 384": "list[2]",
+        "memory 128 only": "list[2]",
+        "memory 128 + 2-bit plain tokens": "list[2]",
+        "memory 128 + 2-bit residual tokens": "list[2]",
+        "2-bit residual tokens without memory tokens": "list[2]",
+        "  (count of 2-bit tokens with memory)": "list[2]",
+        "memory 128 + 4-bit plain tokens": "list[2]",
+        "memory 128 + 4-bit residual tokens": "list[2]",
+        "4-bit residual tokens without memory tokens": "list[2]",
+        "  (count of 4-bit tokens with memory)": "list[2]"
+       },
+       "11": {
+        "exact 512": "list[2]",
+        "all bytes as 2-bit tokens (2727)": "list[2]",
+        "all bytes as 4-bit tokens (1637)": "list[2]",
+        "memory 128 + exact 384": "list[2]",
+        "memory 128 only": "list[2]",
+        "memory 128 + 2-bit plain tokens": "list[2]",
+        "memory 128 + 2-bit residual tokens": "list[2]",
+        "2-bit residual tokens without memory tokens": "list[2]",
+        "  (count of 2-bit tokens with memory)": "list[2]",
+        "memory 128 + 4-bit plain tokens": "list[2]",
+        "memory 128 + 4-bit residual tokens": "list[2]",
+        "4-bit residual tokens without memory tokens": "list[2]",
+        "  (count of 4-bit tokens with memory)": "list[2]"
+       },
+       "15": {
+        "exact 512": "list[2]",
+        "all bytes as 2-bit tokens (2727)": "list[2]",
+        "all bytes as 4-bit tokens (1637)": "list[2]",
+        "memory 128 + exact 384": "list[2]",
+        "memory 128 only": "list[2]",
+        "memory 128 + 2-bit plain tokens": "list[2]",
+        "memory 128 + 2-bit residual tokens": "list[2]",
+        "2-bit residual tokens without memory tokens": "list[2]",
+        "  (count of 2-bit tokens with memory)": "list[2]",
+        "memory 128 + 4-bit plain tokens": "list[2]",
+        "memory 128 + 4-bit residual tokens": "list[2]",
+        "4-bit residual tokens without memory tokens": "list[2]",
+        "  (count of 4-bit tokens with memory)": "list[2]"
+       },
+       "19": {
+        "exact 512": "list[2]",
+        "all bytes as 2-bit tokens (2727)": "list[2]",
+        "all bytes as 4-bit tokens (1637)": "list[2]",
+        "memory 128 + exact 384": "list[2]",
+        "memory 128 only": "list[2]",
+        "memory 128 + 2-bit plain tokens": "list[2]",
+        "memory 128 + 2-bit residual tokens": "list[2]",
+        "2-bit residual tokens without memory tokens": "list[2]",
+        "  (count of 2-bit tokens with memory)": "list[2]",
+        "memory 128 + 4-bit plain tokens": "list[2]",
+        "memory 128 + 4-bit residual tokens": "list[2]",
+        "4-bit residual tokens without memory tokens": "list[2]",
+        "  (count of 4-bit tokens with memory)": "list[2]"
+       },
+       "23": {
+        "exact 512": "list[2]",
+        "all bytes as 2-bit tokens (2727)": "list[2]",
+        "all bytes as 4-bit tokens (1637)": "list[2]",
+        "memory 128 + exact 384": "list[2]",
+        "memory 128 only": "list[2]",
+        "memory 128 + 2-bit plain tokens": "list[2]",
+        "memory 128 + 2-bit residual tokens": "list[2]",
+        "2-bit residual tokens without memory tokens": "list[2]",
+        "  (count of 2-bit tokens with memory)": "list[2]",
+        "memory 128 + 4-bit plain tokens": "list[2]",
+        "memory 128 + 4-bit residual tokens": "list[2]",
+        "4-bit residual tokens without memory tokens": "list[2]",
+        "  (count of 4-bit tokens with memory)": "list[2]"
+       },
+       "27": {
+        "exact 512": "list[2]",
+        "all bytes as 2-bit tokens (2727)": "list[2]",
+        "all bytes as 4-bit tokens (1637)": "list[2]",
+        "memory 128 + exact 384": "list[2]",
+        "memory 128 only": "list[2]",
+        "memory 128 + 2-bit plain tokens": "list[2]",
+        "memory 128 + 2-bit residual tokens": "list[2]",
+        "2-bit residual tokens without memory tokens": "list[2]",
+        "  (count of 2-bit tokens with memory)": "list[2]",
+        "memory 128 + 4-bit plain tokens": "list[2]",
+        "memory 128 + 4-bit residual tokens": "list[2]",
+        "4-bit residual tokens without memory tokens": "list[2]",
+        "  (count of 4-bit tokens with memory)": "list[2]"
+       },
+       "31": {
+        "exact 512": "list[2]",
+        "all bytes as 2-bit tokens (2727)": "list[2]",
+        "all bytes as 4-bit tokens (1637)": "list[2]",
+        "memory 128 + exact 384": "list[2]",
+        "memory 128 only": "list[2]",
+        "memory 128 + 2-bit plain tokens": "list[2]",
+        "memory 128 + 2-bit residual tokens": "list[2]",
+        "2-bit residual tokens without memory tokens": "list[2]",
+        "  (count of 2-bit tokens with memory)": "list[2]",
+        "memory 128 + 4-bit plain tokens": "list[2]",
+        "memory 128 + 4-bit residual tokens": "list[2]",
+        "4-bit residual tokens without memory tokens": "list[2]",
+        "  (count of 4-bit tokens with memory)": "list[2]"
+       }
+      }
+     }
+    }
+   },
+   {
+    "file": "dump_3141532836_2_240.pt",
+    "size_MB": 117.804487,
+    "structure": {
+     "qid": "'3141532836_2'",
+     "d": "240",
+     "score": "tensor(14345,) float32",
+     "chid": "tensor(14345,) int64",
+     "uid": "tensor(14345,) int64",
+     "layers": {
+      "7": {
+       "k": "tensor(14345, 4, 256) float16",
+       "v": "tensor(14345, 4, 256) float16"
+      },
+      "23": {
+       "k": "tensor(14345, 4, 256) float16",
+       "v": "tensor(14345, 4, 256) float16"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/mcost",
+  "exists": true,
+  "n_files": 4,
+  "size_GB": 0.001448174,
+  "ext": {
+   ".jsonl": 3,
+   ".txt": 1
+  },
+  "name_patterns": {
+   "partN.jsonl": 3,
+   "summary.txt": 1
+  },
+  "sample_names": [
+   "part0.jsonl",
+   "part1.jsonl",
+   "part2.jsonl",
+   "summary.txt"
+  ],
+  "probes": [
+   {
+    "file": "part2.jsonl",
+    "size_MB": 0.478841,
+    "structure": {
+     "qid": "'3081360150_0'",
+     "k": "0",
+     "nC": "41",
+     "same_seg": "False",
+     "same_video": "False",
+     "role_a": "'filler'",
+     "role_b": "'filler'",
+     "ev_a": "False",
+     "ev_b": "False",
+     "pur_a": "1.0",
+     "pur_b": "1.0",
+     "nq_chunks": "8",
+     "err_two": "1.17949",
+     "err_merged": "1.18242",
+     "...": "26 keys total; e.g. cost, cost_by_layer, cos_err_two, cos_err_merged, cos_cost"
+    }
+   },
+   {
+    "file": "part1.jsonl",
+    "size_MB": 0.482169,
+    "structure": {
+     "qid": "'6160350737_7'",
+     "k": "0",
+     "nC": "48",
+     "same_seg": "True",
+     "same_video": "True",
+     "role_a": "'filler'",
+     "role_b": "'filler'",
+     "ev_a": "False",
+     "ev_b": "False",
+     "pur_a": "1.0",
+     "pur_b": "0.562",
+     "nq_chunks": "8",
+     "err_two": "1.21907",
+     "err_merged": "1.23492",
+     "...": "26 keys total; e.g. cost, cost_by_layer, cos_err_two, cos_err_merged, cos_cost"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/mcost2",
+  "exists": true,
+  "n_files": 3,
+  "size_GB": 0.00167812,
+  "ext": {
+   ".jsonl": 3
+  },
+  "name_patterns": {
+   "partN.jsonl": 3
+  },
+  "sample_names": [
+   "part0.jsonl",
+   "part1.jsonl",
+   "part2.jsonl"
+  ],
+  "probes": [
+   {
+    "file": "part2.jsonl",
+    "size_MB": 0.555651,
+    "structure": {
+     "qid": "'3081360150_0'",
+     "k": "0",
+     "nC": "41",
+     "same_seg": "False",
+     "same_video": "False",
+     "role_a": "'filler'",
+     "role_b": "'filler'",
+     "ev_a": "False",
+     "ev_b": "False",
+     "pur_a": "1.0",
+     "pur_b": "1.0",
+     "nq_chunks": "8",
+     "err_two": "1.17965",
+     "err_merged": "1.18263",
+     "...": "29 keys total; e.g. cost, cost_by_layer, cos_err_two, cos_err_merged, cos_cost"
+    }
+   },
+   {
+    "file": "part1.jsonl",
+    "size_MB": 0.559448,
+    "structure": {
+     "qid": "'6160350737_7'",
+     "k": "0",
+     "nC": "48",
+     "same_seg": "True",
+     "same_video": "True",
+     "role_a": "'filler'",
+     "role_b": "'filler'",
+     "ev_a": "False",
+     "ev_b": "False",
+     "pur_a": "1.0",
+     "pur_b": "0.562",
+     "nq_chunks": "8",
+     "err_two": "1.22189",
+     "err_merged": "1.23783",
+     "...": "29 keys total; e.g. cost, cost_by_layer, cos_err_two, cos_err_merged, cos_cost"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/loc",
+  "exists": true,
+  "n_files": 11,
+  "size_GB": 1.261930294,
+  "ext": {
+   ".jsonl": 10,
+   ".pt": 1
+  },
+  "name_patterns": {
+   "pN.jsonl": 8,
+   "trained_ranks.jsonl": 1,
+   "feat.pt": 1,
+   "index_ranks.jsonl": 1
+  },
+  "sample_names": [
+   "feat.pt",
+   "index_ranks.jsonl",
+   "p0.jsonl",
+   "p1.jsonl",
+   "p2.jsonl",
+   "p3.jsonl"
+  ],
+  "probes": [
+   {
+    "file": "trained_ranks.jsonl",
+    "size_MB": 0.152475,
+    "structure": {
+     "uid": "'2362'",
+     "ranks": {
+      "trained index (evidence)": {
+       "list[2] first": "0"
+      },
+      "trained index (probe)": {
+       "list[2] first": "386"
+      },
+      "trained index (both)": {
+       "list[2] first": "3"
+      }
+     }
+    }
+   },
+   {
+    "file": "probe/p3.jsonl",
+    "size_MB": 0.621753,
+    "structure": {
+     "uid": "'3404'",
+     "video": "'1FsiZgGZU70'",
+     "a": "1040",
+     "b": "1070",
+     "chunk_times": {
+      "list[141] first": {
+       "list[2] first": "0"
+      }
+     },
+     "score": {
+      "list[141] first": "-0.755"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/lvb_forkcap",
+  "exists": true,
+  "n_files": 162,
+  "size_GB": 59.539338647,
+  "ext": {
+   ".pt": 152,
+   ".jsonl": 10
+  },
+  "name_patterns": {
+   "pN.jsonl": 10,
+   "YlQugRNKSKg_mem.pt": 1,
+   "NQdE--Y-xNU_mem.pt": 1,
+   "EwskdNETNxN_mem.pt": 1,
+   "EwskdNETNxN_states.pt": 1,
+   "LLSJrEgOOtw_states.pt": 1,
+   "kNFIFQIYBvA_mem.pt": 1,
+   "moALQlNZY_states.pt": 1
+  },
+  "sample_names": [
+   "-WnyRMZqV1U_mem.pt",
+   "-WnyRMZqV1U_states.pt",
+   "-hgaSElC3wU_mem.pt",
+   "-hgaSElC3wU_states.pt",
+   "16Z-XQh9jhk_mem.pt",
+   "16Z-XQh9jhk_states.pt"
+  ],
+  "probes": [
+   {
+    "file": "p9.jsonl",
+    "size_MB": 0.076865,
+    "structure": {
+     "uid": "'1167'",
+     "video": "'KktLi3UifPY'",
+     "answer": "'C'",
+     "qtype": {
+      "list[1] first": "'reasoning'"
+     },
+     "res": {
+      "text own": {
+       "list[4] first": "-4.4004998207092285"
+      },
+      "text other": {
+       "list[4] first": "-3.6623001098632812"
+      },
+      "text own KV + other state": {
+       "list[4] first": "-2.490499973297119"
+      },
+      "text own KV + zero state": {
+       "list[4] first": "-6.006499767303467"
+      },
+      "text own state, no caption KV": {
+       "list[4] first": "-5.642199993133545"
+      },
+      "text other state, no caption KV": {
+       "list[4] first": "-3.9277000427246094"
+      }
+     },
+     "kind": "'q'"
+    }
+   },
+   {
+    "file": "9-gOCOu_KGU_states.pt",
+    "size_MB": 251.694329,
+    "structure": {
+     "scap_own": {
+      "0": "tensor(1, 32, 128, 128) float32",
+      "1": "tensor(1, 32, 128, 128) float32",
+      "2": "tensor(1, 32, 128, 128) float32",
+      "4": "tensor(1, 32, 128, 128) float32",
+      "5": "tensor(1, 32, 128, 128) float32",
+      "6": "tensor(1, 32, 128, 128) float32",
+      "8": "tensor(1, 32, 128, 128) float32",
+      "9": "tensor(1, 32, 128, 128) float32",
+      "10": "tensor(1, 32, 128, 128) float32",
+      "12": "tensor(1, 32, 128, 128) float32",
+      "13": "tensor(1, 32, 128, 128) float32",
+      "14": "tensor(1, 32, 128, 128) float32",
+      "16": "tensor(1, 32, 128, 128) float32",
+      "17": "tensor(1, 32, 128, 128) float32",
+      "...": "24 keys total; e.g. 18, 20, 21, 22, 24"
+     },
+     "scap_oth": {
+      "0": "tensor(1, 32, 128, 128) float32",
+      "1": "tensor(1, 32, 128, 128) float32",
+      "2": "tensor(1, 32, 128, 128) float32",
+      "4": "tensor(1, 32, 128, 128) float32",
+      "5": "tensor(1, 32, 128, 128) float32",
+      "6": "tensor(1, 32, 128, 128) float32",
+      "8": "tensor(1, 32, 128, 128) float32",
+      "9": "tensor(1, 32, 128, 128) float32",
+      "10": "tensor(1, 32, 128, 128) float32",
+      "12": "tensor(1, 32, 128, 128) float32",
+      "13": "tensor(1, 32, 128, 128) float32",
+      "14": "tensor(1, 32, 128, 128) float32",
+      "16": "tensor(1, 32, 128, 128) float32",
+      "17": "tensor(1, 32, 128, 128) float32",
+      "...": "24 keys total; e.g. 18, 20, 21, 22, 24"
+     },
+     "stxt_own": {
+      "0": "tensor(1, 32, 128, 128) float32",
+      "1": "tensor(1, 32, 128, 128) float32",
+      "2": "tensor(1, 32, 128, 128) float32",
+      "4": "tensor(1, 32, 128, 128) float32",
+      "5": "tensor(1, 32, 128, 128) float32",
+      "6": "tensor(1, 32, 128, 128) float32",
+      "8": "tensor(1, 32, 128, 128) float32",
+      "9": "tensor(1, 32, 128, 128) float32",
+      "10": "tensor(1, 32, 128, 128) float32",
+      "12": "tensor(1, 32, 128, 128) float32",
+      "13": "tensor(1, 32, 128, 128) float32",
+      "14": "tensor(1, 32, 128, 128) float32",
+      "16": "tensor(1, 32, 128, 128) float32",
+      "17": "tensor(1, 32, 128, 128) float32",
+      "...": "24 keys total; e.g. 18, 20, 21, 22, 24"
+     },
+     "stxt_oth": {
+      "0": "tensor(1, 32, 128, 128) float32",
+      "1": "tensor(1, 32, 128, 128) float32",
+      "2": "tensor(1, 32, 128, 128) float32",
+      "4": "tensor(1, 32, 128, 128) float32",
+      "5": "tensor(1, 32, 128, 128) float32",
+      "6": "tensor(1, 32, 128, 128) float32",
+      "8": "tensor(1, 32, 128, 128) float32",
+      "9": "tensor(1, 32, 128, 128) float32",
+      "10": "tensor(1, 32, 128, 128) float32",
+      "12": "tensor(1, 32, 128, 128) float32",
+      "13": "tensor(1, 32, 128, 128) float32",
+      "14": "tensor(1, 32, 128, 128) float32",
+      "16": "tensor(1, 32, 128, 128) float32",
+      "17": "tensor(1, 32, 128, 128) float32",
+      "...": "24 keys total; e.g. 18, 20, 21, 22, 24"
+     },
+     "svis": {
+      "0": "tensor(1, 32, 128, 128) float32",
+      "1": "tensor(1, 32, 128, 128) float32",
+      "2": "tensor(1, 32, 128, 128) float32",
+      "4": "tensor(1, 32, 128, 128) float32",
+      "5": "tensor(1, 32, 128, 128) float32",
+      "6": "tensor(1, 32, 128, 128) float32",
+      "8": "tensor(1, 32, 128, 128) float32",
+      "9": "tensor(1, 32, 128, 128) float32",
+      "10": "tensor(1, 32, 128, 128) float32",
+      "12": "tensor(1, 32, 128, 128) float32",
+      "13": "tensor(1, 32, 128, 128) float32",
+      "14": "tensor(1, 32, 128, 128) float32",
+      "16": "tensor(1, 32, 128, 128) float32",
+      "17": "tensor(1, 32, 128, 128) float32",
+      "...": "24 keys total; e.g. 18, 20, 21, 22, 24"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/lvb_forkcap_smoke",
+  "exists": true,
+  "n_files": 2,
+  "size_GB": 0.652740451,
+  "ext": {
+   ".pt": 1,
+   ".jsonl": 1
+  },
+  "name_patterns": {
+   "NsriHXNPbXw_mem.pt": 1,
+   "pN.jsonl": 1
+  },
+  "sample_names": [
+   "2sriHX3PbXw_mem.pt",
+   "p0.jsonl"
+  ],
+  "probes": [
+   {
+    "file": "p0.jsonl",
+    "size_MB": 0.012632,
+    "structure": {
+     "uid": "'503'",
+     "video": "'2sriHX3PbXw'",
+     "answer": "'A'",
+     "qtype": {
+      "list[1] first": "'entity recognition'"
+     },
+     "res": {
+      "text own": {
+       "list[4] first": "-3.0309998989105225"
+      },
+      "text other": {
+       "list[4] first": "-3.083400011062622"
+      },
+      "text own KV + other state": {
+       "list[4] first": "-2.9409000873565674"
+      },
+      "text own KV + zero state": {
+       "list[4] first": "-2.6751999855041504"
+      },
+      "text own state, no caption KV": {
+       "list[4] first": "-4.00540018081665"
+      },
+      "text other state, no caption KV": {
+       "list[4] first": "-3.6942999362945557"
+      }
+     },
+     "kind": "'q'"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/lvb_forkcap_smoke2",
+  "exists": true,
+  "n_files": 6,
+  "size_GB": 1.555693002,
+  "ext": {
+   ".pt": 4,
+   ".jsonl": 2
+  },
+  "name_patterns": {
+   "pN.jsonl": 2,
+   "NsriHXNPbXw_mem.pt": 1,
+   "NzkJFv-roNA_states.pt": 1,
+   "NsriHXNPbXw_states.pt": 1,
+   "NzkJFv-roNA_mem.pt": 1
+  },
+  "sample_names": [
+   "2sriHX3PbXw_mem.pt",
+   "2sriHX3PbXw_states.pt",
+   "2zkJFv-ro4A_mem.pt",
+   "2zkJFv-ro4A_states.pt",
+   "p0.jsonl",
+   "p1.jsonl"
+  ],
+  "probes": [
+   {
+    "file": "p1.jsonl",
+    "size_MB": 0.008841,
+    "structure": {
+     "uid": "'3108'",
+     "video": "'2zkJFv-ro4A'",
+     "answer": "'B'",
+     "qtype": {
+      "list[1] first": "'entity recognition'"
+     },
+     "res": {
+      "text own": {
+       "list[4] first": "-5.880499839782715"
+      },
+      "text other": {
+       "list[4] first": "-2.2716000080108643"
+      },
+      "text own KV + other state": {
+       "list[4] first": "-5.633500099182129"
+      },
+      "text own KV + zero state": {
+       "list[4] first": "-4.409200191497803"
+      },
+      "text own state, no caption KV": {
+       "list[4] first": "-1.3614000082015991"
+      },
+      "text other state, no caption KV": {
+       "list[4] first": "-0.777400016784668"
+      }
+     },
+     "kind": "'q'"
+    }
+   },
+   {
+    "file": "2sriHX3PbXw_states.pt",
+    "size_MB": 251.694329,
+    "structure": {
+     "scap_own": {
+      "0": "tensor(1, 32, 128, 128) float32",
+      "1": "tensor(1, 32, 128, 128) float32",
+      "2": "tensor(1, 32, 128, 128) float32",
+      "4": "tensor(1, 32, 128, 128) float32",
+      "5": "tensor(1, 32, 128, 128) float32",
+      "6": "tensor(1, 32, 128, 128) float32",
+      "8": "tensor(1, 32, 128, 128) float32",
+      "9": "tensor(1, 32, 128, 128) float32",
+      "10": "tensor(1, 32, 128, 128) float32",
+      "12": "tensor(1, 32, 128, 128) float32",
+      "13": "tensor(1, 32, 128, 128) float32",
+      "14": "tensor(1, 32, 128, 128) float32",
+      "16": "tensor(1, 32, 128, 128) float32",
+      "17": "tensor(1, 32, 128, 128) float32",
+      "...": "24 keys total; e.g. 18, 20, 21, 22, 24"
+     },
+     "scap_oth": {
+      "0": "tensor(1, 32, 128, 128) float32",
+      "1": "tensor(1, 32, 128, 128) float32",
+      "2": "tensor(1, 32, 128, 128) float32",
+      "4": "tensor(1, 32, 128, 128) float32",
+      "5": "tensor(1, 32, 128, 128) float32",
+      "6": "tensor(1, 32, 128, 128) float32",
+      "8": "tensor(1, 32, 128, 128) float32",
+      "9": "tensor(1, 32, 128, 128) float32",
+      "10": "tensor(1, 32, 128, 128) float32",
+      "12": "tensor(1, 32, 128, 128) float32",
+      "13": "tensor(1, 32, 128, 128) float32",
+      "14": "tensor(1, 32, 128, 128) float32",
+      "16": "tensor(1, 32, 128, 128) float32",
+      "17": "tensor(1, 32, 128, 128) float32",
+      "...": "24 keys total; e.g. 18, 20, 21, 22, 24"
+     },
+     "stxt_own": {
+      "0": "tensor(1, 32, 128, 128) float32",
+      "1": "tensor(1, 32, 128, 128) float32",
+      "2": "tensor(1, 32, 128, 128) float32",
+      "4": "tensor(1, 32, 128, 128) float32",
+      "5": "tensor(1, 32, 128, 128) float32",
+      "6": "tensor(1, 32, 128, 128) float32",
+      "8": "tensor(1, 32, 128, 128) float32",
+      "9": "tensor(1, 32, 128, 128) float32",
+      "10": "tensor(1, 32, 128, 128) float32",
+      "12": "tensor(1, 32, 128, 128) float32",
+      "13": "tensor(1, 32, 128, 128) float32",
+      "14": "tensor(1, 32, 128, 128) float32",
+      "16": "tensor(1, 32, 128, 128) float32",
+      "17": "tensor(1, 32, 128, 128) float32",
+      "...": "24 keys total; e.g. 18, 20, 21, 22, 24"
+     },
+     "stxt_oth": {
+      "0": "tensor(1, 32, 128, 128) float32",
+      "1": "tensor(1, 32, 128, 128) float32",
+      "2": "tensor(1, 32, 128, 128) float32",
+      "4": "tensor(1, 32, 128, 128) float32",
+      "5": "tensor(1, 32, 128, 128) float32",
+      "6": "tensor(1, 32, 128, 128) float32",
+      "8": "tensor(1, 32, 128, 128) float32",
+      "9": "tensor(1, 32, 128, 128) float32",
+      "10": "tensor(1, 32, 128, 128) float32",
+      "12": "tensor(1, 32, 128, 128) float32",
+      "13": "tensor(1, 32, 128, 128) float32",
+      "14": "tensor(1, 32, 128, 128) float32",
+      "16": "tensor(1, 32, 128, 128) float32",
+      "17": "tensor(1, 32, 128, 128) float32",
+      "...": "24 keys total; e.g. 18, 20, 21, 22, 24"
+     },
+     "svis": {
+      "0": "tensor(1, 32, 128, 128) float32",
+      "1": "tensor(1, 32, 128, 128) float32",
+      "2": "tensor(1, 32, 128, 128) float32",
+      "4": "tensor(1, 32, 128, 128) float32",
+      "5": "tensor(1, 32, 128, 128) float32",
+      "6": "tensor(1, 32, 128, 128) float32",
+      "8": "tensor(1, 32, 128, 128) float32",
+      "9": "tensor(1, 32, 128, 128) float32",
+      "10": "tensor(1, 32, 128, 128) float32",
+      "12": "tensor(1, 32, 128, 128) float32",
+      "13": "tensor(1, 32, 128, 128) float32",
+      "14": "tensor(1, 32, 128, 128) float32",
+      "16": "tensor(1, 32, 128, 128) float32",
+      "17": "tensor(1, 32, 128, 128) float32",
+      "...": "24 keys total; e.g. 18, 20, 21, 22, 24"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/lvb_cap",
+  "exists": true,
+  "n_files": 76,
+  "size_GB": 0.006911324,
+  "ext": {
+   ".json": 76
+  },
+  "name_patterns": {
+   "QBNFoIpxNos.json": 1,
+   "pXDNtxGNbVQ.json": 1,
+   "hROKtPqktON.json": 1,
+   "VTCDQYYKANo.json": 1,
+   "jpNMNhIEtsk.json": 1,
+   "JlrzSvCsIjE.json": 1,
+   "ZaNZ_JRxCuk.json": 1,
+   "XjfNNNSNjAA.json": 1
+  },
+  "sample_names": [
+   "-WnyRMZqV1U.json",
+   "-hgaSElC3wU.json",
+   "16Z-XQh9jhk.json",
+   "1FsiZgGZU70.json",
+   "20lTg3yUrO4.json",
+   "2LH3JCGkEBU.json"
+  ],
+  "probes": [
+   {
+    "file": "2sriHX3PbXw.json",
+    "size_MB": 0.04185,
+    "structure": {
+     "video": "'2sriHX3PbXw'",
+     "chunk_times": {
+      "list[114] first": {
+       "list[2] first": "0"
+      }
+     },
+     "captions": {
+      "list[114] first": "'The video shows a snowy scene with a person dressed in blac"
+     },
+     "sec_latency_single": {
+      "list[4] first": "27.39"
+     },
+     "sec_per_chunk_batched": "0.498",
+     "sec_decode": "24.6",
+     "n_tokens": {
+      "list[114] first": "69"
+     }
+    }
+   },
+   {
+    "file": "EwskdNETNx8.json",
+    "size_MB": 0.082625,
+    "structure": {
+     "video": "'EwskdNETNx8'",
+     "chunk_times": {
+      "list[225] first": {
+       "list[2] first": "0"
+      }
+     },
+     "captions": {
+      "list[225] first": "'In a vibrant stage setting, a woman in a red dress performs"
+     },
+     "sec_latency_single": {
+      "list[4] first": "2.14"
+     },
+     "sec_per_chunk_batched": "0.36",
+     "sec_decode": "35.1",
+     "n_tokens": {
+      "list[225] first": "69"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/lvb_selfqa",
+  "exists": true,
+  "n_files": 76,
+  "size_GB": 0.01113653,
+  "ext": {
+   ".json": 76
+  },
+  "name_patterns": {
+   "QBNFoIpxNos.json": 1,
+   "pXDNtxGNbVQ.json": 1,
+   "hROKtPqktON.json": 1,
+   "VTCDQYYKANo.json": 1,
+   "jpNMNhIEtsk.json": 1,
+   "JlrzSvCsIjE.json": 1,
+   "ZaNZ_JRxCuk.json": 1,
+   "XjfNNNSNjAA.json": 1
+  },
+  "sample_names": [
+   "-WnyRMZqV1U.json",
+   "-hgaSElC3wU.json",
+   "16Z-XQh9jhk.json",
+   "1FsiZgGZU70.json",
+   "20lTg3yUrO4.json",
+   "2LH3JCGkEBU.json"
+  ],
+  "probes": [
+   {
+    "file": "cWEnogdsW78.json",
+    "size_MB": 0.061664,
+    "structure": {
+     "video": "'cWEnogdsW78'",
+     "qas": {
+      "list[117] first": {
+       "list[2] first": {
+        "list[2] first": "'Question: What is the title displayed on the initial screen"
+       }
+      }
+     },
+     "raw": {
+      "list[117] first": "'Q1: What is the title displayed on the initial screen of th"
+     },
+     "sec_per_chunk": "0.172"
+    }
+   },
+   {
+    "file": "Cm73ma6Ibcs.json",
+    "size_MB": 0.133387,
+    "structure": {
+     "video": "'Cm73ma6Ibcs'",
+     "qas": {
+      "list[229] first": {
+       "list[2] first": {
+        "list[2] first": "'Question: What text is displayed on the black screen at the"
+       }
+      }
+     },
+     "raw": {
+      "list[229] first": "'Q1: What text is displayed on the black screen at the begin"
+     },
+     "sec_per_chunk": "0.172"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/rep_flip",
+  "exists": true,
+  "n_files": 5,
+  "size_GB": 0.004875143,
+  "ext": {
+   ".jsonl": 5
+  },
+  "name_patterns": {
+   "pN.jsonl": 4,
+   "_dummy.jsonl": 1
+  },
+  "sample_names": [
+   "_dummy.jsonl",
+   "p0.jsonl",
+   "p1.jsonl",
+   "p2.jsonl",
+   "p3.jsonl"
+  ],
+  "probes": [
+   {
+    "file": "_dummy.jsonl",
+    "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+   },
+   {
+    "file": "p0.jsonl",
+    "size_MB": 1.16368,
+    "structure": {
+     "uid": "'1734'",
+     "video": "'-WnyRMZqV1U'",
+     "answer": "'C'",
+     "res": {
+      "grp": {
+       "attn": {
+        "3": "dict[4]",
+        "7": "dict[4]",
+        "11": "dict[4]",
+        "15": "dict[4]",
+        "19": "dict[4]",
+        "23": "dict[4]",
+        "27": "dict[4]",
+        "31": "dict[4]"
+       },
+       "logp": {
+        "list[4] first": "-2.027400016784668"
+       },
+       "n_store": "21872",
+       "n_store_evidence": "12"
+      },
+      "tok": {
+       "attn": {
+        "3": "dict[4]",
+        "7": "dict[4]",
+        "11": "dict[4]",
+        "15": "dict[4]",
+        "19": "dict[4]",
+        "23": "dict[4]",
+        "27": "dict[4]",
+        "31": "dict[4]"
+       },
+       "logp": {
+        "list[4] first": "-2.3020999431610107"
+       },
+       "n_store": "4096",
+       "n_store_evidence": "1"
+      },
+      "grp + caption KV": {
+       "attn": {
+        "3": "dict[6]",
+        "7": "dict[6]",
+        "11": "dict[6]",
+        "15": "dict[6]",
+        "19": "dict[6]",
+        "23": "dict[6]",
+        "27": "dict[6]",
+        "31": "dict[6]"
+       },
+       "logp": {
+        "list[4] first": "-3.5617001056671143"
+       },
+       "n_caption": "4072",
+       "n_caption_evidence": "19"
+      },
+      "grp + retrieved notes": {
+       "attn": {
+        "3": "dict[6]",
+        "7": "dict[6]",
+        "11": "dict[6]",
+        "15": "dict[6]",
+        "19": "dict[6]",
+        "23": "dict[6]",
+        "27": "dict[6]",
+        "31": "dict[6]"
+       },
+       "logp": {
+        "list[4] first": "-2.4442999362945557"
+       },
+       "n_notes_evidence_lines": "0"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/rep_textstream",
+  "exists": true,
+  "n_files": 2,
+  "size_GB": 0.000405128,
+  "ext": {
+   ".jsonl": 2
+  },
+  "name_patterns": {
+   "_dummy.jsonl": 1,
+   "rep.jsonl": 1
+  },
+  "sample_names": [
+   "_dummy.jsonl",
+   "rep.jsonl"
+  ],
+  "probes": [
+   {
+    "file": "_dummy.jsonl",
+    "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/rep_store",
+  "exists": true,
+  "n_files": 3,
+  "size_GB": 0.00061299,
+  "ext": {
+   ".png": 2,
+   ".json": 1
+  },
+  "name_patterns": {
+   "tsne_-hgaSElCNwU.png": 1,
+   "tsne_-WnyRMZqVNU.png": 1,
+   "store_stats.json": 1
+  },
+  "sample_names": [
+   "store_stats.json",
+   "tsne_-WnyRMZqV1U.png",
+   "tsne_-hgaSElC3wU.png"
+  ],
+  "probes": [
+   {
+    "file": "store_stats.json",
+    "size_MB": 0.047817,
+    "structure": {
+     "list[76] first": {
+      "video": "'-WnyRMZqV1U'",
+      "chunks": "351",
+      "tok_1024": {
+       "chunks_covered": "300",
+       "share_covered": "0.8547",
+       "entropy": "0.9246",
+       "mean_key_cos": "0.3931",
+       "mean_count": "1.0"
+      },
+      "tok_4096": {
+       "chunks_covered": "340",
+       "share_covered": "0.9687",
+       "entropy": "0.946",
+       "mean_key_cos": "0.2919",
+       "mean_count": "1.0"
+      },
+      "grp_1024": {
+       "chunks_covered": "296",
+       "share_covered": "0.8433",
+       "entropy": "0.9212",
+       "mean_key_cos": "0.3162",
+       "mean_count": "6.86"
+      },
+      "grp_4096": {
+       "chunks_covered": "342",
+       "share_covered": "0.9744",
+       "entropy": "0.953",
+       "mean_key_cos": "0.2593",
+       "mean_count": "5.34"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/rep_coarse",
+  "exists": true,
+  "n_files": 2,
+  "size_GB": 0.000266096,
+  "ext": {
+   ".png": 1,
+   ".json": 1
+  },
+  "name_patterns": {
+   "tsne_coarse_vs_raw.png": 1,
+   "coarse_stats.json": 1
+  },
+  "sample_names": [
+   "coarse_stats.json",
+   "tsne_coarse_vs_raw.png"
+  ],
+  "probes": [
+   {
+    "file": "coarse_stats.json",
+    "size_MB": 0.000929,
+    "structure": {
+     "coarse K": {
+      "n": "6000",
+      "norm_mean": "46.22",
+      "cos_to_own_video_mean": "0.6424",
+      "cos_to_other_video_means": "0.5891",
+      "silhouette_by_video": "-0.0152",
+      "share_along_global_mean": "0.3871",
+      "mean_video_centroid_cos": "0.917"
+     },
+     "coarse V": {
+      "n": "6000",
+      "norm_mean": "27.32",
+      "cos_to_own_video_mean": "0.7658",
+      "cos_to_other_video_means": "0.7238",
+      "silhouette_by_video": "0.0161",
+      "share_along_global_mean": "0.5608",
+      "mean_video_centroid_cos": "0.9451"
+     },
+     "raw K": {
+      "n": "6000",
+      "norm_mean": "47.93",
+      "cos_to_own_video_mean": "0.5572",
+      "cos_to_other_video_means": "0.5005",
+      "silhouette_by_video": "-0.022",
+      "share_along_global_mean": "0.2925",
+      "mean_video_centroid_cos": "0.8982"
+     },
+     "raw V": {
+      "n": "6000",
+      "norm_mean": "53.94",
+      "cos_to_own_video_mean": "0.4211",
+      "cos_to_other_video_means": "0.3627",
+      "silhouette_by_video": "-0.0069",
+      "share_along_global_mean": "0.1584",
+      "mean_video_centroid_cos": "0.8616"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/rep_ttt",
+  "exists": true,
+  "n_files": 3,
+  "size_GB": 0.000663719,
+  "ext": {
+   ".npy": 1,
+   ".jsonl": 2
+  },
+  "name_patterns": {
+   "summary.npy": 1,
+   "_train.jsonl": 1,
+   "rep.jsonl": 1
+  },
+  "sample_names": [
+   "_train.jsonl",
+   "rep.jsonl",
+   "summary.npy"
+  ],
+  "probes": [
+   {
+    "file": "_train.jsonl",
+    "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+   },
+   {
+    "file": "summary.npy",
+    "size_MB": 0.006707,
+    "structure": "array() object"
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/segfeat",
+  "exists": true,
+  "n_files": 6,
+  "size_GB": 2.798448568,
+  "ext": {
+   ".pt": 6
+  },
+  "name_patterns": {
+   "train_pN.pt": 3,
+   "test_pN.pt": 3
+  },
+  "sample_names": [
+   "test_p0.pt",
+   "test_p1.pt",
+   "test_p2.pt",
+   "train_p0.pt",
+   "train_p1.pt",
+   "train_p2.pt"
+  ],
+  "probes": [
+   {
+    "file": "train_p2.pt",
+    "size_MB": 335.312273,
+    "structure": {
+     "list[100] first": {
+      "qid": "'6691315951_0'",
+      "ntok": {
+       "list[23] first": "707"
+      },
+      "chunks": {
+       "list[23] first": {
+        "seg": "0",
+        "video": "'8491542201'",
+        "role": "'filler'",
+        "visit": "None",
+        "overlap": "dict[2]"
+       }
+      },
+      "ev_chunks": {
+       "list[4] first": "4"
+      },
+      "asks": {
+       "120": "17"
+      },
+      "feat": "tensor(23, 8, 4096) float16",
+      "key": "tensor(23, 256) float32",
+      "tok": "tensor(23, 8, 4096) float16",
+      "q_stem": "tensor(8, 4096) float16",
+      "q_full": "tensor(8, 4096) float16"
+     }
+    }
+   },
+   {
+    "file": "test_p0.pt",
+    "size_MB": 589.706711,
+    "structure": {
+     "list[100] first": {
+      "qid": "'8625406771_2'",
+      "ntok": {
+       "list[40] first": "707"
+      },
+      "chunks": {
+       "list[40] first": {
+        "seg": "0",
+        "video": "'7742310064'",
+        "role": "'filler'",
+        "visit": "None",
+        "overlap": "dict[1]"
+       }
+      },
+      "ev_chunks": {
+       "list[6] first": "2"
+      },
+      "asks": {
+       "120": "16",
+       "240": "24",
+       "480": "39"
+      },
+      "feat": "tensor(40, 8, 4096) float16",
+      "key": "tensor(40, 256) float32",
+      "tok": "tensor(40, 8, 4096) float16",
+      "q_stem": "tensor(8, 4096) float16",
+      "q_full": "tensor(8, 4096) float16"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/segemb",
+  "exists": true,
+  "n_files": 8,
+  "size_GB": 0.554764984,
+  "ext": {
+   ".npz": 8
+  },
+  "name_patterns": {
+   "cN_partN.npz": 8
+  },
+  "sample_names": [
+   "c16_part0.npz",
+   "c16_part1.npz",
+   "c16_part2.npz",
+   "c16_part3.npz",
+   "c8_part0.npz",
+   "c8_part1.npz"
+  ],
+  "probes": [
+   {
+    "file": "c16_part1.npz",
+    "size_MB": 45.166898,
+    "structure": {
+     "emb": "array(612, 9, 4096) float16",
+     "video": "array(612,) <U11",
+     "seg": "array(612,) int64",
+     "split": "array(612,) <U5",
+     "layers": "array(9,) int64"
+    }
+   },
+   {
+    "file": "c8_part1.npz",
+    "size_MB": 89.520698,
+    "structure": {
+     "emb": "array(1213, 9, 4096) float16",
+     "video": "array(1213,) <U11",
+     "seg": "array(1213,) int64",
+     "split": "array(1213,) <U5",
+     "layers": "array(9,) int64"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/segemb_bf",
+  "exists": true,
+  "n_files": 6,
+  "size_GB": 0.405804488,
+  "ext": {
+   ".npz": 6
+  },
+  "name_patterns": {
+   "cN_partN.npz": 6
+  },
+  "sample_names": [
+   "c16_part0.npz",
+   "c16_part1.npz",
+   "c4_part0.npz",
+   "c4_part1.npz",
+   "c8_part0.npz",
+   "c8_part1.npz"
+  ],
+  "probes": [
+   {
+    "file": "c16_part1.npz",
+    "size_MB": 27.424464,
+    "structure": {
+     "emb": "array(370, 9, 4096) float16",
+     "video": "array(370,) <U16",
+     "seg": "array(370,) int64",
+     "cover": "array(370,) <U79",
+     "fps": "array(1,) int64",
+     "layers": "array(9,) int64"
+    }
+   },
+   {
+    "file": "c8_part0.npz",
+    "size_MB": 61.397284,
+    "structure": {
+     "emb": "array(829, 9, 4096) float16",
+     "video": "array(829,) <U16",
+     "seg": "array(829,) int64",
+     "cover": "array(829,) <U65",
+     "fps": "array(1,) int64",
+     "layers": "array(9,) int64"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/bf_err",
+  "exists": true,
+  "n_files": 0,
+  "size_GB": 0.0,
+  "ext": {},
+  "name_patterns": {},
+  "sample_names": [],
+  "probes": []
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/bf_err2",
+  "exists": true,
+  "n_files": 2,
+  "size_GB": 2.023866188,
+  "ext": {
+   ".pt": 1,
+   ".json": 1
+  },
+  "name_patterns": {
+   "feats.pt": 1,
+   "offline_rules.json": 1
+  },
+  "sample_names": [
+   "feats.pt",
+   "offline_rules.json"
+  ],
+  "probes": [
+   {
+    "file": "offline_rules.json",
+    "size_MB": 0.005177,
+    "structure": {
+     "c16_L0": {
+      "interleaved dishes": {
+       "cosine of means": {
+        "list[3] first": "0.6471190311490763"
+       },
+       "reconstruction, dense": {
+        "list[3] first": "0.0"
+       },
+       "reconstruction, sparse keys": {
+        "list[3] first": "0.0"
+       },
+       "reconstruction, next frame, dense": {
+        "list[3] first": "0.06145037658375562"
+       },
+       "reconstruction, next frame, sparse keys": {
+        "list[3] first": "0.33094162303250896"
+       }
+      },
+      "actions within one video": {
+       "cosine of means": {
+        "list[3] first": "0.05956050522566073"
+       },
+       "reconstruction, dense": {
+        "list[3] first": "0.15"
+       },
+       "reconstruction, sparse keys": {
+        "list[3] first": "0.15"
+       },
+       "reconstruction, next frame, dense": {
+        "list[3] first": "0.15"
+       },
+       "reconstruction, next frame, sparse keys": {
+        "list[3] first": "0.15"
+       }
+      },
+      "pair AUC dense": {
+       "dish": "0.9171980300499422",
+       "action": "0.5121809407523693",
+       "err_same_dish": "0.13555970181678914",
+       "err_other_dish": "0.22080526911396672"
+      },
+      "pair AUC sparse keys": {
+       "dish": "0.9214045439611973",
+       "action": "0.505722924090271",
+       "err_same_dish": "0.19299719646875715",
+       "err_other_dish": "0.338306372548176"
+      },
+      "pair AUC next frame, dense": {
+       "dish": "0.8797396886057814",
+       "action": "0.5407291121576836",
+       "err_same_dish": "0.566862325380564",
+       "err_other_dish": "0.6938869823246238"
+      },
+      "pair AUC next frame, sparse keys": {
+       "dish": "0.8986539617127913",
+       "action": "0.5179256684358725",
+       "err_same_dish": "0.5410218463845957",
+       "err_other_dish": "0.7414903370740331"
+      }
+     },
+     "c16_L16": {
+      "interleaved dishes": {
+       "cosine of means": {
+        "list[3] first": "0.5236478729593985"
+       },
+       "reconstruction, dense": {
+        "list[3] first": "0.0"
+       },
+       "reconstruction, sparse keys": {
+        "list[3] first": "0.01043125564051467"
+       },
+       "reconstruction, next frame, dense": {
+        "list[3] first": "0.3443839970921949"
+       },
+       "reconstruction, next frame, sparse keys": {
+        "list[3] first": "0.6751185491154583"
+       }
+      },
+      "actions within one video": {
+       "cosine of means": {
+        "list[3] first": "0.21923918156401162"
+       },
+       "reconstruction, dense": {
+        "list[3] first": "0.15"
+       },
+       "reconstruction, sparse keys": {
+        "list[3] first": "0.15"
+       },
+       "reconstruction, next frame, dense": {
+        "list[3] first": "0.16807677667731324"
+       },
+       "reconstruction, next frame, sparse keys": {
+        "list[3] first": "0.15"
+       }
+      },
+      "pair AUC dense": {
+       "dish": "0.8613967960372485",
+       "action": "0.5166517156313075",
+       "err_same_dish": "0.43504720919459944",
+       "err_other_dish": "0.5435652468344856"
+      },
+      "pair AUC sparse keys": {
+       "dish": "0.8623861566834885",
+       "action": "0.512356407764571",
+       "err_same_dish": "0.5352485448708515",
+       "err_other_dish": "0.6685476837742234"
+      },
+      "pair AUC next frame, dense": {
+       "dish": "0.870170603399392",
+       "action": "0.5157909928318092",
+       "err_same_dish": "0.8252524768178072",
+       "err_other_dish": "0.9471765070713286"
+      },
+      "pair AUC next frame, sparse keys": {
+       "dish": "0.8705328977081687",
+       "action": "0.5097212877825122",
+       "err_same_dish": "0.8289982019681388",
+       "err_other_dish": "0.958708604814352"
+      }
+     },
+     "c8_L0": {
+      "interleaved dishes": {
+       "cosine of means": {
+        "list[3] first": "0.516936649809568"
+       },
+       "reconstruction, dense": {
+        "list[3] first": "0.0"
+       },
+       "reconstruction, sparse keys": {
+        "list[3] first": "0.0"
+       },
+       "reconstruction, next frame, dense": {
+        "list[3] first": "0.03527943905491941"
+       },
+       "reconstruction, next frame, sparse keys": {
+        "list[3] first": "0.09864658657145081"
+       }
+      },
+      "actions within one video": {
+       "cosine of means": {
+        "list[3] first": "0.059095794518142813"
+       },
+       "reconstruction, dense": {
+        "list[3] first": "0.038461538461538464"
+       },
+       "reconstruction, sparse keys": {
+        "list[3] first": "0.038461538461538464"
+       },
+       "reconstruction, next frame, dense": {
+        "list[3] first": "0.038461538461538464"
+       },
+       "reconstruction, next frame, sparse keys": {
+        "list[3] first": "0.010633739116587163"
+       }
+      },
+      "pair AUC dense": {
+       "dish": "0.9055571184996646",
+       "action": "0.5517109362036678",
+       "err_same_dish": "0.18215648129612183",
+       "err_other_dish": "0.2638547526527262"
+      },
+      "pair AUC sparse keys": {
+       "dish": "0.906060697812255",
+       "action": "0.5508018164123716",
+       "err_same_dish": "0.25562037069972837",
+       "err_other_dish": "0.3756278467613913"
+      },
+      "pair AUC next frame, dense": {
+       "dish": "0.8065294900686949",
+       "action": "0.5549492973632851",
+       "err_same_dish": "0.6119316034180149",
+       "err_other_dish": "0.7115003396680988"
+      },
+      "pair AUC next frame, sparse keys": {
+       "dish": "0.8396798146585678",
+       "action": "0.5555906731247876",
+       "err_same_dish": "0.6161854627748758",
+       "err_other_dish": "0.752426554401255"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/bf_tok",
+  "exists": true,
+  "n_files": 39,
+  "size_GB": 1.259117976,
+  "ext": {
+   ".npz": 39
+  },
+  "name_patterns": {
+   "PN_cN.npz": 39
+  },
+  "sample_names": [
+   "P03_c16.npz",
+   "P03_c4.npz",
+   "P03_c8.npz",
+   "P04_c16.npz",
+   "P04_c4.npz",
+   "P04_c8.npz"
+  ],
+  "probes": [
+   {
+    "file": "P08_c16.npz",
+    "size_MB": 0.358744,
+    "structure": {
+     "ntok": "array(7,) int64",
+     "video": "array(7,) <U9",
+     "seg": "array(7,) int64",
+     "cover": "array(7,) <U57",
+     "cov_L0": "array(7, 7, 640) float16",
+     "mean_L0": "array(7, 4096) float32",
+     "cov_L16": "array(7, 7, 640) float16",
+     "mean_L16": "array(7, 4096) float32"
+    }
+   },
+   {
+    "file": "P13_c8.npz",
+    "size_MB": 25.571316,
+    "structure": {
+     "ntok": "array(129,) int64",
+     "video": "array(129,) <U16",
+     "seg": "array(129,) int64",
+     "cover": "array(129,) <U61",
+     "cov_L0": "array(129, 129, 320) float16",
+     "mean_L0": "array(129, 4096) float32",
+     "cov_L16": "array(129, 129, 320) float16",
+     "mean_L16": "array(129, 4096) float32"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/bf_sum",
+  "exists": true,
+  "n_files": 3,
+  "size_GB": 0.72017148,
+  "ext": {
+   ".npz": 3
+  },
+  "name_patterns": {
+   "feats_cN.npz": 3
+  },
+  "sample_names": [
+   "feats_c16.npz",
+   "feats_c4.npz",
+   "feats_c8.npz"
+  ],
+  "probes": [
+   {
+    "file": "feats_c16.npz",
+    "size_MB": 102.80676,
+    "structure": {
+     "vid": "array(782,) <U16",
+     "seg": "array(782,) int64",
+     "cov": "array(782,) <U79",
+     "visual_mean_L8": "array(782, 4096) float16",
+     "visual_mean_L16": "array(782, 4096) float16",
+     "visual_mean_L24": "array(782, 4096) float16",
+     "visual_mean_L32": "array(782, 4096) float16",
+     "summary_last_L8": "array(782, 4096) float16",
+     "summary_last_L16": "array(782, 4096) float16",
+     "summary_last_L24": "array(782, 4096) float16",
+     "summary_last_L32": "array(782, 4096) float16",
+     "summary_mean_L8": "array(782, 4096) float16",
+     "summary_mean_L16": "array(782, 4096) float16",
+     "summary_mean_L24": "array(782, 4096) float16",
+     "...": "19 keys total; e.g. summary_mean_L32, question_answer_position_L8, question_answer_position_L16, question_answer_position_L24, question_answer_position_L32"
+    }
+   },
+   {
+    "file": "feats_c8.npz",
+    "size_MB": 205.602224,
+    "structure": {
+     "vid": "array(1564,) <U16",
+     "seg": "array(1564,) int64",
+     "cov": "array(1564,) <U78",
+     "visual_mean_L8": "array(1564, 4096) float16",
+     "visual_mean_L16": "array(1564, 4096) float16",
+     "visual_mean_L24": "array(1564, 4096) float16",
+     "visual_mean_L32": "array(1564, 4096) float16",
+     "summary_last_L8": "array(1564, 4096) float16",
+     "summary_last_L16": "array(1564, 4096) float16",
+     "summary_last_L24": "array(1564, 4096) float16",
+     "summary_last_L32": "array(1564, 4096) float16",
+     "summary_mean_L8": "array(1564, 4096) float16",
+     "summary_mean_L16": "array(1564, 4096) float16",
+     "summary_mean_L24": "array(1564, 4096) float16",
+     "...": "19 keys total; e.g. summary_mean_L32, question_answer_position_L8, question_answer_position_L16, question_answer_position_L24, question_answer_position_L32"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/spec_drift",
+  "exists": true,
+  "n_files": 20,
+  "size_GB": 0.058630999,
+  "ext": {
+   ".npz": 20
+  },
+  "name_patterns": {
+   "QBNFoIpxNos.npz": 1,
+   "xECIRjlxMNU.npz": 1,
+   "AiemNw_TvaA.npz": 1,
+   "NQdE--Y-xNU.npz": 1,
+   "qAIRFyRNNyQ.npz": 1,
+   "KLIaNUaENKE.npz": 1,
+   "NHjNIPIgUgN.npz": 1,
+   "-hgaSElCNwU.npz": 1
+  },
+  "sample_names": [
+   "-WnyRMZqV1U.npz",
+   "-hgaSElC3wU.npz",
+   "5dZ_lvDgevk.npz",
+   "7HjNIPIgUg4.npz",
+   "8QdE--Y-x7U.npz",
+   "Aiem1w_TvaA.npz"
+  ],
+  "probes": [
+   {
+    "file": "moALQl818ZY.npz",
+    "size_MB": 2.540393,
+    "structure": {
+     "summ": "array(80, 217) float32",
+     "marks": "array(8,) object",
+     "full": "array(8, 24, 32, 128) float16",
+     "fresh_marks": "array(7,) int64",
+     "fresh": "array(7, 24, 32, 128) float16",
+     "n_chunks": "array() int64"
+    }
+   },
+   {
+    "file": "vZV2WCKMsKs.npz",
+    "size_MB": 2.896108,
+    "structure": {
+     "summ": "array(96, 217) float32",
+     "marks": "array(9,) object",
+     "full": "array(9, 24, 32, 128) float16",
+     "fresh_marks": "array(8,) int64",
+     "fresh": "array(8, 24, 32, 128) float16",
+     "n_chunks": "array() int64"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/gm_err",
+  "exists": true,
+  "n_files": 5,
+  "size_GB": 9.013e-06,
+  "ext": {
+   ".jsonl": 5
+  },
+  "name_patterns": {
+   "pN.jsonl": 4,
+   "smoke.jsonl": 1
+  },
+  "sample_names": [
+   "p0.jsonl",
+   "p1.jsonl",
+   "p2.jsonl",
+   "p3.jsonl",
+   "smoke.jsonl"
+  ],
+  "probes": [
+   {
+    "file": "smoke.jsonl",
+    "size_MB": 0.000426,
+    "structure": {
+     "video": "'JlrzSvCsIjE'",
+     "n_saved": "29",
+     "n_groups": "3269",
+     "median_abs_err": {
+      "A1": "0.4195033013820648",
+      "A2": "0.466676265001297",
+      "A3": "0.5323083400726318",
+      "A4": "0.5727980732917786",
+      "A5": "0.2618790417909622"
+     },
+     "mean_abs_err": {
+      "A1": "0.5261254851964265",
+      "A2": "0.5714101957431172",
+      "A3": "0.6470232528680022",
+      "A4": "0.703011063921868",
+      "A5": "0.35546065950363886"
+     },
+     "n_err": "16320",
+     "rotary_share_of_member_variance": "0.1964821681785943"
+    }
+   },
+   {
+    "file": "p3.jsonl",
+    "size_MB": 0.002148,
+    "structure": {
+     "video": "'lDlA7cfNk8A'",
+     "n_saved": "46",
+     "n_groups": "5705",
+     "median_abs_err": {
+      "A1": "0.409466877579689",
+      "A2": "0.4548029750585556",
+      "A3": "0.5222249925136566",
+      "A4": "0.5442769825458527",
+      "A5": "0.24990148097276688"
+     },
+     "mean_abs_err": {
+      "A1": "0.4760136594696058",
+      "A2": "0.5199484898106048",
+      "A3": "0.5918757760090159",
+      "A4": "0.6281386287773907",
+      "A5": "0.30100564769800925"
+     },
+     "n_err": "19136",
+     "rotary_share_of_member_variance": "0.20757354486816898"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/beacon",
+  "exists": true,
+  "n_files": 6,
+  "size_GB": 0.180308041,
+  "ext": {
+   ".jsonl": 3,
+   ".pt": 3
+  },
+  "name_patterns": {
+   "smoke_nq.jsonl": 1,
+   "final_smoke.pt": 1,
+   "ckpt.pt": 1,
+   "final.pt": 1,
+   "smoke_lvb.jsonl": 1,
+   "train_log.jsonl": 1
+  },
+  "sample_names": [
+   "ckpt.pt",
+   "final.pt",
+   "final_smoke.pt",
+   "smoke_lvb.jsonl",
+   "smoke_nq.jsonl",
+   "train_log.jsonl"
+  ],
+  "probes": [
+   {
+    "file": "smoke_nq.jsonl",
+    "size_MB": 0.004399,
+    "structure": {
+     "qid": "'3141642801_5'",
+     "type": "'CW'",
+     "answer": "'D'",
+     "ev_chunks": {
+      "list[2] first": "7"
+     },
+     "res": {
+      "240": {
+       "full KV": {
+        "list[5] first": "-2.8066000938415527"
+       },
+       "window only": {
+        "list[5] first": "-3.927500009536743"
+       },
+       "beacons, trained": {
+        "list[5] first": "-2.477400064468384"
+       },
+       "beacons, untrained (summary-prompt init)": {
+        "list[5] first": "-2.5329999923706055"
+       },
+       "raw later-use, same count as beacons": {
+        "list[5] first": "-3.4574999809265137"
+       },
+       "raw later-use 5%": {
+        "list[5] first": "-3.4955999851226807"
+       },
+       "raw later-use 5% + beacons": {
+        "list[5] first": "-2.3640999794006348"
+       },
+       "counts": {
+        "chunks": "19",
+        "beacons": "152",
+        "raw5": "683"
+       }
+      },
+      "480": {
+       "full KV": {
+        "list[5] first": "-1.9976999759674072"
+       },
+       "window only": {
+        "list[5] first": "-3.0553998947143555"
+       },
+       "beacons, trained": {
+        "list[5] first": "-2.1672000885009766"
+       },
+       "beacons, untrained (summary-prompt init)": {
+        "list[5] first": "-2.1654000282287598"
+       },
+       "raw later-use, same count as beacons": {
+        "list[5] first": "-2.6891000270843506"
+       },
+       "raw later-use 5%": {
+        "list[5] first": "-2.799499988555908"
+       },
+       "raw later-use 5% + beacons": {
+        "list[5] first": "-1.9996999502182007"
+       },
+       "counts": {
+        "chunks": "34",
+        "beacons": "272",
+        "raw5": "1223"
+       }
+      }
+     },
+     "sec": "25.1"
+    }
+   },
+   {
+    "file": "final.pt",
+    "size_MB": 59.959279,
+    "structure": {
+     "lora": {
+      "base_model.model.layers.0.linear_attn.out_proj.lora_A.default.weight": "tensor(16, 4096) float32",
+      "base_model.model.layers.0.linear_attn.out_proj.lora_B.default.weight": "tensor(4096, 16) float32",
+      "base_model.model.layers.0.linear_attn.in_proj_qkv.lora_A.default.weight": "tensor(16, 4096) float32",
+      "base_model.model.layers.0.linear_attn.in_proj_qkv.lora_B.default.weight": "tensor(8192, 16) float32",
+      "base_model.model.layers.0.linear_attn.in_proj_z.lora_A.default.weight": "tensor(16, 4096) float32",
+      "base_model.model.layers.0.linear_attn.in_proj_z.lora_B.default.weight": "tensor(4096, 16) float32",
+      "base_model.model.layers.1.linear_attn.out_proj.lora_A.default.weight": "tensor(16, 4096) float32",
+      "base_model.model.layers.1.linear_attn.out_proj.lora_B.default.weight": "tensor(4096, 16) float32",
+      "base_model.model.layers.1.linear_attn.in_proj_qkv.lora_A.default.weight": "tensor(16, 4096) float32",
+      "base_model.model.layers.1.linear_attn.in_proj_qkv.lora_B.default.weight": "tensor(8192, 16) float32",
+      "base_model.model.layers.1.linear_attn.in_proj_z.lora_A.default.weight": "tensor(16, 4096) float32",
+      "base_model.model.layers.1.linear_attn.in_proj_z.lora_B.default.weight": "tensor(4096, 16) float32",
+      "base_model.model.layers.2.linear_attn.out_proj.lora_A.default.weight": "tensor(16, 4096) float32",
+      "base_model.model.layers.2.linear_attn.out_proj.lora_B.default.weight": "tensor(4096, 16) float32",
+      "...": "208 keys total; e.g. base_model.model.layers.2.linear_attn.in_proj_qkv.lora_A.default.weight, base_model.model.layers.2.linear_attn.in_proj_qkv.lora_B.default.weight, base_model.model.layers.2.linear_attn.in_proj_z.lora_A.default.weight, base_model.model.layers.2.linear_attn.in_proj_z.lora_B.default.weight, base_model.model.layers.3.self_attn.q_proj.lora_A.default.weight"
+     },
+     "bemb": "tensor(8, 4096) float32"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/beacon2",
+  "exists": true,
+  "n_files": 3,
+  "size_GB": 0.120303098,
+  "ext": {
+   ".pt": 2,
+   ".jsonl": 1
+  },
+  "name_patterns": {
+   "ckpt.pt": 1,
+   "final.pt": 1,
+   "train_log.jsonl": 1
+  },
+  "sample_names": [
+   "ckpt.pt",
+   "final.pt",
+   "train_log.jsonl"
+  ],
+  "probes": [
+   {
+    "file": "train_log.jsonl",
+    "size_MB": 0.10706,
+    "structure": {
+     "i": "1",
+     "kl": "0.0974",
+     "hid": "0.0633",
+     "n_mem": "128",
+     "chunks": "22",
+     "kl_partner": "0.0936"
+    }
+   },
+   {
+    "file": "final.pt",
+    "size_MB": 59.959279,
+    "structure": {
+     "lora": {
+      "base_model.model.layers.0.linear_attn.out_proj.lora_A.default.weight": "tensor(16, 4096) float32",
+      "base_model.model.layers.0.linear_attn.out_proj.lora_B.default.weight": "tensor(4096, 16) float32",
+      "base_model.model.layers.0.linear_attn.in_proj_qkv.lora_A.default.weight": "tensor(16, 4096) float32",
+      "base_model.model.layers.0.linear_attn.in_proj_qkv.lora_B.default.weight": "tensor(8192, 16) float32",
+      "base_model.model.layers.0.linear_attn.in_proj_z.lora_A.default.weight": "tensor(16, 4096) float32",
+      "base_model.model.layers.0.linear_attn.in_proj_z.lora_B.default.weight": "tensor(4096, 16) float32",
+      "base_model.model.layers.1.linear_attn.out_proj.lora_A.default.weight": "tensor(16, 4096) float32",
+      "base_model.model.layers.1.linear_attn.out_proj.lora_B.default.weight": "tensor(4096, 16) float32",
+      "base_model.model.layers.1.linear_attn.in_proj_qkv.lora_A.default.weight": "tensor(16, 4096) float32",
+      "base_model.model.layers.1.linear_attn.in_proj_qkv.lora_B.default.weight": "tensor(8192, 16) float32",
+      "base_model.model.layers.1.linear_attn.in_proj_z.lora_A.default.weight": "tensor(16, 4096) float32",
+      "base_model.model.layers.1.linear_attn.in_proj_z.lora_B.default.weight": "tensor(4096, 16) float32",
+      "base_model.model.layers.2.linear_attn.out_proj.lora_A.default.weight": "tensor(16, 4096) float32",
+      "base_model.model.layers.2.linear_attn.out_proj.lora_B.default.weight": "tensor(4096, 16) float32",
+      "...": "208 keys total; e.g. base_model.model.layers.2.linear_attn.in_proj_qkv.lora_A.default.weight, base_model.model.layers.2.linear_attn.in_proj_qkv.lora_B.default.weight, base_model.model.layers.2.linear_attn.in_proj_z.lora_A.default.weight, base_model.model.layers.2.linear_attn.in_proj_z.lora_B.default.weight, base_model.model.layers.3.self_attn.q_proj.lora_A.default.weight"
+     },
+     "bemb": "tensor(8, 4096) float32"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/beacon2_smoke",
+  "exists": true,
+  "n_files": 3,
+  "size_GB": 0.120211296,
+  "ext": {
+   ".pt": 2,
+   ".jsonl": 1
+  },
+  "name_patterns": {
+   "final_smoke.pt": 1,
+   "ckpt.pt": 1,
+   "train_log.jsonl": 1
+  },
+  "sample_names": [
+   "ckpt.pt",
+   "final_smoke.pt",
+   "train_log.jsonl"
+  ],
+  "probes": [
+   {
+    "file": "train_log.jsonl",
+    "size_MB": 0.000528,
+    "structure": {
+     "i": "1",
+     "kl": "0.0974",
+     "hid": "0.0633",
+     "n_mem": "128",
+     "chunks": "22",
+     "kl_partner": "0.0936"
+    }
+   },
+   {
+    "file": "final_smoke.pt",
+    "size_MB": 59.974009,
+    "structure": {
+     "lora": {
+      "base_model.model.layers.0.linear_attn.out_proj.lora_A.default.weight": "tensor(16, 4096) float32",
+      "base_model.model.layers.0.linear_attn.out_proj.lora_B.default.weight": "tensor(4096, 16) float32",
+      "base_model.model.layers.0.linear_attn.in_proj_qkv.lora_A.default.weight": "tensor(16, 4096) float32",
+      "base_model.model.layers.0.linear_attn.in_proj_qkv.lora_B.default.weight": "tensor(8192, 16) float32",
+      "base_model.model.layers.0.linear_attn.in_proj_z.lora_A.default.weight": "tensor(16, 4096) float32",
+      "base_model.model.layers.0.linear_attn.in_proj_z.lora_B.default.weight": "tensor(4096, 16) float32",
+      "base_model.model.layers.1.linear_attn.out_proj.lora_A.default.weight": "tensor(16, 4096) float32",
+      "base_model.model.layers.1.linear_attn.out_proj.lora_B.default.weight": "tensor(4096, 16) float32",
+      "base_model.model.layers.1.linear_attn.in_proj_qkv.lora_A.default.weight": "tensor(16, 4096) float32",
+      "base_model.model.layers.1.linear_attn.in_proj_qkv.lora_B.default.weight": "tensor(8192, 16) float32",
+      "base_model.model.layers.1.linear_attn.in_proj_z.lora_A.default.weight": "tensor(16, 4096) float32",
+      "base_model.model.layers.1.linear_attn.in_proj_z.lora_B.default.weight": "tensor(4096, 16) float32",
+      "base_model.model.layers.2.linear_attn.out_proj.lora_A.default.weight": "tensor(16, 4096) float32",
+      "base_model.model.layers.2.linear_attn.out_proj.lora_B.default.weight": "tensor(4096, 16) float32",
+      "...": "208 keys total; e.g. base_model.model.layers.2.linear_attn.in_proj_qkv.lora_A.default.weight, base_model.model.layers.2.linear_attn.in_proj_qkv.lora_B.default.weight, base_model.model.layers.2.linear_attn.in_proj_z.lora_A.default.weight, base_model.model.layers.2.linear_attn.in_proj_z.lora_B.default.weight, base_model.model.layers.3.self_attn.q_proj.lora_A.default.weight"
+     },
+     "bemb": "tensor(8, 4096) float32"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/lvb_card2_pilot",
+  "exists": true,
+  "n_files": 36,
+  "size_GB": 0.164280192,
+  "ext": {
+   ".jsonl": 9,
+   ".json": 1,
+   ".pt": 26
+  },
+  "name_patterns": {
+   "pN_lrN.N_tauN.N_epN_ntN_rN_lamN.jsonl": 9,
+   "analysis.json": 1,
+   "rpNNKWbNdXk_lrN.N_tauN.N_epN_ntN_rN_lamN.pt": 1,
+   "NHjNIPIgUgN_lrN.N_tauN.N_epN_ntN_rN_lamN.pt": 1,
+   "CmNmaNIbcs_lrN.N_tauN.N_epN_ntN_rN_lamN.pt": 1,
+   "AeEYQNtNhA_lrN.N_tauN.N_epN_ntN_rN_lamN.pt": 1,
+   "JTa_UeNMSwc_lrN.N_tauN.N_epN_ntN_rN_lamN.pt": 1,
+   "NQdE--Y-xNU_lrN.N_tauN.N_epN_ntN_rN_lamN.pt": 1
+  },
+  "sample_names": [
+   "-WnyRMZqV1U_lr0.0001_tau0.15_ep4_nt128_r8_lam1.pt",
+   "1FsiZgGZU70_lr0.0001_tau0.15_ep4_nt128_r8_lam1.pt",
+   "2sriHX3PbXw_lr0.0001_tau0.15_ep4_nt128_r8_lam1.pt",
+   "7HjNIPIgUg4_lr0.0001_tau0.15_ep4_nt128_r8_lam1.pt",
+   "8QdE--Y-x7U_lr0.0001_tau0.15_ep4_nt128_r8_lam1.pt",
+   "AeEYQ62t8hA_lr0.0001_tau0.15_ep4_nt128_r8_lam1.pt"
+  ],
+  "probes": [
+   {
+    "file": "analysis.json",
+    "size_MB": 0.00254,
+    "structure": {
+     "n_q": "387",
+     "n_videos": "26",
+     "acc": {
+      "store": "0.5245",
+      "store + own LoRA": "0.5349",
+      "store + shuffled-provenance LoRA": "0.5271",
+      "store + other-video LoRA": "0.5168",
+      "store flash reference": "0.522"
+     },
+     "sdpa store vs flash reference letter agreement": "0.9793",
+     "store + own LoRA - store": {
+      "list[3] first": "0.0103"
+     },
+     "flips store + own LoRA vs store": {
+      "both": "181",
+      "only_first": "26",
+      "only_second": "22",
+      "neither": "158",
+      "share_of_second_correct_kept": "0.8916"
+     },
+     "store + own LoRA - store + other-video LoRA": {
+      "list[3] first": "0.0181"
+     },
+     "flips store + own LoRA vs store + other-video LoRA": {
+      "both": "189",
+      "only_first": "18",
+      "only_second": "11",
+      "neither": "169",
+      "share_of_second_correct_kept": "0.945"
+     },
+     "store + own LoRA - store + shuffled-provenance LoRA": {
+      "list[3] first": "0.0078"
+     },
+     "flips store + own LoRA vs store + shuffled-provenance LoRA": {
+      "both": "185",
+      "only_first": "22",
+      "only_second": "19",
+      "neither": "161",
+      "share_of_second_correct_kept": "0.9069"
+     },
+     "store + other-video LoRA - store": {
+      "list[3] first": "-0.0078"
+     },
+     "flips store + other-video LoRA vs store": {
+      "both": "179",
+      "only_first": "21",
+      "only_second": "24",
+      "neither": "163",
+      "share_of_second_correct_kept": "0.8818"
+     },
+     "store + shuffled-provenance LoRA - store": {
+      "list[3] first": "0.0026"
+     },
+     "flips store + shuffled-provenance LoRA vs store": {
+      "both": "177",
+      "only_first": "27",
+      "only_second": "26",
+      "neither": "157",
+      "share_of_second_correct_kept": "0.8719"
+     },
+     "...": "16 keys total; e.g. attention, training"
+    }
+   },
+   {
+    "file": "lora/moALQl818ZY_lr0.0001_tau0.15_ep4_nt128_r8_lam1.pt",
+    "size_MB": 6.303295,
+    "structure": {
+     "own": {
+      "list[8] first": {
+       "tuple[2] first": "tensor(8, 4096) float32"
+      }
+     },
+     "shuffled": {
+      "list[8] first": {
+       "tuple[2] first": "tensor(8, 4096) float32"
+      }
+     },
+     "info": {
+      "video": "'moALQl818ZY'",
+      "n_segments": "300",
+      "n_train": "128",
+      "n_held": "16",
+      "held_is_train": "False",
+      "n_store": "20227",
+      "held share, no LoRA": "0.01789",
+      "own loss first/last": {
+       "list[2] first": "4.5242"
+      },
+      "own train share first/last": {
+       "list[2] first": "0.0142"
+      },
+      "own held share": "0.02085",
+      "own sec": "137.8",
+      "own sec/step": "0.269",
+      "own kl first/last": {
+       "list[2] first": "0.08622"
+      },
+      "own B norm": "2.0539",
+      "...": "23 keys total; e.g. shuffled loss first/last, shuffled train share first/last, shuffled held share, shuffled sec, shuffled sec/step"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/lvb_card2_pilot/lora",
+  "exists": true,
+  "n_files": 26,
+  "size_GB": 0.16388567,
+  "ext": {
+   ".pt": 26
+  },
+  "name_patterns": {
+   "rpNNKWbNdXk_lrN.N_tauN.N_epN_ntN_rN_lamN.pt": 1,
+   "NHjNIPIgUgN_lrN.N_tauN.N_epN_ntN_rN_lamN.pt": 1,
+   "CmNmaNIbcs_lrN.N_tauN.N_epN_ntN_rN_lamN.pt": 1,
+   "AeEYQNtNhA_lrN.N_tauN.N_epN_ntN_rN_lamN.pt": 1,
+   "JTa_UeNMSwc_lrN.N_tauN.N_epN_ntN_rN_lamN.pt": 1,
+   "NQdE--Y-xNU_lrN.N_tauN.N_epN_ntN_rN_lamN.pt": 1,
+   "SNvPx-uNp_A_lrN.N_tauN.N_epN_ntN_rN_lamN.pt": 1,
+   "xiNrNhZeNTg_lrN.N_tauN.N_epN_ntN_rN_lamN.pt": 1
+  },
+  "sample_names": [
+   "-WnyRMZqV1U_lr0.0001_tau0.15_ep4_nt128_r8_lam1.pt",
+   "1FsiZgGZU70_lr0.0001_tau0.15_ep4_nt128_r8_lam1.pt",
+   "2sriHX3PbXw_lr0.0001_tau0.15_ep4_nt128_r8_lam1.pt",
+   "7HjNIPIgUg4_lr0.0001_tau0.15_ep4_nt128_r8_lam1.pt",
+   "8QdE--Y-x7U_lr0.0001_tau0.15_ep4_nt128_r8_lam1.pt",
+   "AeEYQ62t8hA_lr0.0001_tau0.15_ep4_nt128_r8_lam1.pt"
+  ],
+  "probes": [
+   {
+    "file": "rp4NKWb7dXk_lr0.0001_tau0.15_ep4_nt128_r8_lam1.pt",
+    "size_MB": 6.303295,
+    "structure": {
+     "own": {
+      "list[8] first": {
+       "tuple[2] first": "tensor(8, 4096) float32"
+      }
+     },
+     "shuffled": {
+      "list[8] first": {
+       "tuple[2] first": "tensor(8, 4096) float32"
+      }
+     },
+     "info": {
+      "video": "'rp4NKWb7dXk'",
+      "n_segments": "120",
+      "n_train": "120",
+      "n_held": "4",
+      "held_is_train": "True",
+      "n_store": "16826",
+      "held share, no LoRA": "0.0088",
+      "own loss first/last": {
+       "list[2] first": "3.5555"
+      },
+      "own train share first/last": {
+       "list[2] first": "0.01454"
+      },
+      "own held share": "0.01438",
+      "own sec": "114.6",
+      "own sec/step": "0.239",
+      "own kl first/last": {
+       "list[2] first": "0.08656"
+      },
+      "own B norm": "2.0311",
+      "...": "23 keys total; e.g. shuffled loss first/last, shuffled train share first/last, shuffled held share, shuffled sec, shuffled sec/step"
+     }
+    }
+   },
+   {
+    "file": "KktLi3UifPY_lr0.0001_tau0.15_ep4_nt128_r8_lam1.pt",
+    "size_MB": 6.303295,
+    "structure": {
+     "own": {
+      "list[8] first": {
+       "tuple[2] first": "tensor(8, 4096) float32"
+      }
+     },
+     "shuffled": {
+      "list[8] first": {
+       "tuple[2] first": "tensor(8, 4096) float32"
+      }
+     },
+     "info": {
+      "video": "'KktLi3UifPY'",
+      "n_segments": "371",
+      "n_train": "128",
+      "n_held": "16",
+      "held_is_train": "False",
+      "n_store": "18625",
+      "held share, no LoRA": "0.00612",
+      "own loss first/last": {
+       "list[2] first": "4.977"
+      },
+      "own train share first/last": {
+       "list[2] first": "0.00893"
+      },
+      "own held share": "0.00739",
+      "own sec": "79.4",
+      "own sec/step": "0.155",
+      "own kl first/last": {
+       "list[2] first": "0.08471"
+      },
+      "own B norm": "2.1165",
+      "...": "23 keys total; e.g. shuffled loss first/last, shuffled train share first/last, shuffled held share, shuffled sec, shuffled sec/step"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/lvb_card2_smoke2",
+  "exists": true,
+  "n_files": 15,
+  "size_GB": 0.07570473,
+  "ext": {
+   ".jsonl": 3,
+   ".pt": 12
+  },
+  "name_patterns": {
+   "pN_lrN.N_tauN.N_epN_ntN_rN_lamN_qN.jsonl": 2,
+   "NFsiZgGZUN_lrN.N_tauN.N_epN_ntN_rN_lamN_qN.pt": 2,
+   "-WnyRMZqVNU_lrN.N_tauN.N_epN_ntN_rN_lamN_qN.pt": 2,
+   "NHjNIPIgUgN_lrN.N_tauN.N_epN_ntN_rN_lamN_qN.pt": 2,
+   "NsriHXNPbXw_lrN.N_tauN.N_epN_ntN_rN_lamN_qN.pt": 2,
+   "pN_lrN.N_tauN.N_epN_ntN_rN_lamN.N_qN.jsonl": 1,
+   "NHjNIPIgUgN_lrN.N_tauN.N_epN_ntN_rN_lamN.N_qN.pt": 1,
+   "NFsiZgGZUN_lrN.N_tauN.N_epN_ntN_rN_lamN.N_qN.pt": 1
+  },
+  "sample_names": [
+   "-WnyRMZqV1U_lr0.0001_tau0.15_ep4_nt128_r8_lam0.1_q5.pt",
+   "-WnyRMZqV1U_lr0.0001_tau0.15_ep4_nt128_r8_lam1_q5.pt",
+   "-WnyRMZqV1U_lr0.0003_tau0.15_ep3_nt128_r8_lam1_q5.pt",
+   "1FsiZgGZU70_lr0.0001_tau0.15_ep4_nt128_r8_lam0.1_q5.pt",
+   "1FsiZgGZU70_lr0.0001_tau0.15_ep4_nt128_r8_lam1_q5.pt",
+   "1FsiZgGZU70_lr0.0003_tau0.15_ep3_nt128_r8_lam1_q5.pt"
+  ],
+  "probes": [
+   {
+    "file": "p0_lr0.0001_tau0.15_ep4_nt128_r8_lam1_q5.jsonl",
+    "size_MB": 0.021081,
+    "structure": {
+     "uid": "'1734'",
+     "video": "'-WnyRMZqV1U'",
+     "answer": "'C'",
+     "kind": "'q'",
+     "other_video": "'1FsiZgGZU70'",
+     "n_store": "21872",
+     "n_evidence": "12",
+     "res": {
+      "store": {
+       "list[4] first": "-1.97160005569458"
+      },
+      "store + own LoRA": {
+       "list[4] first": "-1.7378000020980835"
+      },
+      "store + shuffled-provenance LoRA": {
+       "list[4] first": "-1.8722000122070312"
+      },
+      "store + other-video LoRA": {
+       "list[4] first": "-1.947700023651123"
+      },
+      "store flash reference": {
+       "list[4] first": "-2.027400016784668"
+      }
+     },
+     "res_mass": {
+      "store": {
+       "evidence": "7e-05"
+      },
+      "store + own LoRA": {
+       "evidence": "0.00014"
+      },
+      "store + shuffled-provenance LoRA": {
+       "evidence": "0.00014"
+      },
+      "store + other-video LoRA": {
+       "evidence": "9e-05"
+      }
+     }
+    }
+   },
+   {
+    "file": "lora/1FsiZgGZU70_lr0.0003_tau0.15_ep3_nt128_r8_lam1_q5.pt",
+    "size_MB": 6.303409,
+    "structure": {
+     "own": {
+      "list[8] first": {
+       "tuple[2] first": "tensor(8, 4096) float32"
+      }
+     },
+     "shuffled": {
+      "list[8] first": {
+       "tuple[2] first": "tensor(8, 4096) float32"
+      }
+     },
+     "info": {
+      "video": "'1FsiZgGZU70'",
+      "n_segments": "136",
+      "n_train": "128",
+      "n_held": "8",
+      "held_is_train": "False",
+      "n_store": "19330",
+      "held share, no LoRA": "0.01666",
+      "own loss first/last": {
+       "list[2] first": "3.719"
+      },
+      "own train share first/last": {
+       "list[2] first": "0.0186"
+      },
+      "own held share": "0.02226",
+      "own sec": "97.3",
+      "own sec/step": "0.253",
+      "own kl first/last": {
+       "list[2] first": "0.2485"
+      },
+      "own B norm": "3.4637",
+      "...": "23 keys total; e.g. shuffled loss first/last, shuffled train share first/last, shuffled held share, shuffled sec, shuffled sec/step"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/lvb_card2_smoke3",
+  "exists": true,
+  "n_files": 15,
+  "size_GB": 0.075724625,
+  "ext": {
+   ".jsonl": 3,
+   ".pt": 12
+  },
+  "name_patterns": {
+   "pN_lrN.N_tauN.N_epN_ntN_rN_lamN_instoreN.N_selfqa_qN.jsonl": 3,
+   "NsriHXNPbXw_lrN.N_tauN.N_epN_ntN_rN_lamN_instoreN.N_selfqa_qN.pt": 3,
+   "NFsiZgGZUN_lrN.N_tauN.N_epN_ntN_rN_lamN_instoreN.N_selfqa_qN.pt": 3,
+   "NHjNIPIgUgN_lrN.N_tauN.N_epN_ntN_rN_lamN_instoreN.N_selfqa_qN.pt": 3,
+   "-WnyRMZqVNU_lrN.N_tauN.N_epN_ntN_rN_lamN_instoreN.N_selfqa_qN.pt": 3
+  },
+  "sample_names": [
+   "-WnyRMZqV1U_lr0.0001_tau0.15_ep2_nt128_r8_lam1_instore0.3_selfqa_q5.pt",
+   "-WnyRMZqV1U_lr0.0003_tau0.15_ep2_nt128_r8_lam1_instore0.3_selfqa_q5.pt",
+   "-WnyRMZqV1U_lr0.001_tau0.15_ep2_nt128_r8_lam1_instore0.3_selfqa_q5.pt",
+   "1FsiZgGZU70_lr0.0001_tau0.15_ep2_nt128_r8_lam1_instore0.3_selfqa_q5.pt",
+   "1FsiZgGZU70_lr0.0003_tau0.15_ep2_nt128_r8_lam1_instore0.3_selfqa_q5.pt",
+   "1FsiZgGZU70_lr0.001_tau0.15_ep2_nt128_r8_lam1_instore0.3_selfqa_q5.pt"
+  ],
+  "probes": [
+   {
+    "file": "p0_lr0.0003_tau0.15_ep2_nt128_r8_lam1_instore0.3_selfqa_q5.jsonl",
+    "size_MB": 0.023146,
+    "structure": {
+     "uid": "'1734'",
+     "video": "'-WnyRMZqV1U'",
+     "answer": "'C'",
+     "kind": "'q'",
+     "other_video": "'1FsiZgGZU70'",
+     "n_store": "21872",
+     "n_evidence": "12",
+     "res": {
+      "store": {
+       "list[4] first": "-1.97160005569458"
+      },
+      "store + own LoRA": {
+       "list[4] first": "-2.1803998947143555"
+      },
+      "store + shuffled-provenance LoRA": {
+       "list[4] first": "-2.769399881362915"
+      },
+      "store + other-video LoRA": {
+       "list[4] first": "-2.1654000282287598"
+      },
+      "store flash reference": {
+       "list[4] first": "-2.027400016784668"
+      }
+     },
+     "res_mass": {
+      "store": {
+       "evidence": "7e-05",
+       "store": "0.26005"
+      },
+      "store + own LoRA": {
+       "evidence": "5e-05",
+       "store": "0.27353"
+      },
+      "store + shuffled-provenance LoRA": {
+       "evidence": "7e-05",
+       "store": "0.3105"
+      },
+      "store + other-video LoRA": {
+       "evidence": "5e-05",
+       "store": "0.29606"
+      }
+     }
+    }
+   },
+   {
+    "file": "lora/2sriHX3PbXw_lr0.0003_tau0.15_ep2_nt128_r8_lam1_instore0.3_selfqa_q5.pt",
+    "size_MB": 6.304605,
+    "structure": {
+     "own": {
+      "list[8] first": {
+       "tuple[2] first": "tensor(8, 4096) float32"
+      }
+     },
+     "shuffled": {
+      "list[8] first": {
+       "tuple[2] first": "tensor(8, 4096) float32"
+      }
+     },
+     "info": {
+      "video": "'2sriHX3PbXw'",
+      "n_segments": "109",
+      "n_train": "109",
+      "n_train_texts": "218",
+      "n_held": "4",
+      "held_is_train": "True",
+      "n_store": "15555",
+      "loss": "'instore'",
+      "text": "'selfqa'",
+      "held share, no LoRA": "0.01539",
+      "held total share, no LoRA": "0.00837",
+      "own loss first/last": {
+       "list[2] first": "3.6401"
+      },
+      "own train share first/last": {
+       "list[2] first": "0.01672"
+      },
+      "own held share": "0.02022",
+      "...": "29 keys total; e.g. own held total share, own sec, own sec/step, own kl first/last, own B norm"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/evrep",
+  "exists": true,
+  "n_files": 6,
+  "size_GB": 0.007723929,
+  "ext": {
+   ".jsonl": 6
+  },
+  "name_patterns": {
+   "pN.jsonl": 6
+  },
+  "sample_names": [
+   "p0.jsonl",
+   "p1.jsonl",
+   "p2.jsonl",
+   "p3.jsonl",
+   "p4.jsonl",
+   "p5.jsonl"
+  ],
+  "probes": [
+   {
+    "file": "p1.jsonl",
+    "size_MB": 1.280052,
+    "structure": {
+     "qid": "'6160350737_7'",
+     "type": "'DC'",
+     "answer": "'A'",
+     "res": {
+      "120": {
+       "full": {
+        "lp": "list[5]",
+        "err": "0.0",
+        "mass": "0.64569",
+        "stored": "12185",
+        "attended": "12185"
+       },
+       "window only": {
+        "lp": "list[5]",
+        "err": "0.41556",
+        "mass": "0.0",
+        "stored": "0",
+        "attended": "0"
+       },
+       "all evicted as representatives, similarity 0.95": {
+        "lp": "list[5]",
+        "err": "0.00144",
+        "mass": "0.65952",
+        "stored": "12093",
+        "attended": "12185"
+       },
+       "all evicted as representatives, similarity 0.9": {
+        "lp": "list[5]",
+        "err": "0.00213",
+        "mass": "0.66483",
+        "stored": "11614",
+        "attended": "12185"
+       },
+       "all evicted as representatives, similarity 0.85": {
+        "lp": "list[5]",
+        "err": "0.00315",
+        "mass": "0.6688",
+        "stored": "10370",
+        "attended": "12185"
+       },
+       "all evicted as representatives, similarity 0.8": {
+        "lp": "list[5]",
+        "err": "0.00596",
+        "mass": "0.67793",
+        "stored": "8687",
+        "attended": "12185"
+       },
+       "all evicted as representatives, similarity 0.7": {
+        "lp": "list[5]",
+        "err": "0.02279",
+        "mass": "0.70545",
+        "stored": "5165",
+        "attended": "12185"
+       },
+       "all evicted as representatives, similarity 0.6": {
+        "lp": "list[5]",
+        "err": "0.05049",
+        "mass": "0.73449",
+        "stored": "2740",
+        "attended": "12185"
+       },
+       "all evicted as representatives, similarity 0.5": {
+        "lp": "list[5]",
+        "err": "0.09459",
+        "mass": "0.79223",
+        "stored": "1317",
+        "attended": "12185"
+       },
+       "all evicted as representatives, similarity 0.8, each counted once": {
+        "lp": "list[5]",
+        "err": "0.00751",
+        "mass": "0.57357",
+        "stored": "8687",
+        "attended": "8687"
+       },
+       "all evicted as representatives, similarity 0.8, most recent member as representative": {
+        "lp": "list[5]",
+        "err": "0.0045",
+        "mass": "0.62662",
+        "stored": "8687",
+        "attended": "12185"
+       },
+       "128: exact most-used": {
+        "lp": "list[5]",
+        "err": "0.3571",
+        "mass": "0.27394",
+        "stored": "128",
+        "attended": "128"
+       },
+       "128: equal share per segment, counted": {
+        "lp": "list[5]",
+        "err": "0.49342",
+        "mass": "0.88179",
+        "stored": "128",
+        "attended": "12185"
+       },
+       "128: most-used groups, similarity 0.9, counted": {
+        "lp": "list[5]",
+        "err": "0.42695",
+        "mass": "0.31978",
+        "stored": "128",
+        "attended": "236"
+       },
+       "...": "37 keys total; e.g. 128: most-used groups, similarity 0.8, counted, 128: most-used groups, similarity 0.8, counted once, 128: most-used groups, similarity 0.7, counted, 256: exact most-used, 256: equal share per segment, counted"
+      },
+      "240": {
+       "full": {
+        "lp": "list[5]",
+        "err": "0.0",
+        "mass": "0.69132",
+        "stored": "17225",
+        "attended": "17225"
+       },
+       "window only": {
+        "lp": "list[5]",
+        "err": "1.05947",
+        "mass": "0.0",
+        "stored": "0",
+        "attended": "0"
+       },
+       "all evicted as representatives, similarity 0.95": {
+        "lp": "list[5]",
+        "err": "0.00165",
+        "mass": "0.70385",
+        "stored": "17090",
+        "attended": "17225"
+       },
+       "all evicted as representatives, similarity 0.9": {
+        "lp": "list[5]",
+        "err": "0.00272",
+        "mass": "0.70968",
+        "stored": "16387",
+        "attended": "17225"
+       },
+       "all evicted as representatives, similarity 0.85": {
+        "lp": "list[5]",
+        "err": "0.0035",
+        "mass": "0.7134",
+        "stored": "14611",
+        "attended": "17225"
+       },
+       "all evicted as representatives, similarity 0.8": {
+        "lp": "list[5]",
+        "err": "0.00595",
+        "mass": "0.72107",
+        "stored": "12188",
+        "attended": "17225"
+       },
+       "all evicted as representatives, similarity 0.7": {
+        "lp": "list[5]",
+        "err": "0.02067",
+        "mass": "0.74609",
+        "stored": "7171",
+        "attended": "17225"
+       },
+       "all evicted as representatives, similarity 0.6": {
+        "lp": "list[5]",
+        "err": "0.05508",
+        "mass": "0.77639",
+        "stored": "3726",
+        "attended": "17225"
+       },
+       "all evicted as representatives, similarity 0.5": {
+        "lp": "list[5]",
+        "err": "0.09982",
+        "mass": "0.82844",
+        "stored": "1754",
+        "attended": "17225"
+       },
+       "all evicted as representatives, similarity 0.8, each counted once": {
+        "lp": "list[5]",
+        "err": "0.00789",
+        "mass": "0.62318",
+        "stored": "12188",
+        "attended": "12188"
+       },
+       "all evicted as representatives, similarity 0.8, most recent member as representative": {
+        "lp": "list[5]",
+        "err": "0.00458",
+        "mass": "0.66965",
+        "stored": "12188",
+        "attended": "17225"
+       },
+       "128: exact most-used": {
+        "lp": "list[5]",
+        "err": "0.84796",
+        "mass": "0.32977",
+        "stored": "128",
+        "attended": "128"
+       },
+       "128: equal share per segment, counted": {
+        "lp": "list[5]",
+        "err": "0.83965",
+        "mass": "0.94243",
+        "stored": "121",
+        "attended": "17225"
+       },
+       "128: most-used groups, similarity 0.9, counted": {
+        "lp": "list[5]",
+        "err": "1.02262",
+        "mass": "0.38229",
+        "stored": "128",
+        "attended": "256"
+       },
+       "...": "37 keys total; e.g. 128: most-used groups, similarity 0.8, counted, 128: most-used groups, similarity 0.8, counted once, 128: most-used groups, similarity 0.7, counted, 256: exact most-used, 256: equal share per segment, counted"
+      },
+      "480": {
+       "full": {
+        "lp": "list[5]",
+        "err": "0.0",
+        "mass": "0.73515",
+        "stored": "28025",
+        "attended": "28025"
+       },
+       "window only": {
+        "lp": "list[5]",
+        "err": "0.89929",
+        "mass": "0.0",
+        "stored": "0",
+        "attended": "0"
+       },
+       "all evicted as representatives, similarity 0.95": {
+        "lp": "list[5]",
+        "err": "0.00261",
+        "mass": "0.74777",
+        "stored": "27702",
+        "attended": "28025"
+       },
+       "all evicted as representatives, similarity 0.9": {
+        "lp": "list[5]",
+        "err": "0.00412",
+        "mass": "0.75341",
+        "stored": "26203",
+        "attended": "28025"
+       },
+       "all evicted as representatives, similarity 0.85": {
+        "lp": "list[5]",
+        "err": "0.00477",
+        "mass": "0.75707",
+        "stored": "22982",
+        "attended": "28025"
+       },
+       "all evicted as representatives, similarity 0.8": {
+        "lp": "list[5]",
+        "err": "0.00683",
+        "mass": "0.76498",
+        "stored": "18952",
+        "attended": "28025"
+       },
+       "all evicted as representatives, similarity 0.7": {
+        "lp": "list[5]",
+        "err": "0.02194",
+        "mass": "0.78839",
+        "stored": "11075",
+        "attended": "28025"
+       },
+       "all evicted as representatives, similarity 0.6": {
+        "lp": "list[5]",
+        "err": "0.06151",
+        "mass": "0.81575",
+        "stored": "5743",
+        "attended": "28025"
+       },
+       "all evicted as representatives, similarity 0.5": {
+        "lp": "list[5]",
+        "err": "0.10923",
+        "mass": "0.86516",
+        "stored": "2702",
+        "attended": "28025"
+       },
+       "all evicted as representatives, similarity 0.8, each counted once": {
+        "lp": "list[5]",
+        "err": "0.00931",
+        "mass": "0.66995",
+        "stored": "18952",
+        "attended": "18952"
+       },
+       "all evicted as representatives, similarity 0.8, most recent member as representative": {
+        "lp": "list[5]",
+        "err": "0.00468",
+        "mass": "0.71509",
+        "stored": "18952",
+        "attended": "28025"
+       },
+       "128: exact most-used": {
+        "lp": "list[5]",
+        "err": "1.01553",
+        "mass": "0.29082",
+        "stored": "128",
+        "attended": "128"
+       },
+       "128: equal share per segment, counted": {
+        "lp": "list[5]",
+        "err": "1.21661",
+        "mass": "0.95192",
+        "stored": "128",
+        "attended": "28025"
+       },
+       "128: most-used groups, similarity 0.9, counted": {
+        "lp": "list[5]",
+        "err": "1.18164",
+        "mass": "0.37182",
+        "stored": "128",
+        "attended": "325"
+       },
+       "...": "37 keys total; e.g. 128: most-used groups, similarity 0.8, counted, 128: most-used groups, similarity 0.8, counted once, 128: most-used groups, similarity 0.7, counted, 256: exact most-used, 256: equal share per segment, counted"
+      }
+     },
+     "info": {
+      "120": {
+       "N": "12185",
+       "segments": "8",
+       "ev_tokens": "2880",
+       "groups": {
+        "0.95": "12093",
+        "0.9": "11614",
+        "0.85": "10370",
+        "0.8": "8687",
+        "0.7": "5165",
+        "0.6": "2740",
+        "0.5": "1317"
+       }
+      },
+      "240": {
+       "N": "17225",
+       "segments": "11",
+       "ev_tokens": "2880",
+       "groups": {
+        "0.95": "17090",
+        "0.9": "16387",
+        "0.85": "14611",
+        "0.8": "12188",
+        "0.7": "7171",
+        "0.6": "3726",
+        "0.5": "1754"
+       }
+      },
+      "480": {
+       "N": "28025",
+       "segments": "16",
+       "ev_tokens": "2880",
+       "groups": {
+        "0.95": "27702",
+        "0.9": "26203",
+        "0.85": "22982",
+        "0.8": "18952",
+        "0.7": "11075",
+        "0.6": "5743",
+        "0.5": "2702"
+       }
+      }
+     },
+     "sec": "103.3"
+    }
+   },
+   {
+    "file": "p5.jsonl",
+    "size_MB": 1.288864,
+    "structure": {
+     "qid": "'4967866673_4'",
+     "type": "'DL'",
+     "answer": "'B'",
+     "res": {
+      "120": {
+       "full": {
+        "lp": "list[5]",
+        "err": "0.0",
+        "mass": "0.60452",
+        "stored": "11465",
+        "attended": "11465"
+       },
+       "window only": {
+        "lp": "list[5]",
+        "err": "0.29231",
+        "mass": "0.0",
+        "stored": "0",
+        "attended": "0"
+       },
+       "all evicted as representatives, similarity 0.95": {
+        "lp": "list[5]",
+        "err": "0.00039",
+        "mass": "0.61208",
+        "stored": "11357",
+        "attended": "11465"
+       },
+       "all evicted as representatives, similarity 0.9": {
+        "lp": "list[5]",
+        "err": "0.00076",
+        "mass": "0.61563",
+        "stored": "10747",
+        "attended": "11465"
+       },
+       "all evicted as representatives, similarity 0.85": {
+        "lp": "list[5]",
+        "err": "0.00404",
+        "mass": "0.62107",
+        "stored": "9349",
+        "attended": "11465"
+       },
+       "all evicted as representatives, similarity 0.8": {
+        "lp": "list[5]",
+        "err": "0.00903",
+        "mass": "0.63387",
+        "stored": "7610",
+        "attended": "11465"
+       },
+       "all evicted as representatives, similarity 0.7": {
+        "lp": "list[5]",
+        "err": "0.03233",
+        "mass": "0.67013",
+        "stored": "4534",
+        "attended": "11465"
+       },
+       "all evicted as representatives, similarity 0.6": {
+        "lp": "list[5]",
+        "err": "0.08788",
+        "mass": "0.71155",
+        "stored": "2414",
+        "attended": "11465"
+       },
+       "all evicted as representatives, similarity 0.5": {
+        "lp": "list[5]",
+        "err": "0.11427",
+        "mass": "0.772",
+        "stored": "1198",
+        "attended": "11465"
+       },
+       "all evicted as representatives, similarity 0.8, each counted once": {
+        "lp": "list[5]",
+        "err": "0.00682",
+        "mass": "0.52466",
+        "stored": "7610",
+        "attended": "7610"
+       },
+       "all evicted as representatives, similarity 0.8, most recent member as representative": {
+        "lp": "list[5]",
+        "err": "0.00464",
+        "mass": "0.57413",
+        "stored": "7610",
+        "attended": "11465"
+       },
+       "128: exact most-used": {
+        "lp": "list[5]",
+        "err": "0.23504",
+        "mass": "0.23919",
+        "stored": "128",
+        "attended": "128"
+       },
+       "128: equal share per segment, counted": {
+        "lp": "list[5]",
+        "err": "0.30181",
+        "mass": "0.84486",
+        "stored": "126",
+        "attended": "11465"
+       },
+       "128: most-used groups, similarity 0.9, counted": {
+        "lp": "list[5]",
+        "err": "0.2167",
+        "mass": "0.28714",
+        "stored": "128",
+        "attended": "296"
+       },
+       "...": "37 keys total; e.g. 128: most-used groups, similarity 0.8, counted, 128: most-used groups, similarity 0.8, counted once, 128: most-used groups, similarity 0.7, counted, 256: exact most-used, 256: equal share per segment, counted"
+      },
+      "240": {
+       "full": {
+        "lp": "list[5]",
+        "err": "0.0",
+        "mass": "0.64648",
+        "stored": "17225",
+        "attended": "17225"
+       },
+       "window only": {
+        "lp": "list[5]",
+        "err": "0.46935",
+        "mass": "0.0",
+        "stored": "0",
+        "attended": "0"
+       },
+       "all evicted as representatives, similarity 0.95": {
+        "lp": "list[5]",
+        "err": "0.0011",
+        "mass": "0.65805",
+        "stored": "17024",
+        "attended": "17225"
+       },
+       "all evicted as representatives, similarity 0.9": {
+        "lp": "list[5]",
+        "err": "0.00156",
+        "mass": "0.6625",
+        "stored": "15995",
+        "attended": "17225"
+       },
+       "all evicted as representatives, similarity 0.85": {
+        "lp": "list[5]",
+        "err": "0.00463",
+        "mass": "0.66808",
+        "stored": "13800",
+        "attended": "17225"
+       },
+       "all evicted as representatives, similarity 0.8": {
+        "lp": "list[5]",
+        "err": "0.00931",
+        "mass": "0.68",
+        "stored": "11160",
+        "attended": "17225"
+       },
+       "all evicted as representatives, similarity 0.7": {
+        "lp": "list[5]",
+        "err": "0.02895",
+        "mass": "0.71152",
+        "stored": "6564",
+        "attended": "17225"
+       },
+       "all evicted as representatives, similarity 0.6": {
+        "lp": "list[5]",
+        "err": "0.07886",
+        "mass": "0.75052",
+        "stored": "3451",
+        "attended": "17225"
+       },
+       "all evicted as representatives, similarity 0.5": {
+        "lp": "list[5]",
+        "err": "0.11098",
+        "mass": "0.81432",
+        "stored": "1705",
+        "attended": "17225"
+       },
+       "all evicted as representatives, similarity 0.8, each counted once": {
+        "lp": "list[5]",
+        "err": "0.00747",
+        "mass": "0.57009",
+        "stored": "11160",
+        "attended": "11160"
+       },
+       "all evicted as representatives, similarity 0.8, most recent member as representative": {
+        "lp": "list[5]",
+        "err": "0.00526",
+        "mass": "0.6165",
+        "stored": "11160",
+        "attended": "17225"
+       },
+       "128: exact most-used": {
+        "lp": "list[5]",
+        "err": "0.4185",
+        "mass": "0.25557",
+        "stored": "128",
+        "attended": "128"
+       },
+       "128: equal share per segment, counted": {
+        "lp": "list[5]",
+        "err": "0.54092",
+        "mass": "0.91964",
+        "stored": "126",
+        "attended": "17225"
+       },
+       "128: most-used groups, similarity 0.9, counted": {
+        "lp": "list[5]",
+        "err": "0.39548",
+        "mass": "0.2982",
+        "stored": "128",
+        "attended": "365"
+       },
+       "...": "37 keys total; e.g. 128: most-used groups, similarity 0.8, counted, 128: most-used groups, similarity 0.8, counted once, 128: most-used groups, similarity 0.7, counted, 256: exact most-used, 256: equal share per segment, counted"
+      },
+      "480": {
+       "full": {
+        "lp": "list[5]",
+        "err": "0.0",
+        "mass": "0.70946",
+        "stored": "28025",
+        "attended": "28025"
+       },
+       "window only": {
+        "lp": "list[5]",
+        "err": "0.48803",
+        "mass": "0.0",
+        "stored": "0",
+        "attended": "0"
+       },
+       "all evicted as representatives, similarity 0.95": {
+        "lp": "list[5]",
+        "err": "0.00206",
+        "mass": "0.72145",
+        "stored": "27726",
+        "attended": "28025"
+       },
+       "all evicted as representatives, similarity 0.9": {
+        "lp": "list[5]",
+        "err": "0.00235",
+        "mass": "0.72507",
+        "stored": "26169",
+        "attended": "28025"
+       },
+       "all evicted as representatives, similarity 0.85": {
+        "lp": "list[5]",
+        "err": "0.00488",
+        "mass": "0.73129",
+        "stored": "22869",
+        "attended": "28025"
+       },
+       "all evicted as representatives, similarity 0.8": {
+        "lp": "list[5]",
+        "err": "0.00884",
+        "mass": "0.74216",
+        "stored": "18759",
+        "attended": "28025"
+       },
+       "all evicted as representatives, similarity 0.7": {
+        "lp": "list[5]",
+        "err": "0.02418",
+        "mass": "0.76948",
+        "stored": "11245",
+        "attended": "28025"
+       },
+       "all evicted as representatives, similarity 0.6": {
+        "lp": "list[5]",
+        "err": "0.07596",
+        "mass": "0.80337",
+        "stored": "5943",
+        "attended": "28025"
+       },
+       "all evicted as representatives, similarity 0.5": {
+        "lp": "list[5]",
+        "err": "0.10479",
+        "mass": "0.85115",
+        "stored": "2948",
+        "attended": "28025"
+       },
+       "all evicted as representatives, similarity 0.8, each counted once": {
+        "lp": "list[5]",
+        "err": "0.00906",
+        "mass": "0.63746",
+        "stored": "18759",
+        "attended": "18759"
+       },
+       "all evicted as representatives, similarity 0.8, most recent member as representative": {
+        "lp": "list[5]",
+        "err": "0.00616",
+        "mass": "0.68571",
+        "stored": "18759",
+        "attended": "28025"
+       },
+       "128: exact most-used": {
+        "lp": "list[5]",
+        "err": "0.56526",
+        "mass": "0.23897",
+        "stored": "128",
+        "attended": "128"
+       },
+       "128: equal share per segment, counted": {
+        "lp": "list[5]",
+        "err": "1.77499",
+        "mass": "0.95918",
+        "stored": "119",
+        "attended": "28025"
+       },
+       "128: most-used groups, similarity 0.9, counted": {
+        "lp": "list[5]",
+        "err": "0.56659",
+        "mass": "0.32778",
+        "stored": "128",
+        "attended": "373"
+       },
+       "...": "37 keys total; e.g. 128: most-used groups, similarity 0.8, counted, 128: most-used groups, similarity 0.8, counted once, 128: most-used groups, similarity 0.7, counted, 256: exact most-used, 256: equal share per segment, counted"
+      }
+     },
+     "info": {
+      "120": {
+       "N": "11465",
+       "segments": "6",
+       "ev_tokens": "2880",
+       "groups": {
+        "0.95": "11357",
+        "0.9": "10747",
+        "0.85": "9349",
+        "0.8": "7610",
+        "0.7": "4534",
+        "0.6": "2414",
+        "0.5": "1198"
+       }
+      },
+      "240": {
+       "N": "17225",
+       "segments": "9",
+       "ev_tokens": "2880",
+       "groups": {
+        "0.95": "17024",
+        "0.9": "15995",
+        "0.85": "13800",
+        "0.8": "11160",
+        "0.7": "6564",
+        "0.6": "3451",
+        "0.5": "1705"
+       }
+      },
+      "480": {
+       "N": "28025",
+       "segments": "17",
+       "ev_tokens": "2880",
+       "groups": {
+        "0.95": "27726",
+        "0.9": "26169",
+        "0.85": "22869",
+        "0.8": "18759",
+        "0.7": "11245",
+        "0.6": "5943",
+        "0.5": "2948"
+       }
+      }
+     },
+     "sec": "67.8"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/tstate_smoke",
+  "exists": true,
+  "n_files": 2,
+  "size_GB": 2.7918e-05,
+  "ext": {
+   ".jsonl": 2
+  },
+  "name_patterns": {
+   "lvb.jsonl": 1,
+   "nq.jsonl": 1
+  },
+  "sample_names": [
+   "lvb.jsonl",
+   "nq.jsonl"
+  ],
+  "probes": [
+   {
+    "file": "nq.jsonl",
+    "size_MB": 0.010432,
+    "structure": {
+     "qid": "'3141642801_5'",
+     "type": "'CW'",
+     "answer": "'D'",
+     "ev_chunks": {
+      "list[2] first": "7"
+     },
+     "res": {
+      "240": {
+       "base model, full KV": {
+        "list[5] first": "-2.9244000911712646"
+       },
+       "base model, window only": {
+        "list[5] first": "-3.9274001121520996"
+       },
+       "base model, state cleared": {
+        "list[5] first": "-4.127600193023682"
+       },
+       "base model, window + raw 5%": {
+        "list[5] first": "-3.6345999240875244"
+       },
+       "base model, state cleared + raw 5%": {
+        "list[5] first": "-4.021999835968018"
+       },
+       "n_raw5": "683",
+       "trained state, window only": {
+        "list[5] first": "-3.013400077819824"
+       },
+       "trained state, state cleared": {
+        "list[5] first": "-2.846400022506714"
+       },
+       "trained state, window + raw 5%": {
+        "list[5] first": "-3.3292999267578125"
+       },
+       "trained state, state cleared + raw 5%": {
+        "list[5] first": "-2.874000072479248"
+       }
+      },
+      "480": {
+       "base model, full KV": {
+        "list[5] first": "-1.9987000226974487"
+       },
+       "base model, window only": {
+        "list[5] first": "-3.0664000511169434"
+       },
+       "base model, state cleared": {
+        "list[5] first": "-2.6484999656677246"
+       },
+       "base model, window + raw 5%": {
+        "list[5] first": "-2.872999906539917"
+       },
+       "base model, state cleared + raw 5%": {
+        "list[5] first": "-2.635999917984009"
+       },
+       "n_raw5": "1223",
+       "trained state, window only": {
+        "list[5] first": "-3.2279000282287598"
+       },
+       "trained state, state cleared": {
+        "list[5] first": "-2.0099000930786133"
+       },
+       "trained state, window + raw 5%": {
+        "list[5] first": "-3.2769999504089355"
+       },
+       "trained state, state cleared + raw 5%": {
+        "list[5] first": "-2.196500062942505"
+       }
+      }
+     },
+     "sec": "55.6"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/lvu_oracle_ecbench/results/oracle_9b_full/scores",
+  "exists": true,
+  "n_files": 326,
+  "size_GB": 0.25310734,
+  "ext": {
+   ".npz": 326
+  },
+  "name_patterns": {
+   "N_N.npz": 326
+  },
+  "sample_names": [
+   "100_1191.npz",
+   "100_1195.npz",
+   "100_1197.npz",
+   "100_1199.npz",
+   "101_1201.npz",
+   "101_1203.npz"
+  ],
+  "probes": [
+   {
+    "file": "17_201.npz",
+    "size_MB": 0.148214,
+    "structure": {
+     "q_10": "array(8, 1260) float32",
+     "q_181": "array(8, 1260) float32",
+     "g_10": "array(8, 1260) float32",
+     "g_181": "array(8, 1260) float32"
+    }
+   },
+   {
+    "file": "38_451.npz",
+    "size_MB": 0.591766,
+    "structure": {
+     "q_22": "array(8, 1680) float32",
+     "q_31": "array(8, 1680) float32",
+     "q_45": "array(8, 1680) float32",
+     "q_76": "array(8, 1680) float32",
+     "q_79": "array(8, 1680) float32",
+     "q_119": "array(8, 1680) float32",
+     "g_22": "array(8, 1680) float32",
+     "g_31": "array(8, 1680) float32",
+     "g_45": "array(8, 1680) float32",
+     "g_76": "array(8, 1680) float32",
+     "g_79": "array(8, 1680) float32",
+     "g_119": "array(8, 1680) float32"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/lvu_oracle_ecbench/results/nonoracle_9b_full/scores",
+  "exists": true,
+  "n_files": 0,
+  "size_GB": 0.0,
+  "ext": {},
+  "name_patterns": {},
+  "sample_names": [],
+  "probes": []
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/lvu_oracle_ecbench/results/oracle_q35/scores",
+  "exists": true,
+  "n_files": 22,
+  "size_GB": 0.023603537,
+  "ext": {
+   ".npz": 22
+  },
+  "name_patterns": {
+   "N_N.npz": 22
+  },
+  "sample_names": [
+   "17_201.npz",
+   "21_251.npz",
+   "28_333.npz",
+   "2_15.npz",
+   "2_21.npz",
+   "37_433.npz"
+  ],
+  "probes": [
+   {
+    "file": "17_201.npz",
+    "size_MB": 0.185783,
+    "structure": {
+     "q_10": "array(10, 1260) float32",
+     "q_181": "array(10, 1260) float32",
+     "g_10": "array(10, 1260) float32",
+     "g_181": "array(10, 1260) float32"
+    }
+   },
+   {
+    "file": "42_495.npz",
+    "size_MB": 0.743626,
+    "structure": {
+     "q_2": "array(10, 1680) float32",
+     "q_6": "array(10, 1680) float32",
+     "q_9": "array(10, 1680) float32",
+     "q_19": "array(10, 1680) float32",
+     "q_26": "array(10, 1680) float32",
+     "q_37": "array(10, 1680) float32",
+     "g_2": "array(10, 1680) float32",
+     "g_6": "array(10, 1680) float32",
+     "g_9": "array(10, 1680) float32",
+     "g_19": "array(10, 1680) float32",
+     "g_26": "array(10, 1680) float32",
+     "g_37": "array(10, 1680) float32"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/lvu_oracle_ecbench/results/bf_write",
+  "exists": true,
+  "n_files": 92,
+  "size_GB": 0.136940128,
+  "ext": {
+   ".npz": 92
+  },
+  "name_patterns": {
+   "PN_tea.npz": 11,
+   "PN_milk.npz": 10,
+   "PN_sandwich.npz": 10,
+   "PN_friedegg.npz": 10,
+   "PN_scrambledegg.npz": 10,
+   "PN_coffee.npz": 9,
+   "PN_cereals.npz": 9,
+   "PN_salat.npz": 9
+  },
+  "sample_names": [
+   "P03_cereals.npz",
+   "P03_coffee.npz",
+   "P03_friedegg.npz",
+   "P03_milk.npz",
+   "P03_salat.npz",
+   "P03_sandwich.npz"
+  ],
+  "probes": [
+   {
+    "file": "P12_coffee.npz",
+    "size_MB": 0.153995,
+    "structure": {
+     "drift": "array(14, 24, 32) float32",
+     "absdrift": "array(14, 24, 32) float32",
+     "beta": "array(14, 24, 32) float32",
+     "resid": "array(14, 24, 32) float32",
+     "feat_diff": "array(14,) float32",
+     "pix_within": "array(14,) float32",
+     "pix_between": "array(14,) float32",
+     "t_pair_frame": "array(14,) float64",
+     "fps": "array() float64",
+     "n_frames": "array() int64",
+     "tok_per_pair": "array() int64",
+     "labels": "array() <U134"
+    }
+   },
+   {
+    "file": "P14_sandwich.npz",
+    "size_MB": 1.078814,
+    "structure": {
+     "drift": "array(98, 24, 32) float32",
+     "absdrift": "array(98, 24, 32) float32",
+     "beta": "array(98, 24, 32) float32",
+     "resid": "array(98, 24, 32) float32",
+     "feat_diff": "array(98,) float32",
+     "pix_within": "array(98,) float32",
+     "pix_between": "array(98,) float32",
+     "t_pair_frame": "array(98,) float64",
+     "fps": "array() float64",
+     "n_frames": "array() int64",
+     "tok_per_pair": "array() int64",
+     "labels": "array() <U245"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/lvu_oracle_ecbench/data/frames1fps",
+  "exists": true,
+  "n_files": 32,
+  "size_GB": 22.941034443,
+  "ext": {
+   ".json": 16,
+   ".npy": 16
+  },
+  "name_patterns": {
+   "pXDNtxGNbVQ.json": 1,
+   "hROKtPqktON.json": 1,
+   "JlrzSvCsIjE.json": 1,
+   "JlrzSvCsIjE.npy": 1,
+   "hROKtPqktON.npy": 1,
+   "NSbCRNpNZN.npy": 1,
+   "-WnyRMZqVNU.npy": 1,
+   "qNCUy_gwdU.npy": 1
+  },
+  "sample_names": [
+   "-WnyRMZqV1U.json",
+   "-WnyRMZqV1U.npy",
+   "1FsiZgGZU70.json",
+   "1FsiZgGZU70.npy",
+   "81SbCR6p3Z0.json",
+   "81SbCR6p3Z0.npy"
+  ],
+  "probes": [
+   {
+    "file": "JlrzSvCsIjE.json",
+    "size_MB": 4.1e-05,
+    "structure": {
+     "duration": "2791.6",
+     "n": "2791",
+     "h": "252"
+    }
+   },
+   {
+    "file": "cWEnogdsW78.npy",
+    "size_MB": 633.685376,
+    "structure": "array(1871, 252, 448, 3) uint8"
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/lvu_oracle_ecbench/data/videos_raw",
+  "exists": true,
+  "n_files": 76,
+  "size_GB": 47.53218686,
+  "ext": {
+   ".mp4": 76
+  },
+  "name_patterns": {
+   "vaL_vSdZKZo.mpN": 1,
+   "-WnyRMZqVNU.mpN": 1,
+   "rkNOUu_kJQ.mpN": 1,
+   "_zrgbANFMVE.mpN": 1,
+   "ihfjEFGdZdc.mpN": 1,
+   "NQdE--Y-xNU.mpN": 1,
+   "SNvPx-uNp_A.mpN": 1,
+   "TiQBTesZUJQ.mpN": 1
+  },
+  "sample_names": [
+   "-WnyRMZqV1U.mp4",
+   "-hgaSElC3wU.mp4",
+   "16Z-XQh9jhk.mp4",
+   "1FsiZgGZU70.mp4",
+   "20lTg3yUrO4.mp4",
+   "2LH3JCGkEBU.mp4"
+  ],
+  "probes": []
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/lvu_oracle_ecbench/data/videos_1fps",
+  "exists": true,
+  "n_files": 2,
+  "size_GB": 0.089611638,
+  "ext": {
+   ".mp4": 2
+  },
+  "name_patterns": {
+   "-WnyRMZqVNU.mpN": 1,
+   "NFsiZgGZUN.mpN": 1
+  },
+  "sample_names": [
+   "-WnyRMZqV1U.mp4",
+   "1FsiZgGZU70.mp4"
+  ],
+  "probes": []
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/malow_control/data/lvb_frame_cache",
+  "exists": true,
+  "n_files": 75,
+  "size_GB": 42.840651318,
+  "ext": {
+   ".npz": 75
+  },
+  "name_patterns": {
+   "QBNFoIpxNos.npz": 1,
+   "uWNmcGNrdLY.npz": 1,
+   "xECIRjlxMNU.npz": 1,
+   "YlQugRNKSKg.npz": 1,
+   "TiQBTesZUJQ.npz": 1,
+   "NNHmfpkxTSw.npz": 1,
+   "skNepALZps.npz": 1,
+   "vaL_vSdZKZo.npz": 1
+  },
+  "sample_names": [
+   "-WnyRMZqV1U.npz",
+   "-hgaSElC3wU.npz",
+   "16Z-XQh9jhk.npz",
+   "1FsiZgGZU70.npz",
+   "20lTg3yUrO4.npz",
+   "2LH3JCGkEBU.npz"
+  ],
+  "probes": [
+   {
+    "file": "xECIRjlxM3U.npz",
+    "size_MB": 377.494754,
+    "structure": {
+     "enc": "array(766, 256, 640, 3) uint8",
+     "base": "array(2, 256, 640, 3) uint8",
+     "enc_times": "array(766,) float64",
+     "base_times": "array(2,) float64",
+     "term": "array() float64"
+    }
+   },
+   {
+    "file": "-hgaSElC3wU.npz",
+    "size_MB": 594.549986,
+    "structure": {
+     "enc": "array(766, 384, 672, 3) uint8",
+     "base": "array(2, 384, 672, 3) uint8",
+     "enc_times": "array(766,) float64",
+     "base_times": "array(2,) float64",
+     "term": "array() float64"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/malow_control/data/lvb_videos",
+  "exists": true,
+  "n_files": 300,
+  "size_GB": 188.799967356,
+  "ext": {
+   ".mp4": 300
+  },
+  "name_patterns": {
+   "N.mpN": 300
+  },
+  "sample_names": [
+   "0.mp4",
+   "1.mp4",
+   "10.mp4",
+   "100.mp4",
+   "101.mp4",
+   "102.mp4"
+  ],
+  "probes": []
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/malow_control/data/ovo_chunked_2fps",
+  "exists": true,
+  "n_files": 631,
+  "size_GB": 21.491728583,
+  "ext": {
+   ".mp4": 631
+  },
+  "name_patterns": {
+   "N.mpN": 631
+  },
+  "sample_names": [
+   "0.mp4",
+   "1.mp4",
+   "10.mp4",
+   "100.mp4",
+   "101.mp4",
+   "102.mp4"
+  ],
+  "probes": []
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/runs",
+  "exists": true,
+  "n_files": 79,
+  "size_GB": 6.381176959,
+  "ext": {
+   "": 39,
+   ".pt": 40
+  },
+  "name_patterns": {
+   "DONE": 39,
+   "ckpt.pt": 39,
+   "lora.pt": 1
+  },
+  "sample_names": [
+   "DONE",
+   "DONE",
+   "DONE",
+   "DONE",
+   "DONE",
+   "DONE"
+  ],
+  "probes": [
+   {
+    "file": "c4_smoke_33617664_time_avg/ckpt.pt",
+    "size_MB": 55.785539,
+    "structure": {
+     "writer": {
+      "Q": "tensor(8, 16, 256) float32",
+      "Wk": "tensor(8, 4096, 256) float32",
+      "down": "tensor(8, 4096, 64) float32",
+      "up": "tensor(8, 64, 4096) float32",
+      "vgate": "tensor(8,) float32",
+      "Wr": "tensor(4096, 256) float32",
+      "tau": "tensor() float32",
+      "bnew": "tensor() float32",
+      "Pg": "tensor(4096, 64) float32",
+      "bskip": "tensor() float32",
+      "aage": "tensor() float32",
+      "b_old": "tensor() float32",
+      "mu": "tensor(4096,) float32",
+      "mu_n": "tensor() float32",
+      "...": "32 keys total; e.g. muh, muh_n, g1.weight, g1.bias, g2.weight"
+     },
+     "opt": {
+      "state": {},
+      "param_groups": {
+       "list[2] first": {
+        "lr": "0.0001",
+        "base": "0.0001",
+        "betas": "tuple[2]",
+        "eps": "1e-08",
+        "weight_decay": "0.0",
+        "amsgrad": "False",
+        "maximize": "False",
+        "foreach": "None",
+        "capturable": "False",
+        "differentiable": "False",
+        "fused": "None",
+        "decoupled_weight_decay": "True",
+        "params": "list[10]"
+       }
+      }
+     },
+     "step": "6",
+     "hist": {
+      "list[6] first": {
+       "step": "1",
+       "items": "4",
+       "merge": "6",
+       "new": "6",
+       "pair": "2",
+       "teacher_ok": "1",
+       "raw_ok": "1",
+       "nraw": "512",
+       "loss": "0.6208583116531372",
+       "ce": "0.417886346578598",
+       "ce_raw": "0.5385779142379761",
+       "kl": "0.17997218668460846",
+       "kl_other": "None",
+       "hid": "0.02299976348876953",
+       "...": "21 keys total; e.g. h_raw, h_c, mem_ok, kl_raw, sec"
+      }
+     },
+     "args": {
+      "out": "'runs/c4_smoke_33617664_time_avg'",
+      "samples": "'data/interrupt_train.json'",
+      "n_train": "800",
+      "max_post": "240",
+      "window": "4096",
+      "lr": "0.0001",
+      "lr_scalar": "0.01",
+      "accum": "100",
+      "m_raw": "0.1",
+      "m_c": "0.2",
+      "lam": "1.0",
+      "raw_cap": "512",
+      "budget_min": "400",
+      "save_every": "20",
+      "...": "22 keys total; e.g. workers, K, m, route, merge"
+     }
+    }
+   },
+   {
+    "file": "m64/ckpt.pt",
+    "size_MB": 158.093258,
+    "structure": {
+     "writer": {
+      "Q": "tensor(8, 64, 256) float32",
+      "Wk": "tensor(8, 4096, 256) float32",
+      "down": "tensor(8, 4096, 64) float32",
+      "up": "tensor(8, 64, 4096) float32",
+      "vgate": "tensor(8,) float32",
+      "Wr": "tensor(4096, 256) float32",
+      "tau": "tensor() float32",
+      "bnew": "tensor() float32",
+      "Pg": "tensor(4096, 64) float32",
+      "bskip": "tensor() float32",
+      "aage": "tensor() float32",
+      "b_old": "tensor() float32",
+      "kgate": "tensor(8,) float32",
+      "mu": "tensor(4096,) float32",
+      "...": "33 keys total; e.g. mu_n, muh, muh_n, g1.weight, g1.bias"
+     },
+     "opt": {
+      "state": {
+       "0": {
+        "step": "tensor() float32",
+        "exp_avg": "tensor(8, 64, 256) float32",
+        "exp_avg_sq": "tensor(8, 64, 256) float32"
+       },
+       "1": {
+        "step": "tensor() float32",
+        "exp_avg": "tensor(8, 4096, 256) float32",
+        "exp_avg_sq": "tensor(8, 4096, 256) float32"
+       },
+       "2": {
+        "step": "tensor() float32",
+        "exp_avg": "tensor(8, 4096, 64) float32",
+        "exp_avg_sq": "tensor(8, 4096, 64) float32"
+       },
+       "3": {
+        "step": "tensor() float32",
+        "exp_avg": "tensor(8, 64, 4096) float32",
+        "exp_avg_sq": "tensor(8, 64, 4096) float32"
+       },
+       "10": {
+        "step": "tensor() float32",
+        "exp_avg": "tensor(8,) float32",
+        "exp_avg_sq": "tensor(8,) float32"
+       },
+       "12": {
+        "step": "tensor() float32",
+        "exp_avg": "tensor(8,) float32",
+        "exp_avg_sq": "tensor(8,) float32"
+       }
+      },
+      "param_groups": {
+       "list[2] first": {
+        "lr": "0.0001",
+        "base": "0.0001",
+        "betas": "tuple[2]",
+        "eps": "1e-08",
+        "weight_decay": "0.0",
+        "amsgrad": "False",
+        "maximize": "False",
+        "foreach": "None",
+        "capturable": "False",
+        "differentiable": "False",
+        "fused": "None",
+        "decoupled_weight_decay": "True",
+        "params": "list[10]"
+       }
+      }
+     },
+     "step": "800",
+     "hist": {
+      "list[800] first": {
+       "step": "1",
+       "items": "4",
+       "merge": "6",
+       "new": "6",
+       "pair": "2",
+       "dropped": "0",
+       "ev_raw": "205",
+       "teacher_ok": "1",
+       "raw_ok": "1",
+       "nraw": "320",
+       "loss": "2.016080141067505",
+       "ce": "0.9927029609680176",
+       "ce_raw": "0.4255894422531128",
+       "kl": "0.3310374617576599",
+       "...": "23 keys total; e.g. kl_other, hid, h_raw, h_c, mem_ok"
+      }
+     },
+     "args": {
+      "out": "'runs/m64'",
+      "samples": "'data/interrupt_train.json'",
+      "n_train": "800",
+      "max_post": "240",
+      "window": "4096",
+      "lr": "0.0001",
+      "lr_scalar": "0.01",
+      "accum": "8",
+      "m_raw": "0.1",
+      "m_c": "0.2",
+      "lam": "1.0",
+      "raw_cap": "320",
+      "budget_min": "225.0",
+      "save_every": "20",
+      "...": "23 keys total; e.g. workers, K, m, route, merge"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/textmem/cap",
+  "exists": true,
+  "n_files": 76,
+  "size_GB": 0.069927034,
+  "ext": {
+   ".jsonl": 76
+  },
+  "name_patterns": {
+   "NzCONGNAGLU.jsonl": 1,
+   "pe_LddfHAUU.jsonl": 1,
+   "jpNMNhIEtsk.jsonl": 1,
+   "NsriHXNPbXw.jsonl": 1,
+   "vHlSoxgNWHo.jsonl": 1,
+   "NdZ_lvDgevk.jsonl": 1,
+   "NQdE--Y-xNU.jsonl": 1,
+   "Vk_AfNhtZGU.jsonl": 1
+  },
+  "sample_names": [
+   "-WnyRMZqV1U.jsonl",
+   "-hgaSElC3wU.jsonl",
+   "16Z-XQh9jhk.jsonl",
+   "1FsiZgGZU70.jsonl",
+   "20lTg3yUrO4.jsonl",
+   "2LH3JCGkEBU.jsonl"
+  ],
+  "probes": [
+   {
+    "file": "NzCO0G8AGLU.jsonl",
+    "size_MB": 0.352951,
+    "structure": {
+     "s": "0",
+     "t0": "0.0",
+     "t1": "4.0",
+     "sim": "-1.0",
+     "motion": "0.9741",
+     "skip": "False",
+     "content": "'A man in a white shirt walks on rocks near the water, then ",
+     "logic": "'The man is likely heading towards the boat, which is moving",
+     "raw": "'Content: A man in a white shirt walks on rocks near the wat"
+    }
+   },
+   {
+    "file": "vHlSoxg8WHo.jsonl",
+    "size_MB": 0.817245,
+    "structure": {
+     "s": "0",
+     "t0": "0.0",
+     "t1": "4.0",
+     "sim": "-1.0",
+     "motion": "0.752",
+     "skip": "False",
+     "content": "'A man in a black sweater is talking to a woman in a red shi",
+     "logic": "'The man is likely explaining something to the woman, who is",
+     "raw": "'Content: A man in a black sweater is talking to a woman in "
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/textmem/ops",
+  "exists": true,
+  "n_files": 152,
+  "size_GB": 0.440647069,
+  "ext": {
+   ".jsonl": 76,
+   ".npz": 76
+  },
+  "name_patterns": {
+   "NzCONGNAGLU.jsonl": 1,
+   "QBNFoIpxNos.npz": 1,
+   "uWNmcGNrdLY.npz": 1,
+   "xECIRjlxMNU.npz": 1,
+   "pe_LddfHAUU.jsonl": 1,
+   "YlQugRNKSKg.npz": 1,
+   "jpNMNhIEtsk.jsonl": 1,
+   "NsriHXNPbXw.jsonl": 1
+  },
+  "sample_names": [
+   "-WnyRMZqV1U.jsonl",
+   "-WnyRMZqV1U.npz",
+   "-hgaSElC3wU.jsonl",
+   "-hgaSElC3wU.npz",
+   "16Z-XQh9jhk.jsonl",
+   "16Z-XQh9jhk.npz"
+  ],
+  "probes": [
+   {
+    "file": "NzCO0G8AGLU.jsonl",
+    "size_MB": 0.445674,
+    "structure": {
+     "i": "0",
+     "s": "0",
+     "t0": "0.0",
+     "t1": "4.0",
+     "obs": "'A man in a white shirt walks on rocks near the water, then ",
+     "cands": "list[0]",
+     "reply": "'Op: ADD'",
+     "op": "'ADD'",
+     "target": "None",
+     "new": "0",
+     "n_live": "1"
+    }
+   },
+   {
+    "file": "xECIRjlxM3U.jsonl",
+    "size_MB": 2.273392,
+    "structure": {
+     "i": "0",
+     "s": "0",
+     "t0": "0.0",
+     "t1": "4.0",
+     "obs": "'A dark stage with blue lighting and a few people standing i",
+     "cands": "list[0]",
+     "reply": "'Op: ADD'",
+     "op": "'ADD'",
+     "target": "None",
+     "new": "0",
+     "n_live": "1"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/data/nextqa",
+  "exists": true,
+  "n_files": 1577,
+  "size_GB": 6.572939777,
+  "ext": {
+   ".mp4": 1570,
+   ".parquet": 1,
+   ".TAG": 1,
+   "": 1,
+   ".metadata": 2,
+   ".lock": 2
+  },
+  "name_patterns": {
+   "N.mpN": 1570,
+   "test-N-of-N.parquet": 1,
+   "CACHEDIR.TAG": 1,
+   ".gitignore": 1,
+   "videos.zip.metadata": 1,
+   "videos.zip.lock": 1,
+   "test-N-of-N.parquet.metadata": 1,
+   "test-N-of-N.parquet.lock": 1
+  },
+  "sample_names": [
+   ".gitignore",
+   "10001787725.mp4",
+   "10030609934.mp4",
+   "10042935613.mp4",
+   "10082798964.mp4",
+   "10109006686.mp4"
+  ],
+  "probes": []
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/bf_feat.pt",
+  "exists": true,
+  "size_GB": 0.203804111,
+  "probes": [
+   {
+    "file": "bf_feat.pt",
+    "structure": {
+     "list[92] first": {
+      "vid": "'P03_cereals'",
+      "path": "'videos/P03/cam01/P03_cereals.avi'",
+      "participant": "'P03'",
+      "camera": "'cam01'",
+      "fps": "15.0",
+      "fp_sec": "array(28,) float64",
+      "H": "tensor(28, 4, 4096) float16",
+      "labels": {
+       "list[6] first": {
+        "start": "1",
+        "end": "30",
+        "label": "'SIL'"
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/spec_profiles.pt",
+  "exists": true,
+  "size_GB": 0.014158037,
+  "probes": [
+   {
+    "file": "spec_profiles.pt",
+    "structure": {
+     "names": {
+      "list[18] first": "'-WnyRMZqV1U'"
+     },
+     "fresh": "tensor(18, 24, 32, 128) float32",
+     "long": "tensor(18, 24, 32, 128) float32"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/cbuilder_fold0.pt",
+  "exists": true,
+  "size_GB": 0.001053155,
+  "probes": [
+   {
+    "file": "cbuilder_fold0.pt",
+    "structure": {
+     "P": "tensor(8, 4, 16, 256) float32",
+     "a": "tensor(8, 4, 16) float32",
+     "off": "tensor(8, 4, 16, 256) float32",
+     "logtau": "tensor(8,) float32"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/cbuilder2_fold0.pt",
+  "exists": true,
+  "size_GB": 0.004205037,
+  "probes": [
+   {
+    "file": "cbuilder2_fold0.pt",
+    "structure": {
+     "P": "tensor(8, 4, 64, 256) float32",
+     "a": "tensor(8, 4, 64) float32",
+     "off": "tensor(8, 4, 64, 256) float32",
+     "logtau": "tensor(8,) float32"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/cbuilder_untrained.pt",
+  "exists": true,
+  "size_GB": 0.001053195,
+  "probes": [
+   {
+    "file": "cbuilder_untrained.pt",
+    "structure": {
+     "P": "tensor(8, 4, 16, 256) float32",
+     "a": "tensor(8, 4, 16) float32",
+     "off": "tensor(8, 4, 16, 256) float32",
+     "logtau": "tensor(8,) float32"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice/results/lvb_boost3/anticip_scores.json",
+  "exists": true,
+  "size_GB": 0.000163447,
+  "probes": [
+   {
+    "file": "anticip_scores.json",
+    "structure": {
+     "maxspan": "30.0",
+     "n_questions_used": "688",
+     "positive_rate": "0.0527",
+     "scores": {
+      "-WnyRMZqV1U": {
+       "list[351] first": "1.625"
+      },
+      "-hgaSElC3wU": {
+       "list[434] first": "1.8948"
+      },
+      "16Z-XQh9jhk": {
+       "list[314] first": "2.2793"
+      },
+      "1FsiZgGZU70": {
+       "list[141] first": "1.8355"
+      },
+      "20lTg3yUrO4": {
+       "list[230] first": "1.5956"
+      },
+      "2LH3JCGkEBU": {
+       "list[274] first": "2.0703"
+      },
+      "2sriHX3PbXw": {
+       "list[114] first": "1.3848"
+      },
+      "2zkJFv-ro4A": {
+       "list[136] first": "1.8965"
+      },
+      "5dZ_lvDgevk": {
+       "list[429] first": "1.8638"
+      },
+      "7HjNIPIgUg4": {
+       "list[416] first": "1.7402"
+      },
+      "81SbCR6p3Z0": {
+       "list[258] first": "2.1967"
+      },
+      "8NHmfpkxTSw": {
+       "list[317] first": "2.0718"
+      },
+      "8QdE--Y-x7U": {
+       "list[357] first": "2.3731"
+      },
+      "9-gOCOu_KGU": {
+       "list[150] first": "1.8535"
+      },
+      "...": "76 keys total; e.g. 9tBsMSDoDqk, AeEYQ62t8hA, Aiem1w_TvaA, CgvJqGxzRfE, Cm73ma6Ibcs"
+     }
+    }
+   }
+  ]
+ }
+]

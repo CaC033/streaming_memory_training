@@ -1,0 +1,5 @@
+[{"name": "fixed time", "rule": "time"},
+ {"name": "semantic, layer 23 centered, threshold 0.8", "rule": "thr", "layer": 23, "tau": 0.8, "center": true},
+ {"name": "semantic, layer 23 centered, threshold 0.9", "rule": "thr", "layer": 23, "tau": 0.9, "center": true},
+ {"name": "semantic, layer 31 centered, merge most similar pair with size penalty 0.2", "rule": "agg", "layer": 31, "lam": 0.2, "center": true},
+ {"name": "semantic, layer 23 uncentered, threshold 0.6", "rule": "thr", "layer": 23, "tau": 0.6, "center": false}]

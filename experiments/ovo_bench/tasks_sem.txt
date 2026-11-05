@@ -1,0 +1,10 @@
+data/lvb_mcq76_stream.jsonl none 0 6 lvb_sem p0
+data/lvb_mcq76_stream.jsonl none 1 6 lvb_sem p1
+data/lvb_mcq76_stream.jsonl none 2 6 lvb_sem p2
+data/lvb_mcq76_stream.jsonl none 3 6 lvb_sem p3
+data/lvb_mcq76_stream.jsonl none 4 6 lvb_sem p4
+data/lvb_mcq76_stream.jsonl none 5 6 lvb_sem p5
+data/lvb_full_stream.jsonl data/lvb_topup_videos.txt 0 4 lvb_sem t0
+data/lvb_full_stream.jsonl data/lvb_topup_videos.txt 1 4 lvb_sem t1
+data/lvb_full_stream.jsonl data/lvb_topup_videos.txt 2 4 lvb_sem t2
+data/lvb_full_stream.jsonl data/lvb_topup_videos.txt 3 4 lvb_sem t3

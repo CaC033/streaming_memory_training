@@ -1,0 +1,424 @@
+dir,cond
+lvu_oracle_ecbench/results/lvb768_9b,offline 768 uniform frames
+memory_splice/results/beacon2_lvb,beacons only (trained)
+memory_splice/results/beacon2_lvb,beacons only (untrained)
+memory_splice/results/beacon2_lvb,budget 4096: beacons + raw
+memory_splice/results/beacon2_lvb,raw 4096
+memory_splice/results/beacon2_lvb,raw 4096 + beacons (trained)
+memory_splice/results/beacon2_lvb,raw 4096 + beacons (untrained)
+memory_splice/results/beacon2_lvb,"raw later-use, same count as beacons"
+memory_splice/results/beacon2_lvb,window only
+memory_splice/results/beacon_lvb,beacons only (trained)
+memory_splice/results/beacon_lvb,beacons only (untrained)
+memory_splice/results/beacon_lvb,budget 4096: beacons + raw
+memory_splice/results/beacon_lvb,raw 4096
+memory_splice/results/beacon_lvb,raw 4096 + beacons (trained)
+memory_splice/results/beacon_lvb,raw 4096 + beacons (untrained)
+memory_splice/results/beacon_lvb,"raw later-use, same count as beacons"
+memory_splice/results/beacon_lvb,window only
+memory_splice/results/lvb_boost,grp alpha 1
+memory_splice/results/lvb_boost,grp evidence only
+memory_splice/results/lvb_boost,grp evidence x1024
+memory_splice/results/lvb_boost,grp evidence x16
+memory_splice/results/lvb_boost,grp evidence x256
+memory_splice/results/lvb_boost,grp evidence x4
+memory_splice/results/lvb_boost,grp evidence x64
+memory_splice/results/lvb_boost,grp flash reference
+memory_splice/results/lvb_boost,grp random x1024
+memory_splice/results/lvb_boost,grp random x16
+memory_splice/results/lvb_boost,grp random x256
+memory_splice/results/lvb_boost,tok alpha 1
+memory_splice/results/lvb_boost,tok evidence only
+memory_splice/results/lvb_boost,tok evidence x1024
+memory_splice/results/lvb_boost,tok evidence x16
+memory_splice/results/lvb_boost,tok evidence x256
+memory_splice/results/lvb_boost,tok evidence x4
+memory_splice/results/lvb_boost,tok evidence x64
+memory_splice/results/lvb_boost,tok flash reference
+memory_splice/results/lvb_boost,tok random x1024
+memory_splice/results/lvb_boost,tok random x16
+memory_splice/results/lvb_boost,tok random x256
+memory_splice/results/lvb_boost,window only
+memory_splice/results/lvb_boost2,grp alpha 1
+memory_splice/results/lvb_boost2,grp oracle top32 x16
+memory_splice/results/lvb_boost2,grp oracle top32 x64
+memory_splice/results/lvb_boost2,grp oracle top8 x16
+memory_splice/results/lvb_boost2,grp oracle top8 x64
+memory_splice/results/lvb_boost2,grp persona routed x16
+memory_splice/results/lvb_boost2,grp persona routed x4
+memory_splice/results/lvb_boost2,grp persona true type x16
+memory_splice/results/lvb_boost2,grp persona true type x4
+memory_splice/results/lvb_boost2,grp random 128 x16
+memory_splice/results/lvb_boost2,grp random 128 x4
+memory_splice/results/lvb_boost2,grp random 32 x16
+memory_splice/results/lvb_boost2,grp random 32 x4
+memory_splice/results/lvb_boost2,grp self top128 x16
+memory_splice/results/lvb_boost2,grp self top128 x4
+memory_splice/results/lvb_boost2,grp self top32 x16
+memory_splice/results/lvb_boost2,grp self top32 x4
+memory_splice/results/lvb_boost2,tok alpha 1
+memory_splice/results/lvb_boost2,tok oracle top32 x16
+memory_splice/results/lvb_boost2,tok oracle top32 x64
+memory_splice/results/lvb_boost2,tok oracle top8 x16
+memory_splice/results/lvb_boost2,tok oracle top8 x64
+memory_splice/results/lvb_boost2,tok persona routed x16
+memory_splice/results/lvb_boost2,tok persona routed x4
+memory_splice/results/lvb_boost2,tok persona true type x16
+memory_splice/results/lvb_boost2,tok persona true type x4
+memory_splice/results/lvb_boost2,tok random 128 x16
+memory_splice/results/lvb_boost2,tok random 128 x4
+memory_splice/results/lvb_boost2,tok random 32 x16
+memory_splice/results/lvb_boost2,tok random 32 x4
+memory_splice/results/lvb_boost2,tok self top128 x16
+memory_splice/results/lvb_boost2,tok self top128 x4
+memory_splice/results/lvb_boost2,tok self top32 x16
+memory_splice/results/lvb_boost2,tok self top32 x4
+memory_splice/results/lvb_boost3,grp alpha 1
+memory_splice/results/lvb_boost3,grp anticipation top20pct x4
+memory_splice/results/lvb_boost3,grp combined top3 x16
+memory_splice/results/lvb_boost3,grp evidence (oracle) x16
+memory_splice/results/lvb_boost3,grp random 20pct x4
+memory_splice/results/lvb_boost3,grp random 3 x16
+memory_splice/results/lvb_boost3,grp random 3 x4
+memory_splice/results/lvb_boost3,grp random 6 x16
+memory_splice/results/lvb_boost3,grp tfidf top3 x16
+memory_splice/results/lvb_boost3,grp tfidf top3 x4
+memory_splice/results/lvb_boost3,grp tfidf top6 x16
+memory_splice/results/lvb_boost3,grp time or tfidf top3 x16
+memory_splice/results/lvb_boost3,tok alpha 1
+memory_splice/results/lvb_boost3,tok anticipation top20pct x4
+memory_splice/results/lvb_boost3,tok combined top3 x16
+memory_splice/results/lvb_boost3,tok evidence (oracle) x16
+memory_splice/results/lvb_boost3,tok random 20pct x4
+memory_splice/results/lvb_boost3,tok random 3 x16
+memory_splice/results/lvb_boost3,tok random 3 x4
+memory_splice/results/lvb_boost3,tok random 6 x16
+memory_splice/results/lvb_boost3,tok tfidf top3 x16
+memory_splice/results/lvb_boost3,tok tfidf top3 x4
+memory_splice/results/lvb_boost3,tok tfidf top6 x16
+memory_splice/results/lvb_boost3,tok time or tfidf top3 x16
+memory_splice/results/lvb_capcheck,evidence clip as video
+memory_splice/results/lvb_capcheck,per-chunk captions
+memory_splice/results/lvb_capcheck,question only
+memory_splice/results/lvb_capcheck,"span caption (evidence only), 80 tokens"
+memory_splice/results/lvb_capcheck,"span caption (evidence only), same budget"
+memory_splice/results/lvb_capcheck,"union caption (covered chunks, not cut)"
+memory_splice/results/lvb_capevid,"caption KV, evidence captions whole"
+memory_splice/results/lvb_capevid,"caption KV, random non-evidence captions whole"
+memory_splice/results/lvb_capevid,"caption KV, token fragments"
+memory_splice/results/lvb_capevid,evidence caption text before the question
+memory_splice/results/lvb_capevid,visual + store
+memory_splice/results/lvb_capstate,"other-video captions, state only, store 4096"
+memory_splice/results/lvb_capstate,"other-video captions, state only, window only"
+memory_splice/results/lvb_capstate,"own captions kept in window, store 4096"
+memory_splice/results/lvb_capstate,"own captions kept in window, window only"
+memory_splice/results/lvb_capstate,"own captions, state only, store 4096"
+memory_splice/results/lvb_capstate,"own captions, state only, window only"
+memory_splice/results/lvb_capstate,"visual only, store 4096"
+memory_splice/results/lvb_capstate,"visual only, window only"
+memory_splice/results/lvb_coarse,"budget-matched raw + coarse (trained, fixed groups)"
+memory_splice/results/lvb_coarse,"coarse only (trained, fixed groups)"
+memory_splice/results/lvb_coarse,raw 4096
+memory_splice/results/lvb_coarse,"raw 4096 + coarse (trained, fixed groups)"
+memory_splice/results/lvb_coarse,"raw 4096 + coarse (trained, segments)"
+memory_splice/results/lvb_coarse,"raw 4096 + coarse (untrained, fixed groups)"
+memory_splice/results/lvb_coarse,window only
+memory_splice/results/lvb_coarse2,budget 4096: coarse + raw by later-use
+memory_splice/results/lvb_coarse2,budget 4096: coarse + raw by residual
+memory_splice/results/lvb_coarse2,coarse only (fixed groups)
+memory_splice/results/lvb_coarse2,coarse only (segments)
+memory_splice/results/lvb_coarse2,raw 4096 (later-use)
+memory_splice/results/lvb_coarse2,raw 4096 (later-use) + coarse (fixed groups)
+memory_splice/results/lvb_coarse2,raw 4096 (later-use) + coarse (segments)
+memory_splice/results/lvb_coarse2,raw 4096 (residual)
+memory_splice/results/lvb_coarse2,window only
+memory_splice/results/lvb_evonly,"evidence only, 1 fps, 320x240"
+memory_splice/results/lvb_evonly,question only
+memory_splice/results/lvb_evonly_rows.json,evidence 1 fps
+memory_splice/results/lvb_evonly_rows.json,full KV
+memory_splice/results/lvb_evonly_rows.json,question only
+memory_splice/results/lvb_evonly_rows.json,store 5%
+memory_splice/results/lvb_evonly_rows.json,window only
+memory_splice/results/lvb_forkcap,text other
+memory_splice/results/lvb_forkcap,"text other state, no caption KV"
+memory_splice/results/lvb_forkcap,text own
+memory_splice/results/lvb_forkcap,text own KV + other state
+memory_splice/results/lvb_forkcap,text own KV + zero state
+memory_splice/results/lvb_forkcap,"text own state, no caption KV"
+memory_splice/results/lvb_forkread,+ fork caption KV
+memory_splice/results/lvb_forkread,+ fork caption KV + other-video caption state 0.25 all
+memory_splice/results/lvb_forkread,+ fork caption KV + other-video caption state 0.25 high
+memory_splice/results/lvb_forkread,+ fork caption KV + other-video caption state 0.25 low
+memory_splice/results/lvb_forkread,+ fork caption KV + other-video caption state 0.5 all
+memory_splice/results/lvb_forkread,+ fork caption KV + other-video caption state 0.5 high
+memory_splice/results/lvb_forkread,+ fork caption KV + other-video caption state 0.5 low
+memory_splice/results/lvb_forkread,+ fork caption KV + other-video caption state 1.0 all
+memory_splice/results/lvb_forkread,+ fork caption KV + other-video caption state 1.0 high
+memory_splice/results/lvb_forkread,+ fork caption KV + other-video caption state 1.0 low
+memory_splice/results/lvb_forkread,+ fork caption KV + own caption state 0.25 all
+memory_splice/results/lvb_forkread,"+ fork caption KV + own caption state 0.25 all, not de-meaned"
+memory_splice/results/lvb_forkread,+ fork caption KV + own caption state 0.25 high
+memory_splice/results/lvb_forkread,+ fork caption KV + own caption state 0.25 low
+memory_splice/results/lvb_forkread,+ fork caption KV + own caption state 0.5 all
+memory_splice/results/lvb_forkread,+ fork caption KV + own caption state 0.5 high
+memory_splice/results/lvb_forkread,+ fork caption KV + own caption state 0.5 low
+memory_splice/results/lvb_forkread,+ fork caption KV + own caption state 1.0 all
+memory_splice/results/lvb_forkread,+ fork caption KV + own caption state 1.0 high
+memory_splice/results/lvb_forkread,+ fork caption KV + own caption state 1.0 low
+memory_splice/results/lvb_forkread,+ fork caption KV + own text-pass state 0.25 all
+memory_splice/results/lvb_forkread,+ fork caption KV + own text-pass state 0.25 high
+memory_splice/results/lvb_forkread,+ fork caption KV + own text-pass state 0.25 low
+memory_splice/results/lvb_forkread,+ fork caption KV + own text-pass state 0.5 all
+memory_splice/results/lvb_forkread,+ fork caption KV + own text-pass state 0.5 high
+memory_splice/results/lvb_forkread,+ fork caption KV + own text-pass state 0.5 low
+memory_splice/results/lvb_forkread,+ fork caption KV + own text-pass state 1.0 all
+memory_splice/results/lvb_forkread,+ fork caption KV + own text-pass state 1.0 high
+memory_splice/results/lvb_forkread,+ fork caption KV + own text-pass state 1.0 low
+memory_splice/results/lvb_forkread,+ fork caption KV + whole other memory: other fork KV + other caption state 0.25 all
+memory_splice/results/lvb_forkread,+ fork caption KV + whole other memory: other fork KV + other caption state 0.25 high
+memory_splice/results/lvb_forkread,+ fork caption KV + whole other memory: other fork KV + other caption state 0.25 low
+memory_splice/results/lvb_forkread,+ fork caption KV + whole other memory: other fork KV + other caption state 0.5 all
+memory_splice/results/lvb_forkread,+ fork caption KV + whole other memory: other fork KV + other caption state 0.5 high
+memory_splice/results/lvb_forkread,+ fork caption KV + whole other memory: other fork KV + other caption state 0.5 low
+memory_splice/results/lvb_forkread,+ fork caption KV + whole other memory: other fork KV + other caption state 1.0 all
+memory_splice/results/lvb_forkread,+ fork caption KV + whole other memory: other fork KV + other caption state 1.0 high
+memory_splice/results/lvb_forkread,+ fork caption KV + whole other memory: other fork KV + other caption state 1.0 low
+memory_splice/results/lvb_forkread,+ fork caption KV at text-pass positions
+memory_splice/results/lvb_forkread,"+ fork caption KV, other captions in own fork"
+memory_splice/results/lvb_forkread,"+ fork caption KV, whole other video"
+memory_splice/results/lvb_forkread,+ retrieved caption text
+memory_splice/results/lvb_forkread,+ text-pass caption KV
+memory_splice/results/lvb_forkread,"+ text-pass caption KV, other captions"
+memory_splice/results/lvb_forkread,visual + store
+memory_splice/results/lvb_forkread,visual + store 8192
+memory_splice/results/lvb_full,"fixed chunks, later-use"
+memory_splice/results/lvb_full,"fixed chunks, trained scorer with label"
+memory_splice/results/lvb_full,"fixed chunks, trained scorer without label"
+memory_splice/results/lvb_full,"store 5% by trained scorer, read all"
+memory_splice/results/lvb_full,"store 5% by trained scorer, read segments by trained index 0.7"
+memory_splice/results/lvb_full,"store 5% by trained scorer, read segments by untrained index 0.7"
+memory_splice/results/lvb_full,"store 5% by trained scorer, read segments by untrained index 0.8"
+memory_splice/results/lvb_full,"store 5% by trained scorer, read true evidence segments (trained index 0.7)"
+memory_splice/results/lvb_full,"store 5% by trained scorer, read true evidence segments (untrained index 0.7)"
+memory_splice/results/lvb_full,"store 5% by trained scorer, read true evidence segments (untrained index 0.8)"
+memory_splice/results/lvb_full,"store 5%, read all"
+memory_splice/results/lvb_full,"trained index segments 0.7, trained scorer with label, balanced"
+memory_splice/results/lvb_full,"untrained index segments 0.7, trained scorer with label, balanced"
+memory_splice/results/lvb_full,"untrained index segments 0.8, later-use, balanced"
+memory_splice/results/lvb_full,"untrained index segments 0.8, trained scorer with label, balanced"
+memory_splice/results/lvb_full,window only
+memory_splice/results/lvb_fut,"fixed chunks, later-use"
+memory_splice/results/lvb_fut,"fixed chunks, trained scorer with label"
+memory_splice/results/lvb_fut,"fixed chunks, trained scorer without label"
+memory_splice/results/lvb_fut,"store 5% by trained scorer, read all"
+memory_splice/results/lvb_fut,"store 5% by trained scorer, read segments by trained index 0.7"
+memory_splice/results/lvb_fut,"store 5% by trained scorer, read segments by untrained index 0.7"
+memory_splice/results/lvb_fut,"store 5% by trained scorer, read segments by untrained index 0.8"
+memory_splice/results/lvb_fut,"store 5% by trained scorer, read true evidence segments (trained index 0.7)"
+memory_splice/results/lvb_fut,"store 5% by trained scorer, read true evidence segments (untrained index 0.7)"
+memory_splice/results/lvb_fut,"store 5% by trained scorer, read true evidence segments (untrained index 0.8)"
+memory_splice/results/lvb_fut,"store 5%, read all"
+memory_splice/results/lvb_fut,"trained index segments 0.7, trained scorer with label, balanced"
+memory_splice/results/lvb_fut,"untrained index segments 0.7, trained scorer with label, balanced"
+memory_splice/results/lvb_fut,"untrained index segments 0.8, later-use, balanced"
+memory_splice/results/lvb_fut,"untrained index segments 0.8, trained scorer with label, balanced"
+memory_splice/results/lvb_fut,window only
+memory_splice/results/lvb_reader,"LoRA reader, merged in the same attention: raw 4096 + merged"
+memory_splice/results/lvb_reader,"LoRA reader, merged in the same attention: raw 4096 only"
+memory_splice/results/lvb_reader,"base model, raw 4096"
+memory_splice/results/lvb_reader,"base model, raw 4096 + merged in the same attention"
+memory_splice/results/lvb_reader,"base model, window only"
+memory_splice/results/lvb_reader,full KV (teacher)
+memory_splice/results/lvb_reader,separate branch: merged only (no raw)
+memory_splice/results/lvb_reader,separate branch: raw 4096 + merged
+memory_splice/results/lvb_reader,separate branch: raw 4096 + merged of another video
+memory_splice/results/lvb_reader2,"LoRA reader, merged in the same attention: raw 4096 + merged"
+memory_splice/results/lvb_reader2,"LoRA reader, merged in the same attention: raw 4096 only"
+memory_splice/results/lvb_reader2,"LoRA reader, merged in the same attention: window only"
+memory_splice/results/lvb_reader2,"base model, raw 4096"
+memory_splice/results/lvb_reader2,"base model, raw 4096 + merged in the same attention"
+memory_splice/results/lvb_reader2,"base model, window only"
+memory_splice/results/lvb_reader2,full KV (teacher)
+memory_splice/results/lvb_reader2,separate branch: merged only (no raw)
+memory_splice/results/lvb_reader2,separate branch: raw 4096 + merged
+memory_splice/results/lvb_reader2,separate branch: raw 4096 + merged of another video
+memory_splice/results/lvb_rebuild,A stored KV 12288 + window + carried state
+memory_splice/results/lvb_rebuild,A stored KV 2048 + window + carried state
+memory_splice/results/lvb_rebuild,A stored KV 4096 + window + carried state
+memory_splice/results/lvb_rebuild,A stored KV 8192 + window + carried state
+memory_splice/results/lvb_rebuild,B 8192 embeddings re-fed after window under carried state
+memory_splice/results/lvb_rebuild,C fresh rebuild: 12288 embeddings + window
+memory_splice/results/lvb_rebuild,C fresh rebuild: 4096 embeddings + window
+memory_splice/results/lvb_rebuild,C fresh rebuild: 8192 embeddings + window
+memory_splice/results/lvb_rebuild,C fresh rebuild: window only
+memory_splice/results/lvb_rebuild,window only (carried state)
+memory_splice/results/lvb_seg,"fixed chunks, later-use"
+memory_splice/results/lvb_seg,"fixed chunks, random"
+memory_splice/results/lvb_seg,full KV
+memory_splice/results/lvb_seg,"no segments, dedup, later-use"
+memory_splice/results/lvb_seg,question-aware upper bound
+memory_splice/results/lvb_seg,"segments 0.6, dedup, balanced"
+memory_splice/results/lvb_seg,"segments 0.6, dedup, global later-use"
+memory_splice/results/lvb_seg,"segments 0.6, no dedup, balanced"
+memory_splice/results/lvb_seg,"segments 0.7, dedup, balanced"
+memory_splice/results/lvb_seg,"segments 0.7, dedup, global later-use"
+memory_splice/results/lvb_seg,"segments 0.7, no dedup, balanced"
+memory_splice/results/lvb_seg,"segments 0.8, dedup, balanced"
+memory_splice/results/lvb_seg,"segments 0.8, dedup, global later-use"
+memory_splice/results/lvb_seg,"segments 0.8, no dedup, balanced"
+memory_splice/results/lvb_seg,"store 5%, read all"
+memory_splice/results/lvb_seg,"store 5%, read segments 0.6 by index"
+memory_splice/results/lvb_seg,"store 5%, read segments 0.7 by index"
+memory_splice/results/lvb_seg,"store 5%, read segments 0.8 by index"
+memory_splice/results/lvb_seg,"store 5%, read true evidence segments 0.6"
+memory_splice/results/lvb_seg,"store 5%, read true evidence segments 0.7"
+memory_splice/results/lvb_seg,"store 5%, read true evidence segments 0.8"
+memory_splice/results/lvb_seg,window only
+memory_splice/results/lvb_store,full KV
+memory_splice/results/lvb_store,stored later-use 1%
+memory_splice/results/lvb_store,stored later-use 2%
+memory_splice/results/lvb_store,stored later-use 5%
+memory_splice/results/lvb_store,stored random 5%
+memory_splice/results/lvb_store,window only
+memory_splice/results/lvb_textstream,"text stream alone, other video"
+memory_splice/results/lvb_textstream,"text stream alone, own"
+memory_splice/results/lvb_textstream,visual + store
+memory_splice/results/lvb_textstream,visual + store + other-video caption KV
+memory_splice/results/lvb_textstream,visual + store + own caption KV
+memory_splice/results/lvb_textstream,visual + store + retrieved caption text
+memory_splice/results/lvb_textstream,"visual + store, fused with other-video text stream"
+memory_splice/results/lvb_textstream,"visual + store, fused with own text stream"
+memory_splice/results/lvb_ttt,window + caption LoRA (offline 2 epochs)
+memory_splice/results/lvb_ttt,window + caption LoRA (online)
+memory_splice/results/lvb_ttt,window + visual store + all captions (exceeds window)
+memory_splice/results/lvb_ttt,window + visual store + caption LoRA (offline 2 epochs)
+memory_splice/results/lvb_ttt,window + visual store + caption LoRA (online)
+memory_splice/results/lvb_ttt,window + visual store + retrieved captions
+memory_splice/results/lvb_ttt,window + visual store + retrieved captions + caption LoRA (online)
+memory_splice/results/lvb_ttt,window + visual store 5%
+memory_splice/results/lvb_ttt,window only
+memory_splice/results/lvb_unified,"base, grouped representatives + count 1024"
+memory_splice/results/lvb_unified,"base, grouped representatives + count 2048"
+memory_splice/results/lvb_unified,"base, grouped representatives + count 4096"
+memory_splice/results/lvb_unified,"base, grouped representatives + count 4096 of another video"
+memory_splice/results/lvb_unified,"base, grouped representatives + count 8192"
+memory_splice/results/lvb_unified,"base, grouped representatives without count 4096"
+memory_splice/results/lvb_unified,"base, most-used tokens 1024"
+memory_splice/results/lvb_unified,"base, most-used tokens 2048"
+memory_splice/results/lvb_unified,"base, most-used tokens 4096"
+memory_splice/results/lvb_unified,"base, most-used tokens 8192"
+memory_splice/results/lvb_unified,"base, window only"
+memory_splice/results/lvb_unified,full KV (teacher)
+memory_splice/results/lvb_unified,"reader trained on grouped, grouped representatives + count 4096"
+memory_splice/results/lvb_unified,"reader trained on grouped, grouped representatives + count 4096 of another video"
+memory_splice/results/lvb_unified,"reader trained on grouped, grouped representatives + count 8192"
+memory_splice/results/lvb_unified,"reader trained on grouped, most-used tokens 4096"
+memory_splice/results/lvb_unified,"reader trained on grouped, window only"
+memory_splice/results/lvb_unified,"reader trained on tokens, grouped representatives + count 4096"
+memory_splice/results/lvb_unified,"reader trained on tokens, most-used tokens 4096"
+memory_splice/results/lvc,"QA-only, complementary memory + raw 4032"
+memory_splice/results/lvc,"QA-only, overlapping memory + raw 4032"
+memory_splice/results/lvc,raw 4032
+memory_splice/results/lvc,raw 4096
+memory_splice/results/lvc,"reconstruction, complementary memory + raw 4032"
+memory_splice/results/lvc,"reconstruction, overlapping memory + raw 4032"
+memory_splice/results/lvg,"QA-only memory (key gain x0.5, positions at segment end) + raw 4032"
+memory_splice/results/lvg,"QA-only memory (key gain x0.75, positions at segment end) + raw 4032"
+memory_splice/results/lvg,"QA-only memory (key gain x1.0, positions at segment end) + raw 4032"
+memory_splice/results/lvg,"QA-only memory (key gain x1.0, positions at segment middle) + raw 4032"
+memory_splice/results/lvg,"QA-only memory (key gain x1.0, positions at segment spread) + raw 4032"
+memory_splice/results/lvg,"QA-only memory (key gain x1.25, positions at segment end) + raw 4032"
+memory_splice/results/lvg,raw 4032
+memory_splice/results/lvg,raw 4096
+memory_splice/results/lvg,"reconstruction memory (key gain x0.5, positions at segment end) + raw 4032"
+memory_splice/results/lvg,"reconstruction memory (key gain x0.75, positions at segment end) + raw 4032"
+memory_splice/results/lvg,"reconstruction memory (key gain x1.0, positions at segment end) + raw 4032"
+memory_splice/results/lvg,"reconstruction memory (key gain x1.0, positions at segment middle) + raw 4032"
+memory_splice/results/lvg,"reconstruction memory (key gain x1.0, positions at segment spread) + raw 4032"
+memory_splice/results/lvg,"reconstruction memory (key gain x1.25, positions at segment end) + raw 4032"
+memory_splice/results/lvj,"QA-only memory (key gain x0.5, positions at segment end) + raw 4032"
+memory_splice/results/lvj,"QA-only memory (key gain x0.75, positions at segment end) + raw 4032"
+memory_splice/results/lvj,"QA-only memory (key gain x1.0, positions at segment end) + raw 4032"
+memory_splice/results/lvj,"joint reconstruction memory (key gain x0.5, positions at segment end) + raw 4032"
+memory_splice/results/lvj,"joint reconstruction memory (key gain x0.75, positions at segment end) + raw 4032"
+memory_splice/results/lvj,"joint reconstruction memory (key gain x1.0, positions at segment end) + raw 4032"
+memory_splice/results/lvj,raw 4032
+memory_splice/results/lvj,raw 4096
+memory_splice/results/lvj,"reconstruction memory (key gain x0.5, positions at segment end) + raw 4032"
+memory_splice/results/lvj,"reconstruction memory (key gain x0.75, positions at segment end) + raw 4032"
+memory_splice/results/lvj,"reconstruction memory (key gain x1.0, positions at segment end) + raw 4032"
+memory_splice/results/lvm,"QA-only, 16 tokens x 4 units: memory"
+memory_splice/results/lvm,"QA-only, 16 tokens x 4 units: memory + raw 4032"
+memory_splice/results/lvm,raw 3072
+memory_splice/results/lvm,raw 3840
+memory_splice/results/lvm,raw 4032
+memory_splice/results/lvm,raw 4096
+memory_splice/results/lvm,"reconstruction, 16 tokens x 16 units: memory"
+memory_splice/results/lvm,"reconstruction, 16 tokens x 16 units: memory + raw 3840"
+memory_splice/results/lvm,"reconstruction, 16 tokens x 4 units: memory"
+memory_splice/results/lvm,"reconstruction, 16 tokens x 4 units: memory + raw 4032"
+memory_splice/results/lvm,"reconstruction, 64 tokens x 16 units: memory"
+memory_splice/results/lvm,"reconstruction, 64 tokens x 16 units: memory + raw 3072"
+memory_splice/results/lvm,"reconstruction, 64 tokens x 4 units: memory"
+memory_splice/results/lvm,"reconstruction, 64 tokens x 4 units: memory + raw 3840"
+memory_splice/results/lvm,window only
+memory_splice/results/lvrt,"fixed time, 16 units: memory"
+memory_splice/results/lvrt,"fixed time, 16 units: memory (key gain 0.5) + raw 3840"
+memory_splice/results/lvrt,"fixed time, 4 units: memory"
+memory_splice/results/lvrt,"fixed time, 4 units: memory (key gain 0.5) + raw 4032"
+memory_splice/results/lvrt,raw 3840
+memory_splice/results/lvrt,raw 4032
+memory_splice/results/lvrt,raw 4096
+memory_splice/results/lvrt,"semantic, layer 23 centered, join previous unit if similarity > 0.2, 16 units: memory"
+memory_splice/results/lvrt,"semantic, layer 23 centered, join previous unit if similarity > 0.2, 16 units: memory (key gain 0.5) + raw 3840"
+memory_splice/results/lvrt,"semantic, layer 23 centered, join previous unit if similarity > 0.2, 4 units: memory"
+memory_splice/results/lvrt,"semantic, layer 23 centered, join previous unit if similarity > 0.2, 4 units: memory (key gain 0.5) + raw 4032"
+memory_splice/results/lvrt,"semantic, layer 23 centered, merge most similar adjacent pair, 16 units: memory"
+memory_splice/results/lvrt,"semantic, layer 23 centered, merge most similar adjacent pair, 16 units: memory (key gain 0.5) + raw 3840"
+memory_splice/results/lvrt,"semantic, layer 23 centered, merge most similar adjacent pair, 4 units: memory"
+memory_splice/results/lvrt,"semantic, layer 23 centered, merge most similar adjacent pair, 4 units: memory (key gain 0.5) + raw 4032"
+memory_splice/results/lvrt,"semantic, layer 23 centered, threshold 0.8, 16 units: memory"
+memory_splice/results/lvrt,"semantic, layer 23 centered, threshold 0.8, 16 units: memory (key gain 0.5) + raw 3840"
+memory_splice/results/lvrt,"semantic, layer 23 centered, threshold 0.8, 4 units: memory"
+memory_splice/results/lvrt,"semantic, layer 23 centered, threshold 0.8, 4 units: memory (key gain 0.5) + raw 4032"
+memory_splice/results/lvrt,window only
+memory_splice/results/lvrt2,"fine-tuned with boundary merging (800 samples), 8 units: memory"
+memory_splice/results/lvrt2,"fine-tuned with boundary merging (800 samples), 8 units: memory (key gain 0.5) + raw 3968"
+memory_splice/results/lvrt2,"fine-tuned with fixed time (800 samples), 8 units: memory"
+memory_splice/results/lvrt2,"fine-tuned with fixed time (800 samples), 8 units: memory (key gain 0.5) + raw 3968"
+memory_splice/results/lvrt2,"original QA-only writer, detected boundaries, 8 units: memory"
+memory_splice/results/lvrt2,"original QA-only writer, detected boundaries, 8 units: memory (key gain 0.5) + raw 3968"
+memory_splice/results/lvrt2,"original QA-only writer, fixed time, 8 units: memory"
+memory_splice/results/lvrt2,"original QA-only writer, fixed time, 8 units: memory (key gain 0.5) + raw 3968"
+memory_splice/results/lvrt2,raw 3968
+memory_splice/results/lvrt2,raw 4096
+memory_splice/results/lvrt2,window only
+memory_splice/results/rep_flip,grp + caption KV / logp
+memory_splice/results/rep_flip,grp + retrieved notes / logp
+memory_splice/results/rep_flip,grp / logp
+memory_splice/results/rep_flip,tok / logp
+memory_splice/results/tstate_lvb,"base model, raw 4096"
+memory_splice/results/tstate_lvb,"base model, state cleared"
+memory_splice/results/tstate_lvb,"base model, state cleared + raw 4096"
+memory_splice/results/tstate_lvb,"base model, window only"
+memory_splice/results/tstate_lvb,"trained state, raw 4096"
+memory_splice/results/tstate_lvb,"trained state, state cleared"
+memory_splice/results/tstate_lvb,"trained state, state cleared + raw 4096"
+memory_splice/results/tstate_lvb,"trained state, window only"
+memory_splice/textmem/qa,"(check) single forward, managed, coverage, 2048"
+memory_splice/textmem/qa,"all descriptions, no budget"
+memory_splice/textmem/qa,"descriptions only, coverage eviction, 2048"
+memory_splice/textmem/qa,"descriptions only, coverage eviction, 8192"
+memory_splice/textmem/qa,"managed memory, no budget"
+memory_splice/textmem/qa,"managed, coverage, 2048"
+memory_splice/textmem/qa,"managed, coverage, 8192"
+memory_splice/textmem/qa,"managed, least recently updated, 2048"
+memory_splice/textmem/qa,"managed, least recently updated, 8192"
+memory_splice/textmem/qa,"managed, random, 2048"
+memory_splice/textmem/qa,"managed, random, 8192"
+memory_splice/textmem/qa,"managed, similarity EMA, 2048"
+memory_splice/textmem/qa,"managed, similarity EMA, 8192"
+memory_splice/textmem/qa,"managed, step4 frozen, 2048"
+memory_splice/textmem/qa,"managed, step4 frozen, 8192"
+memory_splice/textmem/qa,"managed, step4 trained, 2048"
+memory_splice/textmem/qa,"managed, step4 trained, 8192"

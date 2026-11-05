@@ -1,0 +1,64 @@
+[
+{
+"name": "fixed time, 4 units",
+"rule": "time",
+"K": 4
+},
+{
+"name": "semantic adjacent merge (layer 23 centered, merge most similar adjacent pair), 4 units",
+"rule": "agg_adj",
+"layer": 23,
+"center": true,
+"K": 4
+},
+{
+"name": "fixed time, 8 units",
+"rule": "time",
+"K": 8
+},
+{
+"name": "semantic adjacent merge (layer 23 centered, merge most similar adjacent pair), 8 units",
+"rule": "agg_adj",
+"layer": 23,
+"center": true,
+"K": 8
+},
+{
+"name": "fixed time, 16 units",
+"rule": "time",
+"K": 16
+},
+{
+"name": "semantic adjacent merge (layer 23 centered, merge most similar adjacent pair), 16 units",
+"rule": "agg_adj",
+"layer": 23,
+"center": true,
+"K": 16
+},
+{
+"name": "detected boundaries (consecutive-chunk change > 0.08) + merge most similar adjacent pair, 8 units",
+"rule": "bound_det",
+"layer": 23,
+"delta": 0.08,
+"center": true,
+"K": 8
+},
+{
+"name": "oracle boundaries (true content switches), 8 units",
+"rule": "oracle_bound",
+"K": 8
+},
+{
+"name": "detected boundaries (consecutive-chunk change > 0.08) + merge most similar adjacent pair, 16 units",
+"rule": "bound_det",
+"layer": 23,
+"delta": 0.08,
+"center": true,
+"K": 16
+},
+{
+"name": "oracle boundaries (true content switches), 16 units",
+"rule": "oracle_bound",
+"K": 16
+}
+]

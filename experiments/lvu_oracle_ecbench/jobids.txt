@@ -1,0 +1,29 @@
+{"prep0": "33111428", "prep1": "33111450", "prep2": "33111451", "dl": ""}
+toy 33111923
+pilot_v3 33125421
+pilot_c4kv 33158630
+pilot_c4kv_v2 33159492
+nonoracle_v1 33164378
+cache_frames 33171184
+q35_smoke 33171260
+q35_smoke 33171344
+q35_nonoracle 33171477 (3 shards)
+q35_oracle_smoke 33191537
+q35_oracle 33192047 (3 shards, after smoke 33191537)
+q35_oracle resubmitted 33194664 (3 shards)
+q9b_nonoracle 33196451 (4 shards)
+q9b_oracle 33196452 (4 shards)
+q9b deeplearn hedge copies 33196761 33196762
+cancelled normal-partition 9B copies (deeplearn copies running)
+full9b 16 parts 33200233
+stream4 toy 33208780 (pXD3txG2bVQ,q01CUy_gwdU)
+stream4 toy resubmitted 33208781
+stream4 toy v2 (eviction fix) 33209219
+bf_write 33275062
+bf_interleave check 33279855
+bf_interleave full 33280042 (4 shards)
+lvb768 9B 8 parts 33283085
+lvb768 hedge normal partitions 33283406
+lvb howmany zoom 33295424
+lvb howmany dense zoom 33302433
+lvb dense zoom resubmit (parallel cache) 33303905

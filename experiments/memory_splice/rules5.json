@@ -1,0 +1,47 @@
+[
+{
+"name": "original QA-only writer (4 units, fixed time) | eval grouping fixed time, 8 units",
+"rule": "time",
+"K": 8,
+"ckpt": "runs/c6_time/ckpt.pt"
+},
+{
+"name": "original QA-only writer (4 units, fixed time) | eval grouping detected boundaries, 8 units",
+"rule": "bound_det",
+"layer": 23,
+"delta": 0.08,
+"center": true,
+"K": 8,
+"ckpt": "runs/c6_time/ckpt.pt"
+},
+{
+"name": "fine-tuned with fixed time, 8 units | eval grouping fixed time, 8 units",
+"rule": "time",
+"K": 8,
+"ckpt": "runs/c8_time8/ckpt.pt"
+},
+{
+"name": "fine-tuned with fixed time, 8 units | eval grouping detected boundaries, 8 units",
+"rule": "bound_det",
+"layer": 23,
+"delta": 0.08,
+"center": true,
+"K": 8,
+"ckpt": "runs/c8_time8/ckpt.pt"
+},
+{
+"name": "fine-tuned with boundary merging, 8 units | eval grouping fixed time, 8 units",
+"rule": "time",
+"K": 8,
+"ckpt": "runs/c8_bound8/ckpt.pt"
+},
+{
+"name": "fine-tuned with boundary merging, 8 units | eval grouping detected boundaries, 8 units",
+"rule": "bound_det",
+"layer": 23,
+"delta": 0.08,
+"center": true,
+"K": 8,
+"ckpt": "runs/c8_bound8/ckpt.pt"
+}
+]
