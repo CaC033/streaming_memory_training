@@ -31,3 +31,35 @@ __pycache__/
 *.b64
 ._*
 .DS_Store
+
+# intermediate data and logs (stay on the cluster)
+*.jsonl
+*.log
+*.gz
+*.xz
+experiments/tools/_check_records_backup*
+
+# analysis outputs over 200 KB
+/experiments/memory_splice/analysis/crossexp_20261027/cond_stats.json
+/experiments/memory_splice/analysis/crossexp_20261027/experiment_inventory.csv
+/experiments/memory_splice/analysis/crossexp_20261027/perq_correctness/attention_features.csv
+/experiments/memory_splice/analysis/crossexp_20261027/perq_correctness/server_features.csv
+/experiments/memory_splice/analysis/crossexp_20261027/scan_dirs.json
+/experiments/memory_splice/analysis/crossexp_20261027/scan_files.json
+/experiments/ovo_bench/analysis43/oof43.csv
+/experiments/ovo_bench/analysis43/runnerup43.csv
+/experiments/ovo_bench/analysis43/summary43.csv
+/experiments/ovo_bench/analysis74/oof74.json
+/experiments/ovo_bench/analysis_ideation12/err_rows.json
+/experiments/ovo_bench/analysis_ideation12/gate_M6_rows.json
+/experiments/ovo_bench/analysis_ideation12/gate_m5/gate_m5_rows.json
+/experiments/ovo_bench/analysis_ideation12/gate_ww/ww_rows.json
+/experiments/ovo_bench/analysis_ideation15/chunk_premise.csv
+/experiments/ovo_bench/analysis_ideation15/ecbench_pyes.csv
+/experiments/ovo_bench/analysis_ideation15/r39_cond.csv
+/experiments/ovo_bench/analysis_ideation15/resid_dir.csv
+/experiments/ovo_bench/analysis_ideation15/resid_evdir.csv
+/experiments/ovo_bench/analysis_ideation16/check1/c1_shares.csv
+/experiments/ovo_bench/analysis_ideation16/check1/long44.csv
+/experiments/ovo_bench/analysis_rootcause/caphr_meta.json
+/experiments/ovo_bench/analysis_rootcause/matrix_raw.json
