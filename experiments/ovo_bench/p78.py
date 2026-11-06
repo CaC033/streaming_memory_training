@@ -61,7 +61,7 @@ def mlp_fold(U, H, y, g, tr, te, seeds=(0, 1, 2), hid=64, drop=0.2, lr=1e-3, wd=
     import torch, torch.nn as nn
     torch.set_num_threads(1)
     if H is None: w = fit(U[tr], None, y[tr], 1.0); return pred(U[te], None, w), None
-    Htr, Hte = proj(H, tr, te); Utr, Ute = U[tr], U[te]; ytr, gtr = y[tr], g[tr]; Ps = []; info = []
+    Htr, Hte = proj(H, tr, te); Utr, Ute = U[tr], U[te]; ytr, gtr = y[tr], g[tr]; Ps = []; info = []; w0 = fit(Utr, None, ytr, 1.0)
     class Net(nn.Module):
         def __init__(s, d, nu):
             super().__init__(); s.m = nn.Sequential(nn.Linear(d, hid), nn.GELU(), nn.Dropout(0.0 if overfit else drop), nn.Linear(hid, 1)); s.a = nn.Linear(nu, 1, bias=False); nn.init.zeros_(s.a.weight)
@@ -69,7 +69,10 @@ def mlp_fold(U, H, y, g, tr, te, seeds=(0, 1, 2), hid=64, drop=0.2, lr=1e-3, wd=
     T = lambda A: torch.from_numpy(np.ascontiguousarray(A, dtype=np.float32))
     Ht, Ut, yt = T(Htr), T(Utr), torch.from_numpy(ytr.astype(np.int64)); lossf = nn.CrossEntropyLoss()
     for sd_ in seeds:
-        torch.manual_seed(sd_); rng = np.random.default_rng(sd_); net = Net(Htr.shape[-1], U.shape[-1]); opt = torch.optim.AdamW(net.parameters(), lr=lr, weight_decay=wd)
+        torch.manual_seed(sd_); rng = np.random.default_rng(sd_); net = Net(Htr.shape[-1], U.shape[-1])
+        with torch.no_grad():   # v2: start at the training-fold linear fit of the unpenalised scores, MLP head at zero -> learns only the residual
+            net.a.weight[:] = torch.from_numpy(w0.astype(np.float32))[None]; nn.init.zeros_(net.m[-1].weight); nn.init.zeros_(net.m[-1].bias)
+        opt = torch.optim.AdamW(net.parameters(), lr=lr, weight_decay=wd)
         if overfit: tr_i = va_i = np.arange(len(ytr))
         else:
             ug = np.unique(gtr); rng.shuffle(ug); vg = ug[:max(1, int(round(0.2 * len(ug))))]; va_i = np.where(np.isin(gtr, vg))[0]; tr_i = np.where(~np.isin(gtr, vg))[0]
@@ -269,5 +272,12 @@ def an():
                 d1 = np.nanmean(A[:, a_, :, 0, Mn.index(m1)], 1) - np.nanmean(A[:, a_, :, 0, Mn.index(m2)], 1); ok = ~np.isnan(d1)
                 pr(f'   {m1[4:]} - {m2[4:]}: {fmt(*boot(d1[ok], qb[ok]))} ({ok.sum()} q)')
     open(f'{OD}/an78_out.txt', 'w').write('\n'.join(L) + '\n')
+def mlpfix():
+    from multiprocessing import Pool
+    load(); T = [t for t in tasks() if t[2] == 'mlp']; out = json.load(open(f'{OD}/oof78.json')); t0 = time.time()
+    json.dump({k: v for k, v in out.items() if '|mlp|' in k}, open(f'{OD}/oof78_mlp_v1_zero_init.json', 'w'))
+    with Pool(int(os.environ.get('NPROC', '32'))) as pool:
+        for k, (t, P, y, l2s, dt) in enumerate(pool.imap_unordered(run_task, T)): out[key(t)] = dict(P=P.tolist(), y=y.tolist(), l2=l2s)
+    json.dump(out, open(f'{OD}/oof78.json', 'w')); print('MLPFIX_DONE', len(T), f'{time.time() - t0:.0f}s', flush=True)
 if __name__ == '__main__':
-    {'overfit': overfit, 'main': main, 'an': an}[MODE]()
+    {'overfit': overfit, 'main': main, 'an': an, 'mlpfix': mlpfix}[MODE]()
