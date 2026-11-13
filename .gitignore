@@ -63,3 +63,13 @@ experiments/tools/_check_records_backup*
 /experiments/ovo_bench/analysis_ideation16/check1/long44.csv
 /experiments/ovo_bench/analysis_rootcause/caphr_meta.json
 /experiments/ovo_bench/analysis_rootcause/matrix_raw.json
+
+# ovo-94 analysis outputs over 200 KB (kept on the cluster)
+/experiments/ovo_bench/analysis_ovo94/answer_in_segment/cos_perq.csv
+/experiments/ovo_bench/analysis_ovo94/answer_in_segment/flips_perq.csv
+/experiments/ovo_bench/analysis_ovo94/mechanism_repr/r88_perq.csv
+/experiments/ovo_bench/analysis_ovo94/mechanism_repr/r91_perq.csv
+/experiments/ovo_bench/analysis_ovo94/stats_design/an65_perq.csv
+/experiments/ovo_bench/analysis_ovo94/devil/r91_att_summary.json
+# backup copy made before the ovo-100 MEMC_MODEL change
+/experiments/memory_splice/memc.py.bak_ovo100

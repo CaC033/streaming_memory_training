@@ -198,6 +198,7 @@ def read84(cache, mp, qi, lab, mask_buf):
 def read_removed(cache, mp, qi, lab):
     """buffer columns physically removed, plain read (check for the masked read)."""
     orig = kv_of(cache)
+    for li in FULL: assert lab[li].shape[0] == orig[li][0].shape[2], (li, lab[li].shape, orig[li][0].shape)
     try:
         set_kv(cache, {li: (orig[li][0][:, :, lab[li] != 3], orig[li][1][:, :, lab[li] != 3]) for li in FULL}); return read78(cache, mp, qi['sid'], qi['tsp'])[0]
     finally: set_kv(cache, orig)
