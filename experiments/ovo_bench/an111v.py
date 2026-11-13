@@ -46,6 +46,19 @@ for bud in BUD:
         P('| 不读片段答错、读了本视频片段才答对 | ' + ' | '.join(str(int(((n_ == 0) & (o_ == 1))[m].sum())) if m.any() else '—' for _, m in G) + ' |')
     D = [r['deleted'][bud]['masked_total_mean_heads'] for r in Q if r.get('deleted') and bud in r['deleted']]
     if D: P(''); P(f'- 预算 {bud} 删除量：每题平均 {np.mean(D):.1f} 条（3 个存细节的层合计、按 KV 头平均），一条都没删到的题 {int(sum(x == 0 for x in D))} 道')
+# hard subset (lead's definition, step-50 table edc5aee6): question-only read wrong AND the no-segment read of the same budget and condition wrong;
+# own vs other right counts, difference with 95% bootstrap over streams (5,000), mean letter-normalised log-prob of the correct letter own - other
+def lpg(k): return np.array([float(np.array(r['lg'][k]) [r['gt']] - np.log(np.exp(np.array(r['lg'][k]) - max(r['lg'][k])).sum()) - max(r['lg'][k])) for r in Q])
+def boot5(d, m):
+    r5 = np.random.default_rng(111); vv = sorted(set(vid[m])); ix = {v: np.where((vid == v) & m)[0] for v in vv}; e = d[m].sum()
+    bs = [sum(d[ix[vv[k]]].sum() for k in r5.integers(0, len(vv), len(vv))) for _ in range(5000)]; lo, hi = np.percentile(bs, [2.5, 97.5]); return f'{e:+.0f} [{lo:+.0f}, {hi:+.0f}]'
+P(''); P('### 难题子集：只给问题答错、且同一预算同一条件下不读片段也答错的题（读本视频 vs 读别的视频的片段）'); P('')
+P('| 细节库预算 | 证据段细节 | 题数 | 读本视频答对 | 读别的视频答对 | 本视频 − 别的视频 [95%，按流自助 5000 次] | 正确字母对数概率均值 本视频 − 别的视频（子集 / 全部 250） |'); P('|---|---|---|---|---|---|---|')
+for bud in BUD:
+    for pre, nm in (('', '保留'), ('del_', '删除')):
+        n_, o_, x_ = right(Q, f'{pre}none_{bud}'), right(Q, f'{pre}own_{bud}'), right(Q, f'{pre}other_{bud}'); m = (qo == 0) & (n_ == 0)
+        dl = lpg(f'{pre}own_{bud}') - lpg(f'{pre}other_{bud}')
+        P(f'| {int(bud) // 1024}K | {nm} | {int(m.sum())} | {int(o_[m].sum())} | {int(x_[m].sum())} | {boot5(o_ - x_, m)} | {dl[m].mean():.3f} / {dl.mean():.3f} |')
 gf = f'{B}/{AD}/gates.json'
 if os.path.exists(gf):
     g = json.load(open(gf)); P(''); P('### 门值（每层 8 个查询头）'); P(''); P('| 层 | ' + ' | '.join(f'头 {h}' for h in range(len(g['gates'][0]))) + ' | 绝对值最大 |'); P('|---|' + '---|' * (len(g['gates'][0]) + 1))

@@ -46,7 +46,7 @@ def attnG(module, query, key, value, attention_mask, **kw):
     sc_ = kw.get('scaling', getattr(module, 'scaling', None)); Hq, Hk, d = query.shape[1], key.shape[1], query.shape[-1]; rep = Hq // Hk
     s = torch.matmul(query[0].view(Hk, rep, nq, d), key[0, :, a0:nc][:, None].transpose(-1, -2)).float() * sc_ + bz.float()
     p = torch.softmax(s, -1)
-    if GATE['probe'] is not None: GATE['probe'][li] = p.detach().float().mean(2).reshape(Hq, nb).cpu()   # mean over question tokens
+    if GATE['probe'] is not None: GATE['probe'][li] = p[:, :, -1].detach().float().reshape(Hq, nb).cpu()   # last query token (the one whose output gives the letter scores)
     o2 = torch.matmul(p.to(value.dtype), value[0, :, a0:nc][:, None]).reshape(Hq, nq, d).transpose(0, 1)[None]
     g = GATE['g'][FULL.index(li)]
     return o1 + (g.view(1, 1, Hq, 1) * o2.float()).to(o1.dtype), None

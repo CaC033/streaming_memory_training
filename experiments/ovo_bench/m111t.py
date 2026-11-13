@@ -21,7 +21,7 @@ ap.add_argument('--buds', default='2048,4096,8192'); ap.add_argument('--vbud', d
 ap.add_argument('--val_every', type=int, default=50); ap.add_argument('--seed', type=int, default=111); ap.add_argument('--dn', default='auto'); ap.add_argument('--max_min', type=float, default=1e9)
 ap.add_argument('--part', type=int, default=0); ap.add_argument('--nparts', type=int, default=1); ap.add_argument('--ckpt', default=''); ap.add_argument('--tag', default='')
 ap.add_argument('--smoke_stream', default='v_nKn2uQTVo-U'); ap.add_argument('--checks', default='1,2,3,4,5'); ap.add_argument('--pad', type=float, default=1.0); ap.add_argument('--s0b', default='results/r111/stage0b'); ap.add_argument('--strict4', type=int, default=0)
-ap.add_argument('--pos', default=''); ap.add_argument('--cache', type=int, default=0); ap.add_argument('--wait_lock', type=float, default=0); ap.add_argument('--cache_wait_min', type=float, default=90); ap.add_argument('--cache_from', type=int, default=0)
+ap.add_argument('--pos', default=''); ap.add_argument('--cache', type=int, default=0); ap.add_argument('--wait_lock', type=float, default=0); ap.add_argument('--cache_wait_min', type=float, default=90); ap.add_argument('--cache_from', type=int, default=0); ap.add_argument('--live_after', type=float, default=90)
 args = ap.parse_args(); sys.argv = [sys.argv[0]]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from m106lib import *
@@ -194,6 +194,68 @@ if args.mode in ('valcache', 'val'):
             for r_ in rows: fo.write(json.dumps(r_) + '\n')
         os.replace(f"{VO}/{s['target']}.jsonl.tmp", f"{VO}/{s['target']}.jsonl"); print('VALSTREAM', s['target'], len(rows) - 1, round(time.time() - t0, 1), flush=True); del R1; torch.cuda.empty_cache()
     print('ALL_DONE', flush=True); sys.exit(0)
+if args.mode == 'diag':
+    # ovo-111 diagnosis at one checkpoint (lead 2026-11-14), all reads in one job: A. segment-path attention of the own read (nothing deleted);
+    # B. content controls: mean segment (each of the 10 entry positions averaged over all groups, K and V separately, put into every group) and
+    # blank-input segment (WeMM vectors = 0 through the projector, written as usual), next to none / own / other; 2K / 8K x kept / deleted.
+    VS = json.load(open(f'{B}/{args.val}')); BYV = {s['target']: s for s in VS}; PK = json.load(open(f'{B}/{args.pick}'))['targets']; VB = [int(b) for b in args.vbud.split(',')]
+    nl = load_ck(f'{B}/{args.ckpt}'); VO = f'{OUT}/diag_{args.tag}'; os.makedirs(VO, exist_ok=True); proj.eval(); print('checkpoint', args.ckpt, 'loaded', nl, 'gpu', GPU, flush=True)
+    G0 = GP.detach().clone(); CH = dict(gpu=GPU)
+    @torch.no_grad()
+    def secs(R1, s):
+        so = proj(W_of(s)); sx = proj(by_prop(W_of(BYV[s['partner']]), s['nT'])); sz = proj(torch.zeros_like(W_of(s)))
+        Ko, Vo, G = section_of(R1, so); Kx, Vx, _ = section_of(R1, sx); Kz, Vz, _ = section_of(R1, sz); assert len(G) == R1['nT']
+        mean = lambda K: K.float().mean(0, keepdim=True).to(K.dtype).expand_as(K).contiguous()
+        return {'own': sec_mean(Ko, Vo, G), 'other': sec_mean(Kx, Vx, G), 'mean': sec_mean({li: mean(Ko[li]) for li in FULL}, {li: mean(Vo[li]) for li in FULL}, G), 'zero': sec_mean(Kz, Vz, G)}, (Ko, Vo, G)
+    t00 = time.time()
+    for si, t in enumerate(PK):
+        s = BYV[t]
+        if os.path.exists(f"{VO}/{t}.jsonl"): continue
+        t0 = time.time(); qs = [q for q in s['qs'] if q['fmt'] == 'mc']; LG = {q['id']: {} for q in qs}; AT = {q['id']: {} for q in qs}; info = {}; R1 = None
+        for b in VB:
+            R1 = load_vc(f"{VC}/{t}_{b}.pt", s); SEC, (Ko, Vo, G) = secs(R1, s); cache = R1['cache']; info[str(b)] = R1['info']
+            if si == 0 and b == VB[0]:
+                # smoke 1: mean segment on a section whose groups are all identical (group 0 copied) equals that section, bitwise
+                same = {li: Ko[li][:1].expand_as(Ko[li]).contiguous() for li in FULL}; sameV = {li: Vo[li][:1].expand_as(Vo[li]).contiguous() for li in FULL}
+                mean = lambda K: K.float().mean(0, keepdim=True).to(K.dtype).expand_as(K).contiguous()
+                E1 = sec_mean(same, sameV, G); E2 = sec_mean({li: mean(same[li]) for li in FULL}, {li: mean(sameV[li]) for li in FULL}, G)
+                CH['smoke1_section_bitwise'] = all(torch.equal(E1[0][li][0], E2[0][li][0]) and torch.equal(E1[0][li][1], E2[0][li][1]) for li in FULL)
+                CH['smoke1_reads_bitwise'] = sum(rnd(qa_read(cache, R1['mp'], mcq(QF[q['id']]), *E1)[1]) == rnd(qa_read(cache, R1['mp'], mcq(QF[q['id']]), *E2)[1]) for q in qs); CH['smoke_n_q'] = len(qs)
+                # smoke 2: g = 0 -> every read equals the no-segment read (kept and deleted)
+                GP.data.zero_(); ok = 0; tot = 0
+                for q in qs:
+                    x = mcq(QF[q['id']])
+                    for hm in (None, hm_of(R1, q)[0]):
+                        with MG.deletion(hm):
+                            n0 = rnd(qa_read(cache, R1['mp'], x)[1])
+                            for k in SEC: ok += int(rnd(qa_read(cache, R1['mp'], x, *SEC[k])[1]) == n0); tot += 1
+                GP.data.copy_(G0); CH['smoke2_g0_reads_equal_none'] = f'{ok}/{tot}'
+                CH['pass'] = CH['smoke1_section_bitwise'] and CH['smoke1_reads_bitwise'] == len(qs) and ok == tot; print('CHECK', json.dumps(CH), flush=True)
+                if not CH['pass']: sys.exit(3)
+            with torch.no_grad():
+                for q in qs:
+                    x = mcq(QF[q['id']]); hmq = hm_of(R1, q)[0]
+                    for pre, hm in (('', None), ('del_', hmq)):
+                        with MG.deletion(hm):
+                            LG[q['id']][f'{pre}none_{b}'] = rnd(qa_read(cache, R1['mp'], x)[1])
+                            for k in SEC:
+                                if pre == '' and k == 'own': MG.GATE['probe'] = {}
+                                LG[q['id']][f'{pre}{k}_{b}'] = rnd(qa_read(cache, R1['mp'], x, *SEC[k])[1])
+                                if pre == '' and k == 'own':
+                                    pr = MG.GATE['probe']; MG.GATE['probe'] = None; ev = sorted(set(q['ev_segs'])); nG = len(G); a_ = {}
+                                    for li in FULL:
+                                        g_ = pr[li].reshape(MG.HQ, nG, GWS).sum(-1).numpy(); share = g_[:, ev].sum(1); order = np.argsort(-g_, 1); rank = np.argsort(order, 1)[:, ev].min(1) + 1
+                                        ent = -(np.clip(g_, 1e-12, None) * np.log(np.clip(g_, 1e-12, None))).sum(1) / np.log(nG)
+                                        a_[str(li)] = dict(share=[round(float(v), 5) for v in share], rank=[int(v) for v in rank], nent=[round(float(v), 4) for v in ent])
+                                    AT[q['id']][str(b)] = dict(G=nG, n_ev=len(ev), **a_)
+            if b != VB[-1]: del R1, SEC, Ko, Vo; torch.cuda.empty_cache()
+        rows = [dict(kind='q', id=q['id'], target=t, stem=q.get('stem', t), is_target=q.get('is_target', 1), gt=QF[q['id']]['gt'], whole=QF[q['id']]['whole'], dist=q['dist'], relpos=q['relpos'], ev_segs=q['ev_segs'],
+                     **R1['BL'][q['id']], lg=dict(LG[q['id']], qonly=R1['QO'][q['id']]), att=AT[q['id']]) for q in qs]
+        rows.append(dict(kind='stream', target=t, partner=s['partner'], nC=s['nC'], nT=s['nT'], t_q=s['t_q'], pieces=len(s['pieces']), info=info, gpu=GPU, ckpt=args.ckpt, gates=gates(), total=round(time.time() - t0, 1)))
+        with open(f"{VO}/{t}.jsonl.tmp", 'w') as fo:
+            for r_ in rows: fo.write(json.dumps(r_) + '\n')
+        os.replace(f"{VO}/{t}.jsonl.tmp", f"{VO}/{t}.jsonl"); print('DIAGSTREAM', t, len(qs), round(time.time() - t0, 1), flush=True); del R1; torch.cuda.empty_cache()
+    print('ALL_DONE', round(time.time() - t00), flush=True); sys.exit(0)
 NUPD = len(PAIRS)
 opt = torch.optim.AdamW([dict(params=list(proj.parameters()), lr=args.lr, weight_decay=0.01), dict(params=LORAP, lr=args.lr, weight_decay=0.01), dict(params=[GP], lr=args.gate_lr, weight_decay=0.0)], lr=args.lr)
 sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / 10) * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * min(1.0, s / max(1, NUPD))))))
@@ -364,6 +426,11 @@ from concurrent.futures import ThreadPoolExecutor
 STOPLD = threading.Event()
 def ld2(p, pos):   # cached mode: wait for the producer's files, read them on CPU (I/O timed); positions before --cache_from are streamed live
     if pos < args.cache_from: return ('live', decode_comp(p[0]), decode_comp(p[1]))
+    t0_ = time.time()   # a pair the producers have not finished within --live_after seconds is streamed live (training never idles)
+    while not all(os.path.exists(f"{TC}/{s_['target']}.ok") for s_ in p):
+        if STOPLD.is_set(): raise RuntimeError('stopped')
+        if time.time() - t0_ > args.live_after: print('LIVE_FALLBACK pos', pos, flush=True); return ('live', decode_comp(p[0]), decode_comp(p[1]))
+        time.sleep(10)
     out = []
     for s_ in p:
         t0_ = time.time()
@@ -377,6 +444,10 @@ def from_cpu(d, s, cond):
     d['cache'] = cache_from(d.pop('END')); d['s'] = s; d['starts'] = d['starts'].to(DEV); d['lay'] = [{k: (v.to(DEV) if torch.is_tensor(v) else v) for k, v in L_.items()} for L_ in d['lay']]; d['W'] = W_of(s); d['cond'] = cond; return d
 while upd < NUPD:
     if (time.time() - t_start) / 60 > args.max_min: print('STOP_FOR_TIME upd', upd, flush=True); break
+    if os.path.exists(f'{OUT}/STOP_AT') and upd >= int(open(f'{OUT}/STOP_AT').read().strip()):   # lead's decision on the number of updates (file, can be raised)
+        if not os.path.exists(f'{OUT}/val_step{upd}.pt'): wsave(f'{OUT}/val_step{upd}.pt')
+        if not os.path.exists(f'{OUT}/final.pt'): wsave(f'{OUT}/final.pt')
+        print('STOP_AT reached upd', upd, flush=True); STOPLD.set(); break
     import concurrent.futures as _cf
     try: got = fut.result(timeout=max(1.0, args.max_min * 60 - (time.time() - t_start)))
     except _cf.TimeoutError: print('STOP_WAITING_FOR_INPUT upd', upd, flush=True); STOPLD.set(); break
