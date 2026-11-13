@@ -9,6 +9,7 @@ written as soft-token KV entries into a small section).
 run on any machine, data and code map, open items), then read [`AGENTS.md`](AGENTS.md) (binding working rules).
 
 ## Where things are
+- Tasks for other agents (self-contained briefs): [`tasks/README.md`](tasks/README.md).
 - Records: `experiments/ledger.csv` (one row per experiment), `experiments/RUNNING.md` (in-flight work),
   `experiments/<dir>/reports/NN_*.md` (one frozen report per experiment), `experiments/{SYNTHESIS,STATE,DESIGN,INDEX}.md`,
   `closed.md`, `superseded.md` (these last ones were written for the 9B line, up to 2026-11-05).

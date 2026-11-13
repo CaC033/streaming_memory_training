@@ -360,6 +360,7 @@ doing a requested organisation task.
 
 ## f. Open items / next steps
 
+- Tasks ready to hand to another agent: [`tasks/README.md`](../tasks/README.md) (T001: full LVBench, four sizes, full KV vs B1-like).
 - **ovo-111 in progress.** At steps 50 / 100 look at (from the val tables): own vs other with the evidence deleted (`del`
   condition), the counts "no segments right → own segments wrong" vs "no segments wrong → own segments right" (rows printed by
   `an111v.py`), and gate values per layer/head (`gates.json`). No LVBench script for the gated model yet (recipe 1).
