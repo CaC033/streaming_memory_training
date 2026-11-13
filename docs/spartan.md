@@ -34,6 +34,7 @@
 - Pending jobs can be edited: `scontrol update JobId=<id> Partition=... TimeLimit=... MinMemoryNode=<MB>`.
 - CPU jobs: `interactive` partition usually starts at once (1 running / 3 submitted per user, 8 CPU, 72G, no arrays); sapphire may wait days.
 - Templates: `scripts/slurm/gpu_job.slurm`.
+- Newer SLURM notes for the 2B line (deeplearn twins, `--export` comma pitfall, submit limit, hold/release, memory sizes, H100 with `--dn auto`): `docs/HANDOFF.md` Appendix A.
 
 ## Login-node habits
 - Login nodes do not share `/tmp`; put temporary scripts and outputs under the project directory.
