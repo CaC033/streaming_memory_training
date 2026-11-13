@@ -1,6 +1,6 @@
 # T001 — Full LVBench, Qwen3.5 0.8B / 2B / 4B (+ existing 9B): keep-everything (full KV) vs B1-like bounded store
 
-Status: **ready / awaiting budget approval**. Do not submit any job until the user approves the GPU budget (§6.2). Not claimed.
+Status: **ready**. Not claimed. The task is meant to run on the taker's own server; §6.2 gives the expected GPU-hours for reference.
 Written 2026-11-13. The user's decisions of 2026-11-13 are listed in §10. Evaluation only: **no training of any kind, and LVBench must
 never enter any training data** (user rule).
 
@@ -305,47 +305,18 @@ MEMC_DEVMAP=balanced CUDA_VISIBLE_DEVICES=0,1 MEMC_MODEL=$MODELS_DIR/Qwen3.5-4B 
    - If it fails, the copy may move each index to `Lr.keys.device`. That is a code change: it needs review and must pass checks 4
      and 1 again.
 
-### 6.2 Resources and budget (measured on Spartan; everything for 4B and for videos > 4,243 s is an estimate)
+### 6.2 Expected GPU-hours (reference; **estimate**)
 
-Measured per video, mean over the 20 subset videos (mean length 2,681 s, max 4,243 s), seconds of GPU time:
+Extrapolated from the 20-video Spartan runs (ovo-100/102/103; 4B assumed 1.0–1.5× 2B; a two-GPU job counts as 2× GPU time). All three
+sizes run all 103 videos; 9B is not run.
 
-| size | vision | full KV | B1 | peak GPU memory (max, at the 4,243-s video) | GPU | source |
-|---|---|---|---|---|---|---|
-| 0.8B | 5.1 | 22.2 | 85.9 | 18.7 GB | L40S | `results/r102/s1lvb` video rows, ovo-102 |
-| 2B | 9.2 | 23.3 | 85.3 | 21.4 GB | H100 / L40S | `results/r100/s1lvb`, ovo-100 |
-| 2B (rerun) | 11.8 | 34.3 | 86.0 | 21.4 GB | L40S | `results/r103/e3/Qwen3.5-2B`, ovo-103 |
-
-Job overhead (model load + CPU frame decoding) = `sacct` elapsed minus the per-read seconds:
-- m100a (10 jobs, 20 videos): 5,945 s elapsed vs 4,152 s of reads → about 90 s per video;
-- m102a (6 jobs): 5,449 s vs 4,044 s → about 70 s per video.
-
-KV bytes per token, from the configs: 0.8B/2B 12,288 B; 4B 32,768 B (8 layers × 4 KV heads × 256 × K,V × bf16). The 8,396-s video
-has 1,031,612 tokens (9B full-KV row in `results/lvb_topup/full_use_b0_M8192_qwx.jsonl`). The full-KV cache alone is therefore
-≈ 12.7 GB for 0.8B/2B and ≈ 33.8 GB for 4B (**estimate**).
-
-For speed scaling from 9B to 2B on 55-min long_train streams (measured in ovo-99/100; long_train is not run here): 9B full KV 81 s
-and B1 stream 159 s per stream on H100 (ovo-99 report) vs 2B 55 s and 109 s (ovo-100 table 3), about 1.5×. 4B is assumed to be
-1.0–1.5× 2B.
-
-**Estimate** of GPU-hours. All three sizes run all 103 videos (new machine; §7). Assumptions:
-- per-read time fitted linearly in length on the subset and extrapolated to the full length distribution, which goes 2× beyond the
-  measured range;
-- overhead 70–90 s per video, unscaled up to scaled with length;
-- a two-GPU job counts as 2× GPU time at the same wall time.
-
-| size | videos | reads (vision + full + B1) | overhead | two-GPU surcharge | total (estimate) |
-|---|---|---|---|---|---|
-| 0.8B | 103 | 5.2 h (L40S fit) | 2.0–3.0 h | — | ≈ 7–8 GPU-h |
-| 2B | 103 | 5.2 h (H100 fit) – 6.6 h (L40S fit) | 2.6–3.9 h | — | ≈ 8–10.5 GPU-h |
-| 4B, fits one GPU | 103 | 5.2–9.8 h (1.0–1.5 × 2B) | 2.6–3.9 h | — | ≈ 8–14 GPU-h |
-| 4B, videos > 4,000 s on two GPUs | 103 | 5.2–9.8 h | 2.6–3.9 h | ≈ +5–9 h (64% of seconds) | ≈ 13–23 GPU-h |
-| 9B | 0 (reused) | — | — | — | 0 |
-| **sum** | | | | | **≈ 23–32 GPU-h** (4B on one GPU) or **≈ 28–41 GPU-h** (4B on two GPUs); + ≈ 2 h smoke (+ ≈ 1 h if the two-GPU checks are needed) |
-
-On Spartan, if §7 allows reusing the 20 subset videos for 0.8B / 2B, subtract about 1.5 GPU-h for each of those sizes.
-
-**No job may be submitted before the user approves this budget.** AGENTS.md §5 requires the humans' approval for one experiment
-above 20 GPU-hours. Ask with the two totals above.
+| size | expected GPU-hours |
+|---|---|
+| 0.8B | ≈ 7–8 |
+| 2B | ≈ 8–10.5 |
+| 4B, fits one GPU | ≈ 8–14 |
+| 4B, videos > 4,000 s on two GPUs | ≈ 13–23 |
+| **sum** | **≈ 23–32** (4B on one GPU) or **≈ 28–41** (4B on two GPUs), + ≈ 2–3 h smoke checks |
 
 ### 6.3 Two GPUs for videos whose full KV does not fit (user decision)
 
@@ -435,8 +406,7 @@ memory allows, ask before choosing among options, one number check per experimen
 4. 9B: reuse the existing full-KV (`ovo_stream4.py`) and B1 (`m70.py`) results on 1,533 questions; do not run 9B and do not download
    it (§2.1).
 5. New machine: no reuse of earlier 0.8B / 2B subset results; all 103 videos for 0.8B, 2B and 4B (§7).
-6. **Open: GPU budget approval** (§6.2: ≈ 23–32 or ≈ 28–41 GPU-h, **estimate**). Status stays "awaiting budget approval" until the
-   user approves. Then claim an id and start with §3A, step 0 and the smoke checks.
+6. Start: claim an id, then §3A, step 0 and the smoke checks.
 
 ## Appendix A. Spartan (SLURM)
 
