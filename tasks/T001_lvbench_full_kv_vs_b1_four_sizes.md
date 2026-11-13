@@ -1,6 +1,7 @@
 # T001 — Full LVBench, four Qwen3.5 sizes: keep-everything (full KV) vs B1-like bounded store
 
-Status: **open**, not claimed. Written 2026-11-13. Evaluation only — **no training of any kind, and LVBench must never enter any
+Status: **ready / awaiting budget approval** — do not submit any job until the user approves the GPU budget (§6.2). Not claimed.
+Written 2026-11-13; user decisions of 2026-11-13 are in §10. Evaluation only — **no training of any kind, and LVBench must never enter any
 training data** (user rule).
 Read first: [`docs/HANDOFF.md`](../docs/HANDOFF.md) (variables `PROJECT_ROOT`, `MODELS_DIR`, environment, hard-coded paths,
 Spartan appendix) and [`AGENTS.md`](../AGENTS.md) (records, claiming an id, smoke rules). All paths below are relative to
@@ -31,10 +32,11 @@ same video in the same job:
 2. **B1-like bounded store**: long-term detail entries only in the first half of the full-attention layers (budget moved there),
    the other full-attention layers keep only prompt prefix + recent window; same total entries as 8,192 per layer.
 
-Question: is the bounded store better or worse than keeping everything, and how does that change with model size (and with video
-length)? On the 20-video subset the sign flips with size (0.8B +4, 2B −23, old 9B +27; ovo-102 table 2).
+**The question the user wants answered: is "keeping everything (full KV) does worse" something that happens only on 2B?**
+Equivalently: across 0.8B / 2B / 4B / 9B, is full KV − B1-like negative only for 2B, and how does it depend on video length?
+On the 20-video subset the sign flips with size (0.8B +4, 2B −23, old 9B +27; ovo-102 table 2).
 
-Optional second evaluation set: the long_train held-out 20 streams / 400 questions (§6).
+The only evaluation set is LVBench (all 1,549 questions). long_train is **not** part of this task (user decision).
 
 ## 2. Models
 
@@ -54,15 +56,17 @@ Download 4B (login node on Spartan has internet):
 HF_HOME=$HF_HOME python -c "from huggingface_hub import snapshot_download; snapshot_download('Qwen/Qwen3.5-4B', local_dir='$MODELS_DIR/Qwen3.5-4B')"
 ```
 
-**Layer correspondence (needs the user's decision, §10 Q1).** The scripts take the model's full-attention layers from its
+**Layer rule (user decision, 2026-11-13): for every size, the B1-like store keeps detail entries in the first half of the
+full-attention layers** — 0.8B and 2B: layers 3/7/11 (prefix + recent window only in 15/19/23); 4B and 9B: layers 3/7/11/15
+(prefix + window only in 19/23/27/31). This is exactly what `m100a.py` already does; no code change. Details: the scripts take the model's full-attention layers from its
 config (`FULL`, `memc3`/`memc.py`) and set B1 as "first half store with factor 2, second half factor 0":
 `CONF['b1'] = [2] * (NL // 2) + [0] * (NL - NL // 2)` (`m100a.py`). `M100_FAC` is **not** read by `m100a.py` (it passes `facl=`
 explicitly; `M100_FAC` only changes the default of `m100lib.stream100`). So with no code change:
 - 0.8B / 2B (6 full layers): store in 3/7/11, prefix + window in 15/19/23 (as ovo-100/102);
 - 4B / 9B (8 full layers): store in 3/7/11/15, prefix + window in 19/23/27/31. For 9B this is exactly the established B1
   (ovo-70, SYNTHESIS §2.3).
-"Store only in the first **3** full-attention layers" on an 8-layer model is not expressible with integer factors at equal bytes
-(it would need 8/3 per store layer) and would need a code change. Recommendation: first half (no code change, matches 9B ovo-70).
+(Keeping only 3 store layers on an 8-layer model was considered and not chosen: at equal bytes it would need a non-integer factor
+8/3 and a code change.)
 
 ## 3. Fixed settings (copied from the code and reports; do not change)
 
@@ -146,19 +150,15 @@ export PYTHONPATH=$PROJECT_ROOT/experiments/lvu_oracle_ecbench/pylib TRITON_CACH
 # one command per (size, part); all reads of a video run inside the same process
 MEMC_MODEL=$MODELS_DIR/Qwen3.5-4B python m112a.py --vlist data/t001_all103.json --confs full:b1 \
     --outdir results/rNNN/Qwen3.5-4B --part 0 --nparts 12
-# 9B: same with Qwen3.5-9B; videos > ~4,000 s need two GPUs for full KV:  MEMC_DEVMAP=balanced CUDA_VISIBLE_DEVICES=0,1 ...
 # 0.8B / 2B: --vlist data/t001_rest83.json (if §7 allows reuse), else data/t001_all103.json
+# two-GPU videos (§6.3): same command with MEMC_DEVMAP=balanced and two visible GPUs, on their own video list
+MEMC_DEVMAP=balanced CUDA_VISIBLE_DEVICES=0,1 MEMC_MODEL=$MODELS_DIR/Qwen3.5-9B python m112a.py --vlist data/t001_9b_2gpu.json \
+    --confs full:b1 --outdir results/rNNN/Qwen3.5-9B --part 0 --nparts 8
 ```
 Splitting: by video only (`--part/--nparts`); never split the two reads of one video across jobs — separate runs of the same read
 differ: 2B reruns changed 7 (full) and 10 (B1) of 314 answers, right counts differed by 2 each; 0.8B 7 and 6 (ovo-103 table 4
 notes). Merging: glob `<outdir>/*.jsonl` (and the reused 20-video directories), keep rows with `kind == "q"`, use only
 `lg.full` / `lg.b1`; check 1,549 unique ids per size.
-
-Optional long_train (§1): `m100c.py --confs b1 --budgets 8192 --split heldout --outdir results/rNNN/lt_<size> --part i --nparts n`
-with `MEMC_MODEL` set; data `results/r99/data.json` (80 streams; held-out 20 streams, 400 questions, 3,247–3,437 chunks each),
-videos `experiments/memory_splice/data/nextqa/NExTVideo` (6.2 GiB). The teacher (= full KV) is computed and cached per stream
-(`<stream>_teach.pt`). 0.8B and 2B already have it (`results/r102/cache`, `results/r100/cache`: teacher 175 / 141, B1-like 169 /
-170; ovo-102 table 4); only 4B and 9B would be new.
 
 ### 6.1 Smoke checks (one short job each, outputs under a path containing `smoke`)
 
@@ -167,8 +167,35 @@ videos `experiments/memory_splice/data/nextqa/NExTVideo` (6.2 GiB). The teacher 
 2. **Budget**: `info.b1.budget.over_base_max == 0`; entries per layer at the stream end: 6-layer models
    `[15386, 15386, 15386, 998, 998, 998]` = 6 × 8,192 (ovo-100 report, `results/r102/s1lvb` video rows); for 8-layer models
    expect 4 × 15,386 + 4 × 998 = 8 × 8,192 if P = 14 and the window is 984 (check P on 4B/9B).
-3. **Memory**: 4B on the longest video `QWXlvx1GoTY` (8,396 s), full + B1, record `gb_peak`; decide single GPU vs two GPUs
-   for 4B from it. Same for 9B if any single-GPU run is attempted.
+3. **Memory**: 4B on the longest video `QWXlvx1GoTY` (8,396 s), full + B1, on **one** 80 GB GPU; record `gb_peak`. This
+   decides 4B single vs two GPUs (§6.3).
+4. **Two-GPU identity**: on the shortest subset video, run the new copy once on one GPU and once with `MEMC_DEVMAP=balanced` on two
+   GPUs (9B, and 4B if it needs two GPUs), in the same job; `lg.full` and `lg.b1` must agree (bitwise expected; if not bitwise,
+   report the max letter-score difference and the number of changed answers before going on). The B1 path (`stream100`) has
+   **never been run with `MEMC_DEVMAP=balanced`**: the only earlier two-GPU runs were full KV with `ovo_stream6b.py`
+   (`full2gpu.slurm`, 9B, including the 8,396-s video into `results/lvb_topup/full_use_b0_M8192_qwx.jsonl`). `stream100` builds
+   index tensors on `DEV = 'cuda'` (= cuda:0) and gathers the cache of every full-attention layer with them; if a layer's cache
+   sits on cuda:1 this can fail with a device-mismatch error. If it fails, the copy may move each index to the device of that
+   layer's cache (`Lr.keys.device`) — a code change that needs review and must pass check 4 and check 1 again.
+
+### 6.3 Two GPUs for videos whose full KV does not fit (user decision)
+
+- How: `MEMC_DEVMAP=balanced` (read in `experiments/memory_splice/memc.py:11`, passed as `device_map=` to
+  `AutoModelForImageTextToText.from_pretrained`, so accelerate splits the layers over all visible GPUs), with exactly two visible
+  GPUs (`CUDA_VISIBLE_DEVICES=0,1`, or `--gres=gpu:2` on SLURM). Both reads of the video stay in that one job.
+- Record memory on both devices: `torch.cuda.max_memory_allocated()` without an argument reports cuda:0 only; the copy should
+  write `gb_peak` per device (a recording-only change).
+- "Does not fit" rule (applies to full KV, the larger of the two reads): a video goes to two GPUs if a single 80 GB GPU (A100 80 GB
+  or H100) runs out of memory (CUDA out of memory) on it, or if its single-GPU `gb_peak` (allocated) is above 72 GB (90% of
+  80 GB; allocated memory under-counts the allocator's reserved memory, hence the margin). Applied as:
+  - **9B**: all 47 videos longer than 4,000 s go to two GPUs from the start (`docs/spartan.md`: 9B full KV on videos > about
+    4,000–4,400 s ran out of memory on 80 GB); the 56 shorter videos run on one 80 GB GPU; any of them that runs out of memory is
+    rerun on two GPUs (finished videos are skipped).
+  - **4B**: smoke check 3 on the 8,396-s video on one 80 GB GPU. Fits (no OOM, `gb_peak` ≤ 72 GB) → all 4B videos on one GPU.
+    Otherwise → the 9B rule (videos > 4,000 s on two GPUs).
+  - 0.8B / 2B: one GPU (2B peak 21.4 GB at 4,243 s, measured; the 8,396-s video adds about 6 GB of cache, **estimate**). If a video
+    runs out of memory, the same two-GPU rerun applies.
+- Video lists: `data/t001_<size>_1gpu.json` and `data/t001_<size>_2gpu.json`, written before submitting and listed in the report.
 
 ### 6.2 Resources (measured on Spartan; everything for 4B/9B and for videos > 4,243 s is an estimate)
 
@@ -183,30 +210,33 @@ Measured per video, mean over the 20 subset videos (mean length 2,681 s, max 4,2
 Job overhead (model load + CPU frame decoding), from `sacct` elapsed minus the per-read seconds: m100a (10 jobs, 20 videos)
 5,945 s elapsed vs 4,152 s of reads → about 90 s per video; m102a (6 jobs) 5,449 s vs 4,044 s → about 70 s per video.
 
-9B vs 2B speed: on the 55-min long_train streams, 9B full KV 81 s and B1 stream 159 s per stream on H100 (ovo-99 report,
+9B vs 2B speed (measured in ovo-99/100 on 55-min long_train streams; long_train is not run in this task): 9B full KV 81 s and B1 stream 159 s per stream on H100 (ovo-99 report,
 "每条流平均秒数") vs 2B 55 s and 109 s (ovo-100 table 3) → about 1.5×. 9B full KV peak **53.0 GB** on a 55-min stream
 (ovo-99 report; it ran out of memory on L40S and A100 40 GB, so H100 / A100 80 GB only). `docs/spartan.md`: 9B full KV on
 videos longer than about 4,000–4,400 s ran out of memory on 80 GB with the older scripts → `MEMC_DEVMAP=balanced` on 2 GPUs.
 KV bytes per token from the configs: 0.8B/2B 12,288 B; 4B/9B 32,768 B (8 layers × 4 KV heads × 256 × K,V × bf16). At ~122
 tokens/s the 8,396-s video has about 1.02 M tokens → full-KV cache alone ≈ 12.6 GB (0.8B/2B) and ≈ 33.6 GB (4B/9B) (**estimate**).
 
-**Estimate** of GPU-hours for this task (two reads; per-read time fitted linearly in length on the subset and extrapolated to the
-full length distribution, which is 2× beyond the measured range; overhead scaled with length; a 2-GPU job counts as 2× GPU time):
+**Estimate** of GPU-hours, with the two-GPU rule of §6.3 (two reads; per-read time fitted linearly in length on the subset and
+extrapolated to the full length distribution, which is 2× beyond the measured range; overhead scaled with length; a two-GPU job
+counts as 2× GPU time and is assumed to take the same wall time as one GPU, because the layers run one after the other):
 
 | size | videos to run | reads (vision + full + B1) | overhead | 2-GPU surcharge | total (estimate) |
 |---|---|---|---|---|---|
 | 0.8B | 83 | 4.6 h (L40S fit) | 1.6–2.6 h | — | ≈ 6–7 GPU-h |
 | 2B | 83 | 4.6 h (H100 fit) – 5.8 h (L40S fit) | 2.1–3.4 h | — | ≈ 7–9 GPU-h |
-| 4B | 103 | 5.2–9.8 h (1.0–1.5 × 2B) | ≈ 3.9 h | up to +6–9 h if videos > 4,000 s need 2 GPUs | ≈ 9–23 GPU-h |
+| 4B, fits one GPU | 103 | 5.2–9.8 h (1.0–1.5 × 2B) | ≈ 3.9 h | — | ≈ 9–14 GPU-h |
+| 4B, videos > 4,000 s on two GPUs | 103 | 5.2–9.8 h | ≈ 3.9 h | ≈ +6–9 h (64% of seconds) | ≈ 15–23 GPU-h |
 | 9B | 103 | 7.8–9.8 h (1.5 × 2B) | ≈ 3.9 h | ≈ +7.5–9 h (64% of seconds on 2 GPUs) | ≈ 19–23 GPU-h |
-| sum | | | | | **≈ 41–62 GPU-h**, + ~2 h smoke; + ~1.5 h per size if §7 forces a rerun of the 20 videos |
+| sum | | | | | **≈ 41–53 GPU-h** (4B on one GPU) or **≈ 47–61 GPU-h** (4B on two GPUs), + ≈ 3 h smoke (incl. the two-GPU checks); + ≈ 1.5 h per size if §7 forces a rerun of the 20 videos |
 
 Peak memory plan: 0.8B / 2B fit on L40S at 4,243 s (measured); longer videos are not measured (**estimate** + ≈ 6 GB cache at
 8,396 s → still under 46 GB). 4B: unmeasured; same KV per token as 9B and ~10 GB lighter weights → schedule like 9B
 (A100 80 GB / H100; 2 GPUs for videos > 4,000 s) until smoke check 3 measures it. 9B: H100 / A100 80 GB only; 2 GPUs for the 47
-videos > 4,000 s. Optional long_train: ≈ 1–1.5 GPU-h per new size (4B, 9B), **estimate** from 2B 178 s and 9B 248 s per stream.
+videos > 4,000 s (§6.3).
 
-AGENTS.md §5: one experiment above 20 GPU-hours or a plan above 50 needs the humans' approval before submitting.
+**No job may be submitted before the user approves this budget** (AGENTS.md §5: one experiment above 20 GPU-hours or a plan above
+50 needs the humans' approval). Ask with the two totals above.
 
 ## 7. Reusing the 0.8B and 2B subset results
 
@@ -246,7 +276,6 @@ Write `an112.py` (model on `an102.py`: loader `lvb()`, bootstrap `boot()`, `scip
 2. **Per task type**: the same two counts and the difference [CI] for each of the six `task` values, per size.
 3. **Per-question file** `results/rNNN/t001_perq.csv`: id, video, task, gt, nC, minutes, size, pred_full, pred_b1, right_full,
    right_b1, source_dir (new run or reused `r100`/`r102`).
-4. Optional long_train table in the format of ovo-102 table 4 (teacher, B1-like 8K, teacher − B1 [CI over streams]).
 
 Format of the main table (ovo-102 style, filled with the new numbers):
 
@@ -264,15 +293,14 @@ Claim the next free experiment id in `experiments/RUNNING.md` before submitting 
 update SYNTHESIS only if a conclusion changes. User preferences (reply in Chinese, plain words, include L40S partitions when memory
 allows, ask before choosing among options, one number check per experiment): HANDOFF §e.7.
 
-## 10. Questions for the user (decide before running)
+## 10. User decisions (2026-11-13) and what is still open
 
-1. **4B / 9B layer mapping**: B1 on 8 full-attention layers = first half (3/7/11/15, no code change, = 9B ovo-70) — recommended —
-   or first 3 (3/7/11) as on 2B (needs a code change for equal bytes)?
-2. **9B (and possibly 4B) full KV on videos > ~4,000 s**: run on 2 GPUs with `MEMC_DEVMAP=balanced` (≈ +6–9 GPU-h each,
-   **estimate**), or skip those 47 videos for full KV and report both reads on the 56 shorter videos only?
-3. **long_train 400 questions**: run it for 4B and 9B (≈ 1–1.5 GPU-h each, **estimate**), or skip?
-4. The plan is ≈ 41–62 GPU-h (**estimate**), above the 50 GPU-h plan threshold of AGENTS.md §5 at the upper end — approve the
-   budget.
+1. Layers: every size stores details in the first half of its full-attention layers (0.8B / 2B: 3/7/11; 4B / 9B: 3/7/11/15) =
+   current `m100a.py` behaviour, no code change (§2).
+2. Videos whose full KV does not fit on one 80 GB GPU (9B; 4B if smoke check 3 says so): run on two GPUs (§6.3).
+3. long_train: not run; removed from the task.
+4. **Open: GPU budget approval** (§6.2: ≈ 41–53 or ≈ 47–61 GPU-h, **estimate**). Status stays "awaiting budget approval" until
+   the user approves; then claim an id and start with step 0 and the smoke checks.
 
 ## Appendix A. Spartan (SLURM)
 
@@ -283,8 +311,10 @@ Example (0.8B / 2B, single GPU, L40S allowed):
 sbatch -J t1a_p0 -p gpu-a100-short,gpu-a100,gpu-h100,gpu-l40s,gpu-a100-preempt,gpu-l40s-preempt --mem=48G --time=00:40:00 \
   --export=ALL,SCRIPT=m112a.py,ARGS="--vlist data/t001_rest83.json --outdir results/rNNN/Qwen3.5-2B --part 0 --nparts 12" m100.slurm
 ```
-- 9B (and 4B until measured): `-p gpu-h100,gpu-a100` with `--exclude=spartan-gpgpu098` (A100 40 GB); videos > 4,000 s:
-  `--gres=gpu:2` and `MEMC_DEVMAP=balanced`. Make a separate video list for those.
+- 9B (and 4B until measured): `-p gpu-h100,gpu-a100` with `--exclude=spartan-gpgpu098` (A100 40 GB), one GPU, for the
+  one-GPU list. Two-GPU list: same partitions, `--gres=gpu:2`, `MEMC_DEVMAP=balanced` in the wrapper (pattern:
+  `full2gpu.slurm`, which used `-p gpu-a100,gpu-h100 --gres=gpu:2 -c 8 --mem=160G` and `MEMC_DEVMAP=balanced`); preempt partitions
+  are fine if the job fits in ~1 h. A 160G host-memory request can wait long in the queue — size it from the first jobs' MaxRSS.
 - `--time` = 1.5–2× the measured runtime (subset jobs: m100a 9–11 min, m102a 14–17 min per part); group videos so one job runs
   ~45–55 min; preempt jobs end after ~1 h 06 min and are not requeued — the script skips finished videos, so resubmit the part.
 - ARGS must not contain commas (`sbatch --export` splits on them); `--confs full:b1` uses ':'.
