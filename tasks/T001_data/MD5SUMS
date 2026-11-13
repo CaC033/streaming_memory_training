@@ -1,0 +1,34 @@
+# md5 of tasks/T001_data files and of the Spartan originals (paths relative to the repo root), 2026-11-13
+# lvb_full_stream.jsonl here = Spartan experiments/ovo_bench/data/lvb_full_stream.jsonl with the 'video' field removed;
+# restore_lvb.py with LVBENCH_DIR=/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/lvu_oracle_ecbench/data/videos_raw reproduces the original byte for byte (md5 below).
+0e76843b86ebc06829b35713dbcc126a  experiments/ovo_bench/data/lvb_full_stream.jsonl
+d201ea4d3e26e5ea5b8e8e15aa2a78b6  experiments/ovo_bench/data/qsel51.json
+43d8f4bf7a4439df91b7ddfc19362a47  experiments/lvu_oracle_ecbench/data/lvbench_meta/data/train-00000-of-00001.parquet
+749da231258b8965a4ce75281a6cbd74  experiments/ovo_bench/results/lvb_main/full_use_b0_M8192_p0.jsonl
+0b9fe49a7af1d382fffafed407dc8f28  experiments/ovo_bench/results/lvb_main/full_use_b0_M8192_p1.jsonl
+24b1817679bb82597e493643974c5be4  experiments/ovo_bench/results/lvb_main/full_use_b0_M8192_p2.jsonl
+3ba3e7a3463686d730002be260863a22  experiments/ovo_bench/results/lvb_main/full_use_b0_M8192_p3.jsonl
+9a0fb22abba2ea41b51ada7ad9ae587e  experiments/ovo_bench/results/lvb_main/full_use_b0_M8192_p4.jsonl
+122786ad7fa744ef2995fa560802a011  experiments/ovo_bench/results/lvb_main/full_use_b0_M8192_p5.jsonl
+d41d8cd98f00b204e9800998ecf8427e  experiments/ovo_bench/results/lvb_topup/full_use_b0_M8192_p0.jsonl
+c32d6ce7143c380e34349f028570d57d  experiments/ovo_bench/results/lvb_topup/full_use_b0_M8192_p0rest.jsonl
+ccead3f897266b9d0a8bf4eaedcd9c26  experiments/ovo_bench/results/lvb_topup/full_use_b0_M8192_p1.jsonl
+ba9567cd5cab443542f36202605bcec2  experiments/ovo_bench/results/lvb_topup/full_use_b0_M8192_p2.jsonl
+3082fed4c366273f8b70405ea34b722e  experiments/ovo_bench/results/lvb_topup/full_use_b0_M8192_p3.jsonl
+b8e18616e89019e7303f8b3caa1d16ce  experiments/ovo_bench/results/r70/an70_perq.csv
+749da231258b8965a4ce75281a6cbd74  tasks/T001_data/9b/lvb_main/full_use_b0_M8192_p0.jsonl
+0b9fe49a7af1d382fffafed407dc8f28  tasks/T001_data/9b/lvb_main/full_use_b0_M8192_p1.jsonl
+24b1817679bb82597e493643974c5be4  tasks/T001_data/9b/lvb_main/full_use_b0_M8192_p2.jsonl
+3ba3e7a3463686d730002be260863a22  tasks/T001_data/9b/lvb_main/full_use_b0_M8192_p3.jsonl
+9a0fb22abba2ea41b51ada7ad9ae587e  tasks/T001_data/9b/lvb_main/full_use_b0_M8192_p4.jsonl
+122786ad7fa744ef2995fa560802a011  tasks/T001_data/9b/lvb_main/full_use_b0_M8192_p5.jsonl
+d41d8cd98f00b204e9800998ecf8427e  tasks/T001_data/9b/lvb_topup/full_use_b0_M8192_p0.jsonl
+c32d6ce7143c380e34349f028570d57d  tasks/T001_data/9b/lvb_topup/full_use_b0_M8192_p0rest.jsonl
+ccead3f897266b9d0a8bf4eaedcd9c26  tasks/T001_data/9b/lvb_topup/full_use_b0_M8192_p1.jsonl
+ba9567cd5cab443542f36202605bcec2  tasks/T001_data/9b/lvb_topup/full_use_b0_M8192_p2.jsonl
+3082fed4c366273f8b70405ea34b722e  tasks/T001_data/9b/lvb_topup/full_use_b0_M8192_p3.jsonl
+b8e18616e89019e7303f8b3caa1d16ce  tasks/T001_data/9b/r70/an70_perq.csv
+4df1787f60b9cdf5335eca4f6cfe10bb  tasks/T001_data/check_lvb_files.py
+a384fa00f77a5028e7298b81674b526e  tasks/T001_data/lvb_full_stream.jsonl
+d201ea4d3e26e5ea5b8e8e15aa2a78b6  tasks/T001_data/qsel51.json
+f009958d423b02a17035242f482f9027  tasks/T001_data/restore_lvb.py

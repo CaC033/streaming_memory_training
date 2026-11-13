@@ -7,4 +7,4 @@ resources, deliverables and the questions the user must decide first. Background
 
 | id | title | status | owner | file |
 |---|---|---|---|---|
-| T001 | Full LVBench (103 videos, 1,549 q), Qwen3.5-0.8B / 2B / 4B / 9B: full KV vs B1-like bounded store | ready / awaiting budget approval (layers, two-GPU rule, no long_train decided by the user 2026-11-13) | | [T001_lvbench_full_kv_vs_b1_four_sizes.md](T001_lvbench_full_kv_vs_b1_four_sizes.md) |
+| T001 | Full LVBench (103 videos, 1,549 q): Qwen3.5-0.8B / 2B / 4B run, 9B from existing results — full KV vs B1-like bounded store | ready / awaiting budget approval (user decisions 2026-11-13 in §10) | | [T001_lvbench_full_kv_vs_b1_four_sizes.md](T001_lvbench_full_kv_vs_b1_four_sizes.md) (data: `T001_data/`) |
