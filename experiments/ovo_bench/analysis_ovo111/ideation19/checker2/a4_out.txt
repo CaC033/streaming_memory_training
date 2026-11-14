@@ -1,0 +1,28 @@
+gates |g| per layer max/mean [0.24799999594688416, 0.3619999885559082, 0.23999999463558197, 0.13899999856948853, 0.15600000321865082, 0.17299999296665192] [0.09700000286102295, 0.1720000058412552, 0.1379999965429306, 0.04500000178813934, 0.08399999886751175, 0.0560000017285347]
+== subset all: 314 q
+ beta=   1 ev-share 0.097 (uniform 0.099) | argmax in ev 0.088 (chance 0.099) | last-group share 0.135 | own/other same argmax slot 0.566 | WeMM top1 of attended mix own 0.303 other 0.217 | top-25%-gate heads: ev-share 0.095 argmax-in-ev 0.086 WeMM own 0.300
+ beta=   2 ev-share 0.093 (uniform 0.099) | argmax in ev 0.088 (chance 0.099) | last-group share 0.346 | own/other same argmax slot 0.566 | WeMM top1 of attended mix own 0.297 other 0.216 | top-25%-gate heads: ev-share 0.090 argmax-in-ev 0.086 WeMM own 0.297
+ beta=   4 ev-share 0.090 (uniform 0.099) | argmax in ev 0.088 (chance 0.099) | last-group share 0.573 | own/other same argmax slot 0.566 | WeMM top1 of attended mix own 0.291 other 0.219 | top-25%-gate heads: ev-share 0.087 argmax-in-ev 0.086 WeMM own 0.285
+ beta=   8 ev-share 0.088 (uniform 0.099) | argmax in ev 0.088 (chance 0.099) | last-group share 0.665 | own/other same argmax slot 0.566 | WeMM top1 of attended mix own 0.283 other 0.225 | top-25%-gate heads: ev-share 0.086 argmax-in-ev 0.086 WeMM own 0.282
+ beta=  16 ev-share 0.088 (uniform 0.099) | argmax in ev 0.088 (chance 0.099) | last-group share 0.688 | own/other same argmax slot 0.566 | WeMM top1 of attended mix own 0.281 other 0.228 | top-25%-gate heads: ev-share 0.086 argmax-in-ev 0.086 WeMM own 0.280
+ beta= inf ev-share 0.088 (uniform 0.099) | argmax in ev 0.088 (chance 0.099) | last-group share 0.695 | own/other same argmax slot 0.566 | WeMM top1 of attended mix own 0.281 other 0.230 | top-25%-gate heads: ev-share 0.086 argmax-in-ev 0.086 WeMM own 0.278
+== subset WeMM30-top1: 182 q
+ beta=   1 ev-share 0.085 (uniform 0.087) | argmax in ev 0.075 (chance 0.087) | last-group share 0.135 | own/other same argmax slot 0.579 | WeMM top1 of attended mix own 0.432 other 0.258 | top-25%-gate heads: ev-share 0.083 argmax-in-ev 0.073 WeMM own 0.428
+ beta=   2 ev-share 0.082 (uniform 0.087) | argmax in ev 0.075 (chance 0.087) | last-group share 0.348 | own/other same argmax slot 0.579 | WeMM top1 of attended mix own 0.406 other 0.248 | top-25%-gate heads: ev-share 0.078 argmax-in-ev 0.073 WeMM own 0.402
+ beta=   4 ev-share 0.077 (uniform 0.087) | argmax in ev 0.075 (chance 0.087) | last-group share 0.575 | own/other same argmax slot 0.579 | WeMM top1 of attended mix own 0.386 other 0.240 | top-25%-gate heads: ev-share 0.073 argmax-in-ev 0.073 WeMM own 0.376
+ beta=   8 ev-share 0.076 (uniform 0.087) | argmax in ev 0.075 (chance 0.087) | last-group share 0.666 | own/other same argmax slot 0.579 | WeMM top1 of attended mix own 0.371 other 0.240 | top-25%-gate heads: ev-share 0.072 argmax-in-ev 0.073 WeMM own 0.370
+ beta=  16 ev-share 0.075 (uniform 0.087) | argmax in ev 0.075 (chance 0.087) | last-group share 0.688 | own/other same argmax slot 0.579 | WeMM top1 of attended mix own 0.367 other 0.239 | top-25%-gate heads: ev-share 0.072 argmax-in-ev 0.073 WeMM own 0.367
+ beta= inf ev-share 0.075 (uniform 0.087) | argmax in ev 0.075 (chance 0.087) | last-group share 0.695 | own/other same argmax slot 0.579 | WeMM top1 of attended mix own 0.366 other 0.241 | top-25%-gate heads: ev-share 0.073 argmax-in-ev 0.073 WeMM own 0.364
+== subset own wrong & WeMM30-top1: 74 q
+ beta=   1 ev-share 0.053 (uniform 0.054) | argmax in ev 0.043 (chance 0.054) | last-group share 0.134 | own/other same argmax slot 0.586 | WeMM top1 of attended mix own 0.329 other 0.300 | top-25%-gate heads: ev-share 0.051 argmax-in-ev 0.042 WeMM own 0.325
+ beta=   2 ev-share 0.048 (uniform 0.054) | argmax in ev 0.043 (chance 0.054) | last-group share 0.342 | own/other same argmax slot 0.586 | WeMM top1 of attended mix own 0.313 other 0.283 | top-25%-gate heads: ev-share 0.045 argmax-in-ev 0.042 WeMM own 0.318
+ beta=   4 ev-share 0.043 (uniform 0.054) | argmax in ev 0.043 (chance 0.054) | last-group share 0.561 | own/other same argmax slot 0.586 | WeMM top1 of attended mix own 0.318 other 0.275 | top-25%-gate heads: ev-share 0.040 argmax-in-ev 0.042 WeMM own 0.313
+ beta=   8 ev-share 0.042 (uniform 0.054) | argmax in ev 0.043 (chance 0.054) | last-group share 0.649 | own/other same argmax slot 0.586 | WeMM top1 of attended mix own 0.310 other 0.271 | top-25%-gate heads: ev-share 0.040 argmax-in-ev 0.042 WeMM own 0.307
+ beta=  16 ev-share 0.043 (uniform 0.054) | argmax in ev 0.043 (chance 0.054) | last-group share 0.671 | own/other same argmax slot 0.586 | WeMM top1 of attended mix own 0.311 other 0.270 | top-25%-gate heads: ev-share 0.041 argmax-in-ev 0.042 WeMM own 0.305
+ beta= inf ev-share 0.043 (uniform 0.054) | argmax in ev 0.043 (chance 0.054) | last-group share 0.677 | own/other same argmax slot 0.586 | WeMM top1 of attended mix own 0.310 other 0.268 | top-25%-gate heads: ev-share 0.042 argmax-in-ev 0.042 WeMM own 0.303
+Traceback (most recent call last):
+  File "/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/ovo_bench/analysis_ovo111/ideation19/checker2/a4_att.py", line 40, in <module>
+    a=A[li,h]; oth=np.delete(a,hit); gap.append(np.log(a[hit].max())-np.log(oth.max())); lr.append(np.log(a[hit].sum()*G/len(hit)))
+  File "/data/gpfs/projects/punim2888/anaconda3/envs/videoGen/lib/python3.10/site-packages/numpy/core/_methods.py", line 41, in _amax
+    return umr_maximum(a, axis, None, out, keepdims, initial, where)
+ValueError: zero-size array to reduction operation maximum which has no identity

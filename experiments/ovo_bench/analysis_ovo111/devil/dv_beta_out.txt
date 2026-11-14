@@ -1,0 +1,21 @@
+## fixed bonus beta on the longest option(s), added to logits of a read
+  VM none_2048 b0:183 b0.25:183 b0.5:183 b0.75:181 b1.0:180 b1.25:180 b1.5:180 b2.0:177
+  VM own_2048 b0:205 b0.25:204 b0.5:203 b0.75:205 b1.0:203 b1.25:201 b1.5:200 b2.0:195
+  VM other_2048 b0:199 b0.25:202 b0.5:203 b0.75:202 b1.0:200 b1.25:196 b1.5:195 b2.0:193
+  VM none_8192 b0:193 b0.25:196 b0.5:199 b0.75:202 b1.0:200 b1.25:197 b1.5:197 b2.0:195
+  VM own_8192 b0:207 b0.25:209 b0.5:208 b0.75:209 b1.0:207 b1.25:207 b1.5:207 b2.0:201
+  VM other_8192 b0:207 b0.25:206 b0.5:205 b0.75:209 b1.0:210 b1.25:210 b1.5:210 b2.0:204
+  VM del_none_2048 b0:175 b0.25:175 b0.5:173 b0.75:170 b1.0:166 b1.25:166 b1.5:168 b2.0:165
+  VM del_own_2048 b0:202 b0.25:201 b0.5:202 b0.75:199 b1.0:199 b1.25:199 b1.5:198 b2.0:189
+  LVB carved_none b0:156 b0.25:158 b0.5:160 b0.75:160 b1.0:158 b1.25:157 b1.5:158 b2.0:159
+  LVB own b0:164 b0.25:162 b0.5:161 b0.75:165 b1.0:166 b1.25:166 b1.5:163 b2.0:156
+  LVB other b0:162 b0.25:161 b0.5:161 b0.75:160 b1.0:156 b1.25:154 b1.5:156 b2.0:158
+  LVB masked_none b0:91 b0.25:95 b0.5:93 b0.75:96 b1.0:95 b1.25:100 b1.5:98 b2.0:96
+  LVB masked_own b0:105 b0.25:109 b0.5:111 b0.75:107 b1.0:110 b1.25:107 b1.5:105 b2.0:105
+  LVB masked_other b0:102 b0.25:106 b0.5:107 b0.75:112 b1.0:108 b1.25:110 b1.5:110 b2.0:108
+VM none_2048 + beta fitted leaving the stream out: 179 betas Counter({0: 16, 0.5: 2, 0.25: 2})
+beta fitted on all VM none_2048: 0 -> VM 183 | LVB carved_none 156 -> 156 | LVB masked_none 91 -> 91
+
+## own-other (2K keep, VM val150) by partner source match
+  same source rows 184 none 135 own 153 other 146
+  cross source rows 66 none 48 own 52 other 53

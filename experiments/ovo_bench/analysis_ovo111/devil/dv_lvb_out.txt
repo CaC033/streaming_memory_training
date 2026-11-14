@@ -1,0 +1,62 @@
+## VideoMarathon validation: split by whether the correct option is (one of) the longest
+  qonly: right where gt longest 97/162, where gt not longest 47/88, picks a longest option 119
+  none_2048: right where gt longest 125/162, where gt not longest 58/88, picks a longest option 144
+  own_2048: right where gt longest 142/162, where gt not longest 63/88, picks a longest option 163
+  other_2048: right where gt longest 138/162, where gt not longest 61/88, picks a longest option 159
+  mean_2048: right where gt longest 142/162, where gt not longest 63/88, picks a longest option 165
+  zero_2048: right where gt longest 122/162, where gt not longest 53/88, picks a longest option 147
+  none_8192: right where gt longest 131/162, where gt not longest 62/88, picks a longest option 150
+  own_8192: right where gt longest 142/162, where gt not longest 65/88, picks a longest option 164
+  other_8192: right where gt longest 142/162, where gt not longest 65/88, picks a longest option 162
+  del_none_2048: right where gt longest 120/162, where gt not longest 55/88, picks a longest option 144
+  del_own_2048: right where gt longest 141/162, where gt not longest 61/88, picks a longest option 165
+  del_other_2048: right where gt longest 135/162, where gt not longest 62/88, picks a longest option 159
+  own_2048 vs none_2048 [gt longest]: fixed 24, broken 7, net +17, p=0.003
+  own_2048 vs none_2048 [gt not longest]: fixed 14, broken 9, net +5, p=0.405
+  other_2048 vs none_2048 [gt longest]: fixed 20, broken 7, net +13, p=0.019
+  other_2048 vs none_2048 [gt not longest]: fixed 11, broken 8, net +3, p=0.648
+  own_8192 vs none_8192 [gt longest]: fixed 16, broken 5, net +11, p=0.027
+  own_8192 vs none_8192 [gt not longest]: fixed 10, broken 7, net +3, p=0.629
+  other_8192 vs none_8192 [gt longest]: fixed 15, broken 4, net +11, p=0.019
+  other_8192 vs none_8192 [gt not longest]: fixed 11, broken 8, net +3, p=0.648
+  del_own_2048 vs del_none_2048 [gt longest]: fixed 26, broken 5, net +21, p=0.000
+  del_own_2048 vs del_none_2048 [gt not longest]: fixed 15, broken 9, net +6, p=0.307
+training mc question rows 4966 gt is a longest option 3229 n options Counter({4: 4844, 2: 113, 5: 9})
+
+## LVBench (r111/lvb, 314 q)
+LVBench meta keys ['id', 'task', 'track', 'video', 'video_rel', 'realtime', 'duration', 'fps', 'w', 'h', 'question', 'options', 'gt', 'gt_letter', 'ev_a', 'ev_b', 'in76']
+example options ['Relaxing', 'Romantic', 'Realistic', 'Exciting']
+LVBench gt is a longest option 147 / 314
+  qonly: right 91 (gt longest 47/147, not 44/167), picks a longest option 139
+  base: right 153 (gt longest 68/147, not 85/167), picks a longest option 137
+  carved_none: right 156 (gt longest 68/147, not 88/167), picks a longest option 135
+  own: right 164 (gt longest 80/147, not 84/167), picks a longest option 164
+  other: right 162 (gt longest 80/147, not 82/167), picks a longest option 161
+  masked_none: right 91 (gt longest 43/147, not 48/167), picks a longest option 148
+  masked_own: right 105 (gt longest 57/147, not 48/167), picks a longest option 154
+  masked_other: right 102 (gt longest 57/147, not 45/167), picks a longest option 155
+r108 rows missing for lvb q (30s_merged): 0
+ storage 30s_merged: WeMM position-known right own 165 other 74
+   [WeMM own right & other wrong] n=121 full read: none 63 own 76 other 72 | own-only 9 other-only 5 p=0.42
+   [WeMM own right & other wrong] n=121 masked_read: none 41 own 50 other 45 | own-only 12 other-only 7 p=0.36
+   [WeMM own right] n=165 full read: none 93 own 99 other 94 | own-only 11 other-only 6 p=0.33
+   [WeMM own right] n=165 masked_read: none 52 own 61 other 58 | own-only 12 other-only 9 p=0.66
+   [WeMM own wrong] n=149 full read: none 63 own 65 other 68 | own-only 4 other-only 7 p=0.55
+   [WeMM own wrong] n=149 masked_read: none 39 own 44 other 44 | own-only 6 other-only 6 p=1.00
+ storage 30s: WeMM position-known right own 182 other 79
+   [WeMM own right & other wrong] n=135 full read: none 69 own 81 other 79 | own-only 9 other-only 7 p=0.80
+   [WeMM own right & other wrong] n=135 masked_read: none 47 own 55 other 51 | own-only 12 other-only 8 p=0.50
+   [WeMM own right] n=182 full read: none 101 own 108 other 104 | own-only 12 other-only 8 p=0.50
+   [WeMM own right] n=182 masked_read: none 59 own 66 other 64 | own-only 13 other-only 11 p=0.84
+   [WeMM own wrong] n=132 full read: none 55 own 56 other 58 | own-only 3 other-only 5 p=0.73
+   [WeMM own wrong] n=132 masked_read: none 32 own 39 other 38 | own-only 5 other-only 4 p=1.00
+  LVB hard: qonly wrong & carved_none wrong: n=120 own 44 other 44 own-only 5 other-only 5
+  LVB hard & WeMM own right: n=59 own 25 other 23 own-only 4 other-only 2
+  LVB carved_none right: n=156 own 102 other 100 own-only 8 other-only 6
+  LVB task types Counter({'entity recognition': 126, 'event understanding': 119, 'reasoning': 30, 'key information retrieval': 23, 'temporal grounding': 10, 'summarization': 6})
+    entity recognition n 126 none 61 own 70 other 69 WeMM own right 59
+    event understanding n 119 none 60 own 54 other 56 WeMM own right 76
+    key information retrieval n 23 none 12 own 12 other 12 WeMM own right 9
+    reasoning n 30 none 18 own 22 other 20 WeMM own right 14
+    summarization n 6 none 2 own 3 other 3 WeMM own right 2
+    temporal grounding n 10 none 3 own 3 other 2 WeMM own right 5

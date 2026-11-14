@@ -1,0 +1,16 @@
+train 206 test 314  longest-correct share train 0.63 test 0.33
+frozen format model w= [1.6, 0.94, 10.13, 0.06, 0.22, 0.59]
+  150 plain        sgd        a_fmt(ntok,longest,yes)=[+0.35,+0.54,+0.99] |a_fmt|=1.18 b=+2.751 | test own 199 other 139 own-other +60 fmt-only 166 picks-longest 0.38
+  150 grad_proj    sgd        a_fmt(ntok,longest,yes)=[+0.60,+0.91,+1.71] |a_fmt|=2.03 b=+1.288 | test own 199 other 156 own-other +43 fmt-only 167 picks-longest 0.44
+  150 plain        adam       a_fmt(ntok,longest,yes)=[+1.68,+0.33,+4.35] |a_fmt|=4.67 b=+2.446 | test own 198 other 146 own-other +52 fmt-only 168 picks-longest 0.38
+  150 grad_proj    adam       a_fmt(ntok,longest,yes)=[+2.05,+0.78,+4.40] |a_fmt|=4.92 b=+0.979 | test own 194 other 161 own-other +33 fmt-only 167 picks-longest 0.46
+  150 zero_inject  adam 0.1   a_fmt(ntok,longest,yes)=[-0.01,+0.15,+1.39] |a_fmt|=1.40 b=+0.499 | test own 176 other 160 own-other +16 fmt-only 163 picks-longest 0.34
+  150 zero_inject  adam 0.01  a_fmt(ntok,longest,yes)=[+0.36,+0.31,+3.52] |a_fmt|=3.55 b=+1.352 | test own 195 other 155 own-other +40 fmt-only 168 picks-longest 0.38
+  150 poe_frozen   adam       a_fmt(ntok,longest,yes)=[+0.53,-0.61,+3.48] |a_fmt|=3.57 b=+2.565 | test own 188 other 138 own-other +50 fmt-only 156 picks-longest 0.31
+ 3000 plain        sgd        a_fmt(ntok,longest,yes)=[+2.43,+0.25,+5.82] |a_fmt|=6.31 b=+3.024 | test own 202 other 141 own-other +61 fmt-only 167 picks-longest 0.38
+ 3000 grad_proj    sgd        a_fmt(ntok,longest,yes)=[+2.12,+0.67,+6.81] |a_fmt|=7.16 b=+1.498 | test own 200 other 155 own-other +45 fmt-only 167 picks-longest 0.43
+ 3000 plain        adam       a_fmt(ntok,longest,yes)=[+2.57,+0.27,+10.74] |a_fmt|=11.05 b=+3.034 | test own 201 other 140 own-other +61 fmt-only 165 picks-longest 0.39
+ 3000 grad_proj    adam       a_fmt(ntok,longest,yes)=[+2.16,+0.80,+10.79] |a_fmt|=11.03 b=+0.992 | test own 199 other 161 own-other +38 fmt-only 167 picks-longest 0.47
+ 3000 zero_inject  adam 0.1   a_fmt(ntok,longest,yes)=[-0.01,+0.15,+1.39] |a_fmt|=1.40 b=+0.499 | test own 176 other 160 own-other +16 fmt-only 163 picks-longest 0.34
+ 3000 zero_inject  adam 0.01  a_fmt(ntok,longest,yes)=[+0.36,+0.31,+3.71] |a_fmt|=3.74 b=+1.354 | test own 195 other 156 own-other +39 fmt-only 168 picks-longest 0.38
+ 3000 poe_frozen   adam       a_fmt(ntok,longest,yes)=[+0.97,-0.68,+8.27] |a_fmt|=8.35 b=+3.034 | test own 188 other 137 own-other +51 fmt-only 153 picks-longest 0.31

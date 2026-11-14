@@ -1,0 +1,91 @@
+nq 250
+unique q ids 209 ids in >1 stream 37 rows 78
+dup rows is_target Counter({(0, False): 57, (1, True): 21})
+all rows is_target Counter({0: 189, 1: 61})
+GPU {'val_step50': [('NVIDIA A100-PCIE-40GB', 15), ('NVIDIA L40S', 5)], 'val_step100': [('NVIDIA A100-PCIE-40GB', 10), ('NVIDIA L40S', 10)], 'val_step150': [('NVIDIA A100 80GB PCIe', 5), ('NVIDIA L40S', 15)], 'diag_step100': [('NVIDIA A100 80GB PCIe', 20)], 'diag_step150': [('NVIDIA L40S', 20)]}
+none identical across ckpts {'val_step50': False, 'val_step100': False, 'val_step150': True, 'diag_step100': False, 'diag_step150': False}
+qonly val==diag True
+
+## V1 cross-job: same checkpoint 150, val job vs diag job
+none_2048 val 183 diag 182 correctness differs 3 logits identical 154
+own_2048 val 205 diag 205 correctness differs 0 logits identical 156
+other_2048 val 199 diag 200 correctness differs 1 logits identical 156
+del_none_2048 val 175 diag 174 correctness differs 1 logits identical 155
+del_own_2048 val 202 diag 202 correctness differs 0 logits identical 146
+del_other_2048 val 197 diag 197 correctness differs 2 logits identical 143
+none_8192 val 193 diag 194 correctness differs 1 logits identical 152
+own_8192 val 207 diag 207 correctness differs 0 logits identical 148
+other_8192 val 207 diag 207 correctness differs 0 logits identical 148
+del_none_8192 val 184 diag 184 correctness differs 0 logits identical 142
+del_own_8192 val 204 diag 202 correctness differs 2 logits identical 143
+del_other_8192 val 204 diag 203 correctness differs 3 logits identical 150
+
+## V2 hard subset own-other (hard = qonly wrong & none wrong, same budget/condition), discordant counts, exact sign p
+val_step50 2048 keep hard n 51 own-only 4 other-only 0 diff 4 p=0.125 | non-hard own-only 1 other-only 3 diff -2 | all diff 2
+val_step50 2048 del_ hard n 54 own-only 3 other-only 3 diff 0 p=1.000 | non-hard own-only 2 other-only 1 diff 1 | all diff 1
+val_step50 8192 keep hard n 41 own-only 1 other-only 3 diff -2 p=0.625 | non-hard own-only 0 other-only 4 diff -4 | all diff -6
+val_step50 8192 del_ hard n 44 own-only 1 other-only 2 diff -1 p=1.000 | non-hard own-only 3 other-only 3 diff 0 | all diff -1
+val_step100 2048 keep hard n 51 own-only 5 other-only 3 diff 2 p=0.727 | non-hard own-only 2 other-only 6 diff -4 | all diff -2
+val_step100 2048 del_ hard n 54 own-only 6 other-only 3 diff 3 p=0.508 | non-hard own-only 3 other-only 4 diff -1 | all diff 2
+val_step100 8192 keep hard n 40 own-only 2 other-only 2 diff 0 p=1.000 | non-hard own-only 2 other-only 5 diff -3 | all diff -3
+val_step100 8192 del_ hard n 45 own-only 1 other-only 4 diff -3 p=0.375 | non-hard own-only 3 other-only 3 diff 0 | all diff -3
+val_step150 2048 keep hard n 51 own-only 7 other-only 1 diff 6 p=0.070 | non-hard own-only 3 other-only 3 diff 0 | all diff 6
+val_step150 2048 del_ hard n 54 own-only 8 other-only 1 diff 7 p=0.039 | non-hard own-only 1 other-only 3 diff -2 | all diff 5
+val_step150 8192 keep hard n 41 own-only 1 other-only 1 diff 0 p=1.000 | non-hard own-only 4 other-only 4 diff 0 | all diff 0
+val_step150 8192 del_ hard n 46 own-only 1 other-only 2 diff -1 p=1.000 | non-hard own-only 5 other-only 4 diff 1 | all diff 0
+diag_step100 2048 keep hard n 52 own-only 6 other-only 3 diff 3 p=0.508 | non-hard own-only 2 other-only 6 diff -4 | all diff -1
+diag_step100 2048 del_ hard n 55 own-only 6 other-only 2 diff 4 p=0.289 | non-hard own-only 3 other-only 2 diff 1 | all diff 5
+diag_step100 8192 keep hard n 40 own-only 3 other-only 2 diff 1 p=1.000 | non-hard own-only 2 other-only 5 diff -3 | all diff -2
+diag_step100 8192 del_ hard n 48 own-only 3 other-only 3 diff 0 p=1.000 | non-hard own-only 3 other-only 3 diff 0 | all diff 0
+diag_step150 2048 keep hard n 50 own-only 6 other-only 1 diff 5 p=0.125 | non-hard own-only 3 other-only 3 diff 0 | all diff 5
+diag_step150 2048 del_ hard n 54 own-only 9 other-only 1 diff 8 p=0.021 | non-hard own-only 1 other-only 4 diff -3 | all diff 5
+diag_step150 8192 keep hard n 40 own-only 1 other-only 1 diff 0 p=1.000 | non-hard own-only 4 other-only 4 diff 0 | all diff 0
+diag_step150 8192 del_ hard n 46 own-only 1 other-only 2 diff -1 p=1.000 | non-hard own-only 4 other-only 4 diff 0 | all diff -1
+
+## V2b mixed-job: own from val job vs other from diag job (and reverse), hard subset by val none
+2048 keep ownV-otherV 6 ownV-otherD 5 ownD-otherV 6 ownV-ownD 0 otherV-otherD -1
+2048 del_ ownV-otherV 7 ownV-otherD 8 ownD-otherV 7 ownV-ownD 0 otherV-otherD 1
+8192 keep ownV-otherV 0 ownV-otherD 0 ownD-otherV 0 ownV-ownD 0 otherV-otherD 0
+8192 del_ ownV-otherV -1 ownV-otherD -1 ownD-otherV -1 ownV-ownD 0 otherV-otherD 0
+
+## V3 diag150 placebo reads on hard subset (selection by diag none)
+2048 keep n 50 none=0 own=28 other=23 mean=25 zero=12 | own-other +5 (6/1,p=0.12) own-mean +3 (3/0,p=0.25) mean-other +2 (4/2,p=0.69) other-zero +11 (16/5,p=0.03) mean-zero +13 (17/4,p=0.01)
+   all 250: none=182 own=205 other=200 mean=205 zero=175 mean-other +2 [all? no](4/2,p=0.69)
+2048 del_ n 54 none=0 own=29 other=21 mean=26 zero=11 | own-other +8 (9/1,p=0.02) own-mean +3 (3/0,p=0.25) mean-other +5 (6/1,p=0.12) other-zero +10 (17/7,p=0.06) mean-zero +15 (18/3,p=0.00)
+   all 250: none=174 own=202 other=197 mean=204 zero=168 mean-other +5 [all? no](6/1,p=0.12)
+8192 keep n 40 none=0 own=17 other=17 mean=17 zero=9 | own-other +0 (1/1,p=1.00) own-mean +0 (0/0,p=1.00) mean-other +0 (1/1,p=1.00) other-zero +8 (11/3,p=0.06) mean-zero +8 (10/2,p=0.04)
+   all 250: none=194 own=207 other=207 mean=209 zero=183 mean-other +0 [all? no](1/1,p=1.00)
+8192 del_ n 46 none=0 own=21 other=22 mean=21 zero=6 | own-other -1 (1/2,p=1.00) own-mean +0 (1/1,p=1.00) mean-other -1 (1/2,p=1.00) other-zero +16 (17/1,p=0.00) mean-zero +15 (16/1,p=0.00)
+   all 250: none=184 own=202 other=203 mean=205 zero=170 mean-other -1 [all? no](1/2,p=1.00)
+
+## V5 per-stream own-other on hard subset, val150 2K keep and del
+keep per-stream nonzero {'mUoOTodwgdc': 1, 'v_2l50doS2wB4': -1, 'v_FJ7yrh2UiQ8': 1, 'v_Jv7AjsdOk2I': 1, 'v_UyqM2sglj1s': 1, 'v__MR8G1jwM4o': 2, 'v_t6f_O8a4sSg': 1} total 6 LOSO range 4 7
+del_ per-stream nonzero {'v_2l50doS2wB4': -1, 'v_FJ7yrh2UiQ8': 1, 'v_Jv7AjsdOk2I': 2, 'v__MR8G1jwM4o': 2, 'v_t6f_O8a4sSg': 2, 'v_x18x9BKMAlk': 1} total 7 LOSO range 5 8
+
+## V6 letter prior (val150 + diag150, 2K keep)
+n options Counter({4: 247, 2: 3})
+gt letter dist [70 57 65 58  0]
+qonly pred dist [79 62 94 15] right 144 mean max prob 0.621 mean p(gt) 0.475
+none_2048 pred dist [84 60 62 44] right 183 mean max prob 0.726 mean p(gt) 0.625
+own_2048 pred dist [74 58 58 60] right 205 mean max prob 0.821 mean p(gt) 0.755
+other_2048 pred dist [70 64 59 57] right 199 mean max prob 0.817 mean p(gt) 0.745
+mean_2048 pred dist [71 64 58 57] right 205 mean max prob 0.808 mean p(gt) 0.745
+zero_2048 pred dist [64 69 64 53] right 175 mean max prob 0.779 mean p(gt) 0.659
+none_8192 pred dist [86 62 57 45] right 193 mean max prob 0.776 mean p(gt) 0.694
+own_8192 pred dist [69 60 62 59] right 207 mean max prob 0.855 mean p(gt) 0.780
+other_8192 pred dist [70 60 60 60] right 207 mean max prob 0.855 mean p(gt) 0.776
+4-option q n={len(ids4)}: none_2048 + leave-stream-out mean letter shift (own-none): 178 vs none 182 vs read 202 mean shift [-0.156  0.093 -0.238  0.302]
+4-option q n={len(ids4)}: none_8192 + leave-stream-out mean letter shift (own-none): 196 vs none 191 vs read 204 mean shift [-0.279  0.015 -0.312  0.576]
+4-option q n={len(ids4)}: none_2048 + leave-stream-out mean letter shift (other-none): 176 vs none 182 vs read 196 mean shift [-0.156  0.055 -0.203  0.304]
+4-option q n={len(ids4)}: none_8192 + leave-stream-out mean letter shift (other-none): 196 vs none 191 vs read 204 mean shift [-0.3   -0.038 -0.252  0.589]
+4-option q n={len(ids4)}: none_2048 + leave-stream-out mean letter shift (mean-none): 178 vs none 182 vs read 202 mean shift [-0.163  0.087 -0.193  0.269]
+4-option q n={len(ids4)}: none_8192 + leave-stream-out mean letter shift (mean-none): 195 vs none 191 vs read 206 mean shift [-0.3    0.003 -0.251  0.548]
+
+## V7 none margin of questions that flip none-wrong -> own-right (2K keep, val150)
+fix by own 38 none margin median -0.938 IQR [-1.719 -0.5  ]
+fix by other 31 none margin median -1.000 IQR [-1.562 -0.5  ]
+fix by own not other 9 none margin median -0.625 IQR [-1.625 -0.375]
+fix by other not own 2 none margin median -0.375 IQR [-0.5  -0.25]
+none wrong all 67 none margin median -1.000 IQR [-1.688 -0.5  ]
+break by own 16 none margin median 0.562 IQR [0.125 1.   ]
+margin change own-none vs other-none: corr 0.934 mean own 1.357 other 1.236 mean (own-other) 0.121

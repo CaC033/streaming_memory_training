@@ -1,0 +1,11 @@
+usable train mc questions with text+tiles 4761 of 13283
+action/action-recognition/mc             videos  391 q  1033 | card filter pass 0.745 (row 0.833, col 0.815) | pass & no foreign option matches elsewhere in the video 0.646
+temporality/temporal-perception/mc       videos  374 q   627 | card filter pass 0.698 (row 0.778, col 0.798) | pass & no foreign option matches elsewhere in the video 0.578
+spatiality/spatial-perception/mc         videos  231 q   552 | card filter pass 0.602 (row 0.726, col 0.699) | pass & no foreign option matches elsewhere in the video 0.399
+action/action-sequence/mc                videos  227 q   483 | card filter pass 0.894 (row 0.937, col 0.930) | pass & no foreign option matches elsewhere in the video 0.823
+action/action-reasoning/mc               videos  182 q   432 | card filter pass 0.755 (row 0.857, col 0.823) | pass & no foreign option matches elsewhere in the video 0.677
+spatiality/spatial-reasoning/mc          videos  154 q   305 | card filter pass 0.511 (row 0.656, col 0.621) | pass & no foreign option matches elsewhere in the video 0.397
+object/object-attribute/mc               videos  114 q   276 | card filter pass 0.385 (row 0.530, col 0.494) | pass & no foreign option matches elsewhere in the video 0.253
+object/object-interaction/mc             videos   98 q   252 | card filter pass 0.812 (row 0.881, col 0.866) | pass & no foreign option matches elsewhere in the video 0.737
+object-existence usable 202 answer yes 170
+longest-correct share among usable 0.519

@@ -1,0 +1,16 @@
+train 206 test 314  longest-correct share train 0.63 test 0.33
+test LVB: none / own (z0+fmt+b*c_own) / other (z0+fmt+b*c_oth) / fmt only / content only / share picking longest(char)
+  150 plain             a=[ntok/10 +1.68 longest +0.33 yes +4.35 pos -0.16,-0.09,+0.46] b=+2.446 |a_fmt|=4.67 w_fmt=0.00 | test none 156 own 198 other 146 fmt-only 168 content-only 194 own-other +52 picks-longest 0.38
+  150 poe_full          a=[ntok/10 +3.13 longest -0.03 yes +4.40 pos -0.44,-0.44,+0.19] b=+3.919 |a_fmt|=5.41 w_fmt=0.00 | test none 156 own 196 other 127 fmt-only 161 content-only 196 own-other +69 picks-longest 0.37
+  150 poe_incr          a=[ntok/10 +2.96 longest +0.11 yes +4.22 pos -0.32,-0.32,+0.05] b=+3.356 |a_fmt|=5.16 w_fmt=0.00 | test none 156 own 198 other 133 fmt-only 161 content-only 194 own-other +65 picks-longest 0.38
+  150 fmt_expert        a=[ntok/10 +0.98 longest +0.17 yes +3.15 pos -0.10,-0.05,+0.25] b=+2.471 |a_fmt|=3.30 w_fmt=3.30 | test none 156 own 199 other 143 fmt-only 168 content-only 193 own-other +56 picks-longest 0.36
+  150 fmt_expert_hinge  a=[ntok/10 -2.14 longest -2.12 yes +2.89 pos +2.18,+2.18,-0.82] b=+2.070 |a_fmt|=4.17 w_fmt=5.35 | test none 156 own 164 other 120 fmt-only 125 content-only 193 own-other +44 picks-longest 0.16
+  150 grad_proj         a=[ntok/10 +2.05 longest +0.78 yes +4.40 pos -0.04,+0.12,+0.55] b=+0.979 |a_fmt|=4.92 w_fmt=0.00 | test none 156 own 194 other 161 fmt-only 167 content-only 186 own-other +33 picks-longest 0.46
+  150 zero_inject       a=[ntok/10 -0.01 longest +0.03 yes +0.24 pos -0.00,+0.00,+0.02] b=+0.103 |a_fmt|=0.25 w_fmt=0.00 | test none 156 own 166 other 161 fmt-only 160 content-only 164 own-other +5 picks-longest 0.33
+ 3000 plain             a=[ntok/10 +2.57 longest +0.27 yes +10.74 pos -0.22,-0.13,+0.54] b=+3.034 |a_fmt|=11.05 w_fmt=0.00 | test none 156 own 201 other 140 fmt-only 165 content-only 195 own-other +61 picks-longest 0.39
+ 3000 poe_full          a=[ntok/10 +124.25 longest +3.39 yes +79.48 pos -13.14,-11.11,-14.05] b=+111.200 |a_fmt|=147.54 w_fmt=0.00 | test none 156 own 182 other 84 fmt-only 101 content-only 185 own-other +98 picks-longest 0.37
+ 3000 poe_incr          a=[ntok/10 +122.18 longest +4.85 yes +79.85 pos -12.53,-11.40,-14.03] b=+113.167 |a_fmt|=146.03 w_fmt=0.00 | test none 156 own 182 other 83 fmt-only 101 content-only 184 own-other +99 picks-longest 0.37
+ 3000 fmt_expert        a=[ntok/10 +1.28 longest +0.13 yes +5.89 pos -0.11,-0.06,+0.27] b=+3.034 |a_fmt|=6.03 w_fmt=6.03 | test none 156 own 198 other 142 fmt-only 167 content-only 195 own-other +56 picks-longest 0.36
+ 3000 fmt_expert_hinge  a=[ntok/10 +1.97 longest -5.71 yes -2.96 pos +5.65,+5.83,+2.00] b=+2.758 |a_fmt|=6.72 w_fmt=13.80 | test none 156 own 150 other 99 fmt-only 107 content-only 193 own-other +51 picks-longest 0.09
+ 3000 grad_proj         a=[ntok/10 +2.16 longest +0.80 yes +10.79 pos -0.06,+0.12,+0.60] b=+0.992 |a_fmt|=11.03 w_fmt=0.00 | test none 156 own 199 other 161 fmt-only 167 content-only 186 own-other +38 picks-longest 0.47
+ 3000 zero_inject       a=[ntok/10 -0.01 longest +0.03 yes +0.24 pos -0.00,+0.00,+0.02] b=+0.104 |a_fmt|=0.25 w_fmt=0.00 | test none 156 own 166 other 161 fmt-only 160 content-only 164 own-other +5 picks-longest 0.33

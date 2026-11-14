@@ -1,0 +1,37 @@
+VAL n 209
+buckets: hard(qonly wrong & none wrong) 42  own wrong & WeMM-ev top1 34
+none                                151 | -none +0 [0, 0] | -own -17 [-30, -3] | hard 0 | b1 9
+own                                 168 | -none +17 [3, 30] | -own +0 [0, 0] | hard 22 | b1 0
+other                               165 | -none +14 [2, 26] | -own -3 [-9, 4] | hard 19 | b1 3
+mean                                168 | -none +17 [3, 31] | -own +0 [-6, 5] | hard 19 | b1 4
+zero                                148 | -none -3 [-13, 7] | -own -20 [-33, -8] | hard 9 | b1 7
+none+0.5(own-other)                 149 | -none -2 [-8, 4] | -own -19 [-33, -5] | hard 2 | b1 8
+none+0.5(own-mean)                  152 | -none +1 [-4, 6] | -own -16 [-29, -3] | hard 3 | b1 8
+none+1(own-other)                   152 | -none +1 [-8, 9] | -own -16 [-31, -2] | hard 7 | b1 10
+none+1(own-mean)                    153 | -none +2 [-5, 10] | -own -15 [-29, -1] | hard 5 | b1 9
+none+2(own-other)                   153 | -none +2 [-9, 13] | -own -15 [-29, -2] | hard 13 | b1 15
+none+2(own-mean)                    154 | -none +3 [-6, 12] | -own -14 [-26, -3] | hard 8 | b1 9
+none+4(own-other)                   138 | -none -13 [-30, 4] | -own -30 [-50, -13] | hard 15 | b1 11
+none+4(own-mean)                    156 | -none +5 [-7, 17] | -own -12 [-27, 1] | hard 16 | b1 12
+argmax(own-other) only               77 | -none -74 [-99, -51] | -own -91 [-115, -70] | hard 15 | b1 7
+argmax(own-mean) only               111 | -none -40 [-59, -21] | -own -57 [-79, -37] | hard 21 | b1 10
+val: argmax(own-other) == WeMM ev argmax 80 / 209  (4-opt chance ~25%)
+LVB n 314  bucket own wrong & WeMM 30s-ev top1 (proxy for the 43): 74  none right & own wrong: 54
+carved_none                         156 | -none +0 [0, 0] | -own -8 [-34, 18] | d1proxy 32 | d2 54
+base                                153 | -none -3 [-7, 1] | -own -11 [-39, 15] | d1proxy 32 | d2 54
+own                                 164 | -none +8 [-19, 37] | -own +0 [0, 0] | d1proxy 0 | d2 0
+other                               162 | -none +6 [-20, 34] | -own -2 [-8, 4] | d1proxy 8 | d2 6
+none+0.5(own-other)                 157 | -none +1 [-9, 10] | -own -7 [-35, 20] | d1proxy 30 | d2 49
+none+1(own-other)                   162 | -none +6 [-5, 16] | -own -2 [-33, 28] | d1proxy 29 | d2 45
+none+2(own-other)                   157 | -none +1 [-12, 13] | -own -7 [-37, 21] | d1proxy 25 | d2 37
+none+4(own-other)                   129 | -none -27 [-43, -13] | -own -35 [-62, -7] | d1proxy 22 | d2 26
+argmax(own-other) only               75 | -none -81 [-102, -57] | -own -89 [-115, -67] | d1proxy 16 | d2 13
+lvb: argmax(own-other) == WeMM 30s-ev argmax 84 / 314
+VAL own_2048-none_2048 (n=206): R2 all=0.380 coefs ntok=+0.216 longest=+0.520 yes=+2.960 pos=+0.115 z0=+0.090 wemm_ev=+3.712 | dR2[ntok]=0.031 | dR2[longest]=0.018 | dR2[yes]=0.044 | dR2[pos]=0.009 | dR2[z0]=0.007 | dR2[wemm_ev]=0.027
+VAL other_2048-none_2048 (n=206): R2 all=0.356 coefs ntok=+0.193 longest=+0.500 yes=+2.975 pos=+0.122 z0=+0.077 wemm_ev=+3.039 | dR2[ntok]=0.028 | dR2[longest]=0.019 | dR2[yes]=0.051 | dR2[pos]=0.012 | dR2[z0]=0.006 | dR2[wemm_ev]=0.020
+VAL mean_2048-none_2048 (n=206): R2 all=0.357 coefs ntok=+0.205 longest=+0.429 yes=+2.407 pos=+0.100 z0=+0.061 wemm_ev=+3.075 | dR2[ntok]=0.037 | dR2[longest]=0.016 | dR2[yes]=0.038 | dR2[pos]=0.009 | dR2[z0]=0.004 | dR2[wemm_ev]=0.024
+LVB own-carved_none (n=314): R2 all=0.444 coefs ntok=+0.264 longest=+0.212 yes=+2.449 pos=+0.651 z0=-0.199 wemm_ev=+6.655 | dR2[ntok]=0.028 | dR2[longest]=0.003 | dR2[yes]=0.007 | dR2[pos]=0.183 | dR2[z0]=0.028 | dR2[wemm_ev]=0.024
+LVB other-carved_none (n=314): R2 all=0.411 coefs ntok=+0.263 longest=+0.185 yes=+2.410 pos=+0.645 z0=-0.177 wemm_ev=+5.346 | dR2[ntok]=0.028 | dR2[longest]=0.002 | dR2[yes]=0.007 | dR2[pos]=0.179 | dR2[z0]=0.022 | dR2[wemm_ev]=0.015
+VAL rotation own-none: mean delta by letter position A..D [-0.235, 0.019, -0.196, 0.412]  corr(option-avg delta, ntok)=0.529  slope per token=0.4302
+VAL rotation other-none: mean delta by letter position A..D [-0.256, 0.01, -0.172, 0.418]  corr(option-avg delta, ntok)=0.516  slope per token=0.3891
+VAL rotation mean-none: mean delta by letter position A..D [-0.221, 0.057, -0.175, 0.339]  corr(option-avg delta, ntok)=0.536  slope per token=0.3808

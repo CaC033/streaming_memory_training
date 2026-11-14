@@ -1,0 +1,232 @@
+
+### LVBench 类 A 本视频对、别的视频错（15 题，列出前 15 题，按视频与题号排序）
+- 1136 Z4HGQL_McDQ [summarization; 证据 0-2959s / 2960s; 证据组51个, 平均1.94段] Q: What does this documentary mainly introduce?
+    A.Introducing BRABUS's modification of BMW cars. T / B.Introducing BRABUS's modification of Audi cars.  / C.Introducing BRABUS's modification of Mercedes-Be / *D.Introducing BRABUS's modification of Mercedes-Be
+    WeMM 证据组正确第一 本视频=1 别的视频=1; 所有组取最大=1; 30秒段=1; 证据组名次 1
+    margin 只给问题 -3.88 不读 +1.12 本视频 +1.12 别的 -0.25 | 遮掉细节库 不读 -1.75 本 -2.25 别 -2.75 | 预测 不读D 本D 别C
+- 3369 O14bbpvy2x0 [temporal grounding; 证据 1165-1185s / 2006s; 证据组2个, 平均1.0段] Q: How many slices of cheese does the vlogger put on each patty from 19:25-19:45?
+    A.3 in total. 2 on the left, 1 one the right / B.4 in total. 2 on the left, 2 one the right / *C.2 in total. 1 on the left, 1 one the right / D.3 in total. 1 on the left, 2 one the right
+    WeMM 证据组正确第一 本视频=0 别的视频=1; 所有组取最大=0; 30秒段=0; 证据组名次 4
+    margin 只给问题 +0.38 不读 +0.75 本视频 +0.50 别的 -0.25 | 遮掉细节库 不读 +0.50 本 -0.12 别 -0.38 | 预测 不读C 本C 别A
+- 728 pXD3txG2bVQ [event understanding; 证据 261-272s / 3205s; 证据组1个, 平均2.0段] Q: Who do the boy and the cat meet on the way they first leave home?
+    A.The old man / B.The couple / C.The rabbit / *D.The dog
+    WeMM 证据组正确第一 本视频=1 别的视频=1; 所有组取最大=1; 30秒段=1; 证据组名次 2
+    margin 只给问题 -1.50 不读 -1.75 本视频 +0.88 别的 -0.12 | 遮掉细节库 不读 -2.12 本 -0.88 别 -1.25 | 预测 不读A 本D 别C
+- 2590 KbahC-QCKU8 [event understanding; 证据 690-750s / 2449s; 证据组2个, 平均2.0段] Q: What happens to the vlogger family members after trying to shoot the birds?
+    A.They are attacked by the bird / B.They get lost / C.They break they gun accidently / *D.Their car gets stuck in the snow
+    WeMM 证据组正确第一 本视频=1 别的视频=0; 所有组取最大=1; 30秒段=1; 证据组名次 3
+    margin 只给问题 -2.25 不读 -2.00 本视频 +2.50 别的 -1.12 | 遮掉细节库 不读 -2.75 本 -1.88 别 -3.25 | 预测 不读C 本D 别C
+- 3390 3_upA09AntU [reasoning; 证据 0-2499s / 2499s; 证据组51个, 平均1.65段] Q: There are four containers on the left side of the table where the bills are placed. What are they used for?
+    A.For cooking the dishes / B.For cooling the sauce / *C.For heating the sauce / D.For cleaning other containers
+    WeMM 证据组正确第一 本视频=0 别的视频=0; 所有组取最大=0; 30秒段=0; 证据组名次 1
+    margin 只给问题 +0.50 不读 +0.88 本视频 +0.12 别的 -0.50 | 遮掉细节库 不读 +0.75 本 +0.00 别 +0.12 | 预测 不读C 本C 别B
+- 1083 xi6r3hZe5Tg [entity recognition; 证据 1233-1233s / 2665s; 证据组1个, 平均2.0段] Q: When the video discusses water reservoir, which animal lives in water appear?
+    *A.Carp / B.Jellyfish / C.Frog / D.Squid
+    WeMM 证据组正确第一 本视频=1 别的视频=0; 所有组取最大=0; 30秒段=1; 证据组名次 2
+    margin 只给问题 +0.12 不读 +0.75 本视频 +0.25 别的 -0.38 | 遮掉细节库 不读 -1.25 本 -1.00 别 -0.50 | 预测 不读A 本A 别C
+- 614 S8vPx-u9p_A [entity recognition; 证据 2276-2290s / 4243s; 证据组2个, 平均2.0段] Q: What are put into the  gold carriage?
+    A.Some bombs / B.Some toys / C.Hard to observe / *D.Delicious food
+    WeMM 证据组正确第一 本视频=1 别的视频=0; 所有组取最大=1; 30秒段=1; 证据组名次 1
+    margin 只给问题 -1.75 不读 -2.50 本视频 +0.75 别的 -0.12 | 遮掉细节库 不读 -2.12 本 -0.25 别 -1.50 | 预测 不读B 本D 别B
+- 617 S8vPx-u9p_A [entity recognition; 证据 3099-3110s / 4243s; 证据组1个, 平均3.0段] Q: What does the old witch take from the little girl's arm while she is sleeping?
+    *A.A fish / B.A flower / C.A book / D.A snowball
+    WeMM 证据组正确第一 本视频=1 别的视频=0; 所有组取最大=0; 30秒段=1; 证据组名次 1
+    margin 只给问题 -1.25 不读 +1.38 本视频 +0.38 别的 -0.12 | 遮掉细节库 不读 +0.00 本 -1.25 别 -3.12 | 预测 不读A 本A 别C
+- 1225 aJI8XTa_DII [entity recognition; 证据 40-45s / 3167s; 证据组1个, 平均4.0段] Q: Who first comes out of the golden door?
+    A.Joe Biden / *B.Vladimir Putin / C.Two soldiers / D.Donald John Trump
+    WeMM 证据组正确第一 本视频=1 别的视频=0; 所有组取最大=1; 30秒段=1; 证据组名次 1
+    margin 只给问题 -1.00 不读 +1.62 本视频 +0.25 别的 -0.62 | 遮掉细节库 不读 -0.12 本 -0.50 别 -0.75 | 预测 不读B 本B 别C
+- 1234 aJI8XTa_DII [entity recognition; 证据 55-68s / 3167s; 证据组1个, 平均4.0段] Q: When Putin spoke for the first time in the video, how many microphones were on the stage?
+    A.4 / B.3 / *C.2 / D.1
+    WeMM 证据组正确第一 本视频=0 别的视频=0; 所有组取最大=0; 30秒段=1; 证据组名次 1
+    margin 只给问题 +0.25 不读 -1.00 本视频 +0.62 别的 +0.00 | 遮掉细节库 不读 +0.12 本 -0.12 别 -0.75 | 预测 不读B 本C 别A
+- 123 q01CUy_gwdU [event understanding; 证据 386-424s / 3296s; 证据组2个, 平均2.0段] Q: What best summarizes the first half of the events when the woman and the man meet for the third time?
+    A.They walk for a while and then sit down at the p / B.They walk for a while and then sit down at the p / *C.They walk for a while and then sit down at the p / D.They walk for a while and then sit down at the p
+    WeMM 证据组正确第一 本视频=1 别的视频=0; 所有组取最大=1; 30秒段=1; 证据组名次 1
+    margin 只给问题 +0.62 不读 -0.12 本视频 +0.12 别的 -1.25 | 遮掉细节库 不读 -1.38 本 -0.88 别 -1.88 | 预测 不读B 本C 别D
+- 137 q01CUy_gwdU [event understanding; 证据 2817-2850s / 3296s; 证据组2个, 平均2.0段] Q: What happens to the woman in the man's imagery when she is not around?
+    A.She becomes an angel / B.She turns into an elvis / *C.She turns into a flower fairy / D.She grows six more hands
+    WeMM 证据组正确第一 本视频=1 别的视频=0; 所有组取最大=1; 30秒段=1; 证据组名次 1
+    margin 只给问题 +1.00 不读 +0.25 本视频 +0.12 别的 -1.00 | 遮掉细节库 不读 +0.25 本 +0.25 别 -0.62 | 预测 不读C 本C 别D
+- 2677 tH_5YbklevQ [event understanding; 证据 1310-1350s / 3445s; 证据组2个, 平均2.0段] Q: What happens to the vlogger between 21:50-22:30?
+    A.The vlogger asks a staff member / B.The vlogger buys a drink / C.The vlogger buys a food coupon / *D.The vlogger buys a ticket
+    WeMM 证据组正确第一 本视频=1 别的视频=0; 所有组取最大=1; 30秒段=1; 证据组名次 1
+    margin 只给问题 -2.38 不读 +0.12 本视频 +1.00 别的 -0.38 | 遮掉细节库 不读 -1.75 本 -1.62 别 -2.12 | 预测 不读D 本D 别C
+- 2689 tH_5YbklevQ [reasoning; 证据 2580-2610s / 3445s; 证据组1个, 平均2.0段] Q: What is the most possible relationship between the woman in white robe and the vlogger?
+    A.Teacher-student relationship / B.Friendship / C.Brother-sister relationship / *D.Boyfriend and girlfriend
+    WeMM 证据组正确第一 本视频=1 别的视频=0; 所有组取最大=1; 30秒段=1; 证据组名次 1
+    margin 只给问题 -1.62 不读 -2.12 本视频 +2.38 别的 -0.25 | 遮掉细节库 不读 -1.62 本 +0.62 别 -1.25 | 预测 不读B 本D 别B
+- 2896 _T2Avd3tFHc [key information retrieval; 证据 1500-1500s / 1845s; 证据组1个, 平均1.0段] Q: At what timestamp in the video does the third morning occur?
+    A.27:35 / *B.25:00 / C.02:00 / D.16:59
+    WeMM 证据组正确第一 本视频=0 别的视频=1; 所有组取最大=0; 30秒段=0; 证据组名次 2
+    margin 只给问题 -1.62 不读 -0.25 本视频 +0.25 别的 -0.12 | 遮掉细节库 不读 -0.75 本 -4.50 别 -4.62 | 预测 不读A 本B 别A
+
+### LVBench 类 D 本视频错、别的视频对（13 题，列出前 13 题，按视频与题号排序）
+- 2120 FaV0tIaWWEg [entity recognition; 证据 1114-1114s / 1872s; 证据组1个, 平均1.0段] Q: What main color is the cover of the book held by the little Indian girl wearing a blue turban?
+    A.White / B.Red / C.Blue / *D.Yellow
+    WeMM 证据组正确第一 本视频=0 别的视频=0; 所有组取最大=0; 30秒段=0; 证据组名次 13
+    margin 只给问题 -1.62 不读 -1.00 本视频 -0.12 别的 +0.25 | 遮掉细节库 不读 -1.38 本 -1.12 别 -0.50 | 预测 不读A 本C 别D
+- 3335 O14bbpvy2x0 [event understanding; 证据 169-187s / 2006s; 证据组2个, 平均2.0段] Q: What vegetables are in the first burger?
+    A.Peppers and lettuce / B.Onions and peppers / *C.Onions and tomatos / D.Tomatos and lettuce
+    WeMM 证据组正确第一 本视频=1 别的视频=0; 所有组取最大=1; 30秒段=1; 证据组名次 9
+    margin 只给问题 +0.62 不读 +2.25 本视频 -0.12 别的 +1.62 | 遮掉细节库 不读 -0.50 本 +0.50 别 +0.12 | 预测 不读C 本D 别C
+- 3368 O14bbpvy2x0 [summarization; 证据 0-2005s / 2006s; 证据组51个, 平均1.31段] Q: What is the content of the video?
+    A.The vlogger makes single kind of burger, he is a / *B.The vlogger makes variety of burgers by the cust / C.The vlogger makes variety of burgers by the cust / D.The vlogger makes single kind of burger, he is a
+    WeMM 证据组正确第一 本视频=0 别的视频=0; 所有组取最大=0; 30秒段=0; 证据组名次 1
+    margin 只给问题 -1.38 不读 +1.25 本视频 -0.75 别的 +0.88 | 遮掉细节库 不读 -0.25 本 -1.75 别 -1.12 | 预测 不读B 本C 别B
+- 750 pXD3txG2bVQ [event understanding; 证据 1946-1981s / 3205s; 证据组2个, 平均2.0段] Q: What is inside the yellow box replaced by the cat and from the man in brown?
+    A.The bottle and the letter / B.The camera and the book / C.The bottle and the book / *D.The camera and the letter
+    WeMM 证据组正确第一 本视频=0 别的视频=0; 所有组取最大=0; 30秒段=1; 证据组名次 1
+    margin 只给问题 -1.75 不读 -2.25 本视频 -0.25 别的 +0.50 | 遮掉细节库 不读 -1.50 本 -0.88 别 -0.12 | 预测 不读A 本C 别D
+- 609 S8vPx-u9p_A [entity recognition; 证据 1208-1213s / 4243s; 证据组1个, 平均4.0段] Q: What is on the other side of the river when the girl rides on a boat in spring?
+    A.The entry to another world / B.A larger river / C.A high mountain / *D.A beautiful palace
+    WeMM 证据组正确第一 本视频=0 别的视频=1; 所有组取最大=0; 30秒段=0; 证据组名次 1
+    margin 只给问题 -1.88 不读 -2.38 本视频 -0.50 别的 +1.62 | 遮掉细节库 不读 -2.00 本 -2.12 别 -1.25 | 预测 不读A 本A 别D
+- 611 S8vPx-u9p_A [event understanding; 证据 1408-1423s / 4243s; 证据组1个, 平均4.0段] Q: What is the facial expression of the little girl when she wakes up in the garden and walks alone?
+    A.Excited / B.Angry / *C.Depressed / D.Happy
+    WeMM 证据组正确第一 本视频=0 别的视频=1; 所有组取最大=0; 30秒段=0; 证据组名次 1
+    margin 只给问题 +0.12 不读 +0.50 本视频 -0.62 别的 +0.62 | 遮掉细节库 不读 +0.50 本 -2.00 别 -1.50 | 预测 不读C 本D 别C
+- 1247 aJI8XTa_DII [key information retrieval; 证据 2624-2626s / 3167s; 证据组1个, 平均2.0段] Q: What is the number on the tank can be seen, with two tanks appear in front of it, in the snow?
+    A.321 / B.123 / *C.132 / D.312
+    WeMM 证据组正确第一 本视频=0 别的视频=0; 所有组取最大=0; 30秒段=0; 证据组名次 1
+    margin 只给问题 +0.50 不读 -0.75 本视频 -0.12 别的 +0.50 | 遮掉细节库 不读 +0.12 本 -0.12 别 +0.00 | 预测 不读B 本D 别C
+- 128 q01CUy_gwdU [entity recognition; 证据 924-945s / 3296s; 证据组1个, 平均2.0段] Q: What does the woman do before throwing the Coca-Cola can into the air?
+    *A.She dances with people / B.She throws her shoe away / C.She walks barefoot / D.She fights with a police
+    WeMM 证据组正确第一 本视频=1 别的视频=0; 所有组取最大=1; 30秒段=1; 证据组名次 1
+    margin 只给问题 -0.50 不读 -0.12 本视频 -0.62 别的 +0.12 | 遮掉细节库 不读 -1.00 本 -1.25 别 -1.00 | 预测 不读B 本C 别A
+- 130 q01CUy_gwdU [event understanding; 证据 1416-1449s / 3296s; 证据组2个, 平均2.0段] Q: What does the woman do after she sees a rolling stone on the ground
+    A.She runs away / B.She goes to meet the man / *C.She throws her shoe away / D.She dances with people
+    WeMM 证据组正确第一 本视频=0 别的视频=0; 所有组取最大=0; 30秒段=1; 证据组名次 1
+    margin 只给问题 +0.62 不读 -1.75 本视频 -0.12 别的 +1.12 | 遮掉细节库 不读 +0.25 本 +1.25 别 +1.75 | 预测 不读A 本B 别C
+- 134 q01CUy_gwdU [event understanding; 证据 2228-2239s / 3296s; 证据组1个, 平均2.0段] Q: How is the weather before the season transitions to winter?
+    *A.Rainy / B.Windy / C.Snowy / D.Sunny
+    WeMM 证据组正确第一 本视频=1 别的视频=0; 所有组取最大=1; 30秒段=1; 证据组名次 1
+    margin 只给问题 -1.25 不读 +1.00 本视频 -0.62 别的 +0.12 | 遮掉细节库 不读 -1.12 本 -1.75 别 -1.62 | 预测 不读A 本C 别A
+- 2682 tH_5YbklevQ [event understanding; 证据 2100-2160s / 3445s; 证据组2个, 平均2.0段] Q: Where does the vlogger go after crossing the street that has a no parking sign?
+    *A.Church / B.Hotel / C.Mall / D.Subway station
+    WeMM 证据组正确第一 本视频=1 别的视频=1; 所有组取最大=1; 30秒段=1; 证据组名次 3
+    margin 只给问题 -0.75 不读 +1.50 本视频 -0.12 别的 +1.50 | 遮掉细节库 不读 -0.62 本 -0.75 别 +0.25 | 预测 不读A 本C 别A
+- 528 2sriHX3PbXw [event understanding; 证据 1068-1078s / 1822s; 证据组1个, 平均1.0段] Q: After the performance of three people riding on top of each other, what's the next performance?
+    A.Dance performance / *B.Nunchaku performance / C.Somersault performance / D.Kite flying performance
+    WeMM 证据组正确第一 本视频=1 别的视频=0; 所有组取最大=0; 30秒段=1; 证据组名次 2
+    margin 只给问题 -0.38 不读 -1.62 本视频 -0.12 别的 +0.00 | 遮掉细节库 不读 -0.75 本 +0.12 别 +0.00 | 预测 不读A 本C 别B
+- 2873 _T2Avd3tFHc [entity recognition; 证据 284-284s / 1845s; 证据组1个, 平均2.0段] Q: What is the name of the elder who joins the vlogger on their travel?
+    *A.Mikhail / B.Staffan / C.Eric / D.Nathan
+    WeMM 证据组正确第一 本视频=1 别的视频=0; 所有组取最大=1; 30秒段=1; 证据组名次 1
+    margin 只给问题 -1.38 不读 +0.25 本视频 -0.25 别的 +0.50 | 遮掉细节库 不读 -0.62 本 -0.12 别 -0.12 | 预测 不读A 本B 别A
+
+### LVBench 类 B 不读错、本视频对、别的视频也对（55 题，列出前 14 题，按视频与题号排序）
+- 1112 Z4HGQL_McDQ [entity recognition; 证据 43-43s / 2960s; 证据组1个, 平均2.0段] Q: What is the yellow semi-circular tool used by black clad engineers in cars?
+    A.Wheel / B.Bearing / C.Engine / *D.Brake caliper
+    WeMM 证据组正确第一 本视频=0 别的视频=1; 所有组取最大=1; 30秒段=0; 证据组名次 4
+    margin 只给问题 -1.00 不读 -1.12 本视频 +2.75 别的 +1.00 | 遮掉细节库 不读 -2.00 本 +0.25 别 +0.00 | 预测 不读B 本D 别D
+- 1130 Z4HGQL_McDQ [event understanding; 证据 2940-2945s / 2960s; 证据组1个, 平均1.0段] Q: What is the second last event that happens in the video?
+    A.The mechanics drives back to the factory / B.The mechanics changes the tire / C.The mechanics brushes the car / *D.The mechanics fixes the wheel with a rope
+    WeMM 证据组正确第一 本视频=0 别的视频=0; 所有组取最大=0; 30秒段=0; 证据组名次 3
+    margin 只给问题 -1.00 不读 -0.25 本视频 +0.50 别的 +0.38 | 遮掉细节库 不读 -0.62 本 +0.12 别 +0.00 | 预测 不读A 本D 别D
+- 1132 Z4HGQL_McDQ [key information retrieval; 证据 272-272s / 2960s; 证据组1个, 平均2.0段] Q: What is the serial number of the car that Samir Boulahya works on?
+    A.24 / *B.240 / C.12 / D.120
+    WeMM 证据组正确第一 本视频=0 别的视频=0; 所有组取最大=0; 30秒段=0; 证据组名次 21
+    margin 只给问题 -1.00 不读 -0.88 本视频 +3.12 别的 +2.12 | 遮掉细节库 不读 -0.62 本 +0.75 别 +0.50 | 预测 不读A 本B 别B
+- 3350 O14bbpvy2x0 [entity recognition; 证据 205-220s / 2006s; 证据组1个, 平均2.0段] Q: How many patties are there in the first hamburger made by the vlogger?
+    A.0 / *B.2 / C.1 / D.3
+    WeMM 证据组正确第一 本视频=0 别的视频=0; 所有组取最大=0; 30秒段=0; 证据组名次 33
+    margin 只给问题 -2.12 不读 -0.88 本视频 +0.25 别的 +0.00 | 遮掉细节库 不读 -0.50 本 +0.25 别 +0.12 | 预测 不读C 本B 别B
+- 727 pXD3txG2bVQ [event understanding; 证据 199-234s / 3205s; 证据组1个, 平均4.0段] Q: What happens after the boy looks very down in the middle of the man and the woman?
+    A.The cat eats and the boy packs the luggage / B.The boy eats and the cat packs the luggage / C.The cat writes and the boy packs the luggage / *D.The boy writes and the cat packs the luggage
+    WeMM 证据组正确第一 本视频=1 别的视频=0; 所有组取最大=1; 30秒段=1; 证据组名次 1
+    margin 只给问题 -1.12 不读 -2.00 本视频 +1.12 别的 +1.38 | 遮掉细节库 不读 -1.12 本 -0.12 别 +0.00 | 预测 不读A 本D 别D
+- 734 pXD3txG2bVQ [event understanding; 证据 494-505s / 3205s; 证据组1个, 平均2.0段] Q: What does the man with the mustache do when boy, cat, and dog carrying treasure chest, shovel and pickaxe back?
+    A.He chases a cat / B.He chases a cow / C.He chases a dog / *D.He chases a bird
+    WeMM 证据组正确第一 本视频=1 别的视频=0; 所有组取最大=1; 30秒段=1; 证据组名次 1
+    margin 只给问题 -3.25 不读 -1.25 本视频 +1.25 别的 +2.88 | 遮掉细节库 不读 -2.00 本 -1.25 别 -1.75 | 预测 不读A 本D 别D
+- 746 pXD3txG2bVQ [reasoning; 证据 1419-1455s / 3205s; 证据组2个, 平均2.0段] Q: Why does the cat looks so happy while it is operating the sewing machine?
+    A.The dog comes / B.The old man comes / *C.The boy comes / D.The couple comes
+    WeMM 证据组正确第一 本视频=0 别的视频=1; 所有组取最大=0; 30秒段=0; 证据组名次 1
+    margin 只给问题 +1.25 不读 -2.00 本视频 +1.38 别的 +1.75 | 遮掉细节库 不读 +0.38 本 +0.00 别 +0.50 | 预测 不读A 本C 别C
+- 752 pXD3txG2bVQ [entity recognition; 证据 1975-2031s / 3205s; 证据组2个, 平均2.0段] Q: What color is the rabbit after the yellow box is replaced by the cat?
+    A.Pink / B.Yellow / C.White / *D.Blue
+    WeMM 证据组正确第一 本视频=0 别的视频=1; 所有组取最大=0; 30秒段=1; 证据组名次 1
+    margin 只给问题 -2.50 不读 -1.75 本视频 +0.38 别的 +1.00 | 遮掉细节库 不读 -2.12 本 -2.50 别 -2.88 | 预测 不读A 本D 别D
+- 3122 2zkJFv-ro4A [entity recognition; 证据 1623-1660s / 2170s; 证据组2个, 平均1.0段] Q: Which two fingers does Seungri use to represent a gesture from 27:03-27:40?
+    A.Thumb and middle finger / B.Thumb and ring finger / C.Thumb and pinky / *D.Thumb and index finger
+    WeMM 证据组正确第一 本视频=0 别的视频=0; 所有组取最大=0; 30秒段=0; 证据组名次 18
+    margin 只给问题 -0.38 不读 -3.12 本视频 +1.25 别的 +0.88 | 遮掉细节库 不读 -0.88 本 +1.25 别 +0.88 | 预测 不读A 本D 别D
+- 3404 1FsiZgGZU70 [entity recognition; 证据 1040-1070s / 2254s; 证据组1个, 平均2.0段] Q: What is the color of the sticker on the vlogger's drink?
+    A.Black / B.Yellow / *C.Green / D.White
+    WeMM 证据组正确第一 本视频=0 别的视频=0; 所有组取最大=0; 30秒段=0; 证据组名次 1
+    margin 只给问题 +0.12 不读 -2.75 本视频 +1.25 别的 +1.00 | 遮掉细节库 不读 -1.25 本 -0.88 别 -0.62 | 预测 不读A 本C 别C
+- 3419 1FsiZgGZU70 [entity recognition; 证据 460-460s / 2254s; 证据组1个, 平均2.0段] Q: What is the vlogger doing while the blue shirt man is ordering food at the fast food chain?
+    A.He is eating sandwiches / B.He is ordering food / *C.He is using self-serve soda machines / D.He is checking phone
+    WeMM 证据组正确第一 本视频=1 别的视频=1; 所有组取最大=1; 30秒段=1; 证据组名次 1
+    margin 只给问题 +0.75 不读 -0.62 本视频 +3.00 别的 +3.62 | 遮掉细节库 不读 +1.62 本 +3.00 别 +3.12 | 预测 不读A 本C 别C
+- 3421 1FsiZgGZU70 [event understanding; 证据 605-613s / 2254s; 证据组1个, 平均2.0段] Q: Where does the vlogger do after finish eating the sandwiches?
+    A.Get work done in a coffee shop / B.Work out in a gym / *C.Enjoy the sun outside the house / D.Talk to the audience in the car
+    WeMM 证据组正确第一 本视频=1 别的视频=0; 所有组取最大=1; 30秒段=1; 证据组名次 1
+    margin 只给问题 +0.38 不读 -0.25 本视频 +1.38 别的 +1.62 | 遮掉细节库 不读 +0.25 本 +0.88 别 +0.75 | 预测 不读A 本C 别C
+- 3424 1FsiZgGZU70 [entity recognition; 证据 839-843s / 2254s; 证据组2个, 平均2.0段] Q: What evidence can be used to infer the vlog is filmed on two days?
+    A.The words written on the screen / B.The difference in makeup on the vlogger's face / C.The date on the vlogger's phone / *D.The sun changes to moon through the vlogger's su
+    WeMM 证据组正确第一 本视频=1 别的视频=1; 所有组取最大=0; 30秒段=1; 证据组名次 1
+    margin 只给问题 -2.50 不读 -3.88 本视频 +0.88 别的 +0.38 | 遮掉细节库 不读 -0.88 本 +1.25 别 +1.75 | 预测 不读A 本D 别D
+- 3428 1FsiZgGZU70 [entity recognition; 证据 1281-1281s / 2254s; 证据组1个, 平均2.0段] Q: What does the vlogger hold in the equipment room at the gym?
+    A.Basketball / B.Protein bar / C.Dumbbell / *D.Slippers
+    WeMM 证据组正确第一 本视频=1 别的视频=1; 所有组取最大=1; 30秒段=1; 证据组名次 1
+    margin 只给问题 -2.75 不读 -2.12 本视频 +1.38 别的 +0.62 | 遮掉细节库 不读 -0.38 本 +0.00 别 +0.50 | 预测 不读A 本D 别D
+
+### LVBench 类 C 不读对、本视频错（54 题，列出前 14 题，按视频与题号排序）
+- 2121 FaV0tIaWWEg [event understanding; 证据 0-1872s / 1872s; 证据组51个, 平均1.24段] Q: In the video, how many people are standing on the stage speaking?
+    A.Four / *B.Two / C.Three / D.One
+    WeMM 证据组正确第一 本视频=0 别的视频=0; 所有组取最大=0; 30秒段=0; 证据组名次 1
+    margin 只给问题 +0.00 不读 +1.75 本视频 -1.00 别的 -0.38 | 遮掉细节库 不读 +0.50 本 -2.12 别 -1.75 | 预测 不读B 本C 别C
+- 1114 Z4HGQL_McDQ [event understanding; 证据 285-325s / 2960s; 证据组2个, 平均2.0段] Q: What happens from 04:45-05:25?
+    *A.They replace the exhaust pipe of the car / B.They replace the tail lights of the car / C.They change tires on cars / D.They replace the brake pads on the car
+    WeMM 证据组正确第一 本视频=1 别的视频=0; 所有组取最大=0; 30秒段=1; 证据组名次 1
+    margin 只给问题 +0.00 不读 +2.25 本视频 -1.62 别的 -0.38 | 遮掉细节库 不读 +0.12 本 +0.38 别 +0.00 | 预测 不读A 本D 别D
+- 1118 Z4HGQL_McDQ [event understanding; 证据 960-960s / 2960s; 证据组1个, 平均2.0段] Q: What is the item placed on the shelf after cleaning?
+    A.Adhesive tape / *B.Molds / C.Boxs / D.Tires
+    WeMM 证据组正确第一 本视频=1 别的视频=0; 所有组取最大=0; 30秒段=1; 证据组名次 1
+    margin 只给问题 -0.75 不读 +0.38 本视频 -1.25 别的 -1.38 | 遮掉细节库 不读 -0.50 本 -0.62 别 -1.00 | 预测 不读B 本D 别D
+- 1128 Z4HGQL_McDQ [entity recognition; 证据 2850-2880s / 2960s; 证据组2个, 平均1.5段] Q: How does Klaus Pachall drive after being interviewed?
+    A.He drives in circles / B.He drives uphill / *C.He drives back to the factory / D.He drives down the street
+    WeMM 证据组正确第一 本视频=1 别的视频=1; 所有组取最大=1; 30秒段=1; 证据组名次 1
+    margin 只给问题 +0.62 不读 +0.38 本视频 -1.38 别的 -1.25 | 遮掉细节库 不读 +0.25 本 -0.88 别 -0.88 | 预测 不读C 本D 别D
+- 3335 O14bbpvy2x0 [event understanding; 证据 169-187s / 2006s; 证据组2个, 平均2.0段] Q: What vegetables are in the first burger?
+    A.Peppers and lettuce / B.Onions and peppers / *C.Onions and tomatos / D.Tomatos and lettuce
+    WeMM 证据组正确第一 本视频=1 别的视频=0; 所有组取最大=1; 30秒段=1; 证据组名次 9
+    margin 只给问题 +0.62 不读 +2.25 本视频 -0.12 别的 +1.62 | 遮掉细节库 不读 -0.50 本 +0.50 别 +0.12 | 预测 不读C 本D 别C
+- 3336 O14bbpvy2x0 [event understanding; 证据 0-2006s / 2006s; 证据组51个, 平均1.31段] Q: How many burgers does the vlogger make during the video?
+    A.24 / *B.19 / C.25 / D.12
+    WeMM 证据组正确第一 本视频=0 别的视频=0; 所有组取最大=0; 30秒段=0; 证据组名次 1
+    margin 只给问题 -0.88 不读 +0.62 本视频 -0.12 别的 -0.12 | 遮掉细节库 不读 +0.62 本 -0.12 别 -0.12 | 预测 不读B 本C 别C
+- 3347 O14bbpvy2x0 [entity recognition; 证据 30-40s / 2006s; 证据组1个, 平均2.0段] Q: How many pieces of patties does the vlogger cook at the very begining?
+    A.3 / *B.2 / C.1 / D.4
+    WeMM 证据组正确第一 本视频=1 别的视频=0; 所有组取最大=1; 30秒段=1; 证据组名次 1
+    margin 只给问题 -1.62 不读 +0.50 本视频 -1.00 别的 -1.25 | 遮掉细节库 不读 +0.00 本 -0.38 别 -0.88 | 预测 不读B 本A 别A
+- 3356 O14bbpvy2x0 [event understanding; 证据 676-690s / 2006s; 证据组1个, 平均2.0段] Q: When making the side salad, what does the vlogger put on the tomato slice?
+    A.Salad sauce / *B.Cucumber slices / C.Onion slices / D.Onion rings
+    WeMM 证据组正确第一 本视频=1 别的视频=1; 所有组取最大=1; 30秒段=1; 证据组名次 3
+    margin 只给问题 -0.62 不读 +1.25 本视频 -1.00 别的 -3.38 | 遮掉细节库 不读 -0.75 本 -0.25 别 -0.75 | 预测 不读B 本D 别D
+- 3368 O14bbpvy2x0 [summarization; 证据 0-2005s / 2006s; 证据组51个, 平均1.31段] Q: What is the content of the video?
+    A.The vlogger makes single kind of burger, he is a / *B.The vlogger makes variety of burgers by the cust / C.The vlogger makes variety of burgers by the cust / D.The vlogger makes single kind of burger, he is a
+    WeMM 证据组正确第一 本视频=0 别的视频=0; 所有组取最大=0; 30秒段=0; 证据组名次 1
+    margin 只给问题 -1.38 不读 +1.25 本视频 -0.75 别的 +0.88 | 遮掉细节库 不读 -0.25 本 -1.75 别 -1.12 | 预测 不读B 本C 别B
+- 736 pXD3txG2bVQ [event understanding; 证据 530-573s / 3205s; 证据组2个, 平均2.0段] Q: What does the couple do after boy, cat, and dog carrying treasure chest, shovel and pickaxe back?
+    *A.They wash dishes / B.They drink the water / C.They watch the TV / D.They make the dinner
+    WeMM 证据组正确第一 本视频=1 别的视频=0; 所有组取最大=1; 30秒段=1; 证据组名次 1
+    margin 只给问题 -0.62 不读 +2.12 本视频 -0.38 别的 -3.00 | 遮掉细节库 不读 +0.62 本 +0.00 别 -2.00 | 预测 不读A 本C 别C
+- 740 pXD3txG2bVQ [event understanding; 证据 917-917s / 3205s; 证据组1个, 平均2.0段] Q: Who appears when the boy have a fever and after the cat open the dor?
+    *A.The couple / B.The stranger / C.The old man / D.The bird
+    WeMM 证据组正确第一 本视频=1 别的视频=0; 所有组取最大=1; 30秒段=0; 证据组名次 1
+    margin 只给问题 -1.38 不读 +1.00 本视频 -1.25 别的 -1.38 | 遮掉细节库 不读 +0.00 本 -0.75 别 -0.50 | 预测 不读A 本D 别D
+- 743 pXD3txG2bVQ [event understanding; 证据 1274-1310s / 3205s; 证据组1个, 平均2.0段] Q: What happens to the family in the railway station?
+    *A.The child leaves his parents and takes the train / B.The child leaves his parents and takes the bus / C.The child takes the train with his parent / D.The child takes the subway with his parent
+    WeMM 证据组正确第一 本视频=1 别的视频=0; 所有组取最大=1; 30秒段=1; 证据组名次 1
+    margin 只给问题 -0.75 不读 +1.62 本视频 -2.38 别的 -2.12 | 遮掉细节库 不读 +0.12 本 -1.00 别 -0.88 | 预测 不读A 本C 别C
+- 751 pXD3txG2bVQ [event understanding; 证据 1975-2031s / 3205s; 证据组2个, 平均2.0段] Q: What happens after the yellow box is replaced by the cat?
+    *A.The dog chases the rabbit / B.The dog chases the bird / C.The cat chases the rabbit / D.The cat chases the cow
+    WeMM 证据组正确第一 本视频=1 别的视频=1; 所有组取最大=0; 30秒段=1; 证据组名次 1
+    margin 只给问题 -1.75 不读 +1.12 本视频 -1.00 别的 -0.62 | 遮掉细节库 不读 -0.88 本 -1.62 别 -2.12 | 预测 不读A 本C 别C
+- 2606 KbahC-QCKU8 [event understanding; 证据 0-2448s / 2449s; 证据组51个, 平均1.61段] Q: How many times do the vlogger family members go hunting in total?
+    *A.3 / B.6 / C.4 / D.5
+    WeMM 证据组正确第一 本视频=0 别的视频=0; 所有组取最大=0; 30秒段=0; 证据组名次 1
+    margin 只给问题 -1.88 不读 +0.75 本视频 -2.50 别的 -1.88 | 遮掉细节库 不读 +0.62 本 -1.88 别 -1.38 | 预测 不读A 本D 别D
