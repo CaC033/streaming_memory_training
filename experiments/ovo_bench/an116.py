@@ -68,6 +68,20 @@ if 'A50' in MAIN and 'B50' in MAIN:
     dd = (MAIN['B50']['own'] - MAIN['B50']['other']) - (MAIN['A50']['own'] - MAIN['A50']['other'])
     P(f"- 臂 B − 臂 A（同口径的 本视频 − 别的视频 之差）：{f3(est(dd))}；读本视频 臂 B − 臂 A {f3(est(MAIN['B50']['own'] - MAIN['A50']['own']))}")
 P('')
+OC = [('2048', 'del_', '2K 删证据段细节'), ('8192', '', '8K 不删'), ('2048', 'masked_', '遮掉细节库 2K')]
+if MCK and f'{MCK[0]}:masked_own@o1_2048' in V[0]['lg']:
+    P(f'### 补充（lead 2026-11-15 追加）：其余三种条件也按选项循环顺序取平均分后计分（{"、".join(MCK)}）'); P('')
+    P('| 条件 | 不读 | 检查点 | 读本视频 | 读别的视频 | 平均段 | 本视频 − 别的视频 | 本视频 − 不读 | 平均段 − 不读 |'); P('|---|---|---|---|---|---|---|---|---|')
+    for bud, pre, lab in OC:
+        ok = lambda base, b=bud: (lambda kk: base if kk == 0 else base.replace(f'_{b}', f'@o{kk}_{b}'))
+        an_ = oavg(ok(f'{pre}none_{bud}'))
+        for c in MCK:
+            R_ = {k: oavg(ok(f'{c}:{pre}{k}_{bud}')) for k in ('own', 'other', 'mean')}
+            P(f"| {lab} | {int(an_.sum())} | {c} | {int(R_['own'].sum())} | {int(R_['other'].sum())} | {int(R_['mean'].sum())} | {f3(est(R_['own'] - R_['other']))} | {f3(est(R_['own'] - an_))} | {f3(est(R_['mean'] - an_))} |")
+        if len(MCK) == 2:
+            c1, c2 = MCK; d1 = oavg(ok(f'{c1}:{pre}own_{bud}')) - oavg(ok(f'{c1}:{pre}other_{bud}')); d2 = oavg(ok(f'{c2}:{pre}own_{bud}')) - oavg(ok(f'{c2}:{pre}other_{bud}'))
+            P(f'| {lab} | | 臂 B − 臂 A（本视频 − 别的视频） | | | | {f3(est(d2 - d1))} | | |')
+    P('')
 P('### 遮掉细节库（验证 2K，原顺序）'); P('')
 if os.environ.get('AN116_VALONLY'):
     P('| 检查点 | 不读 | 读本视频 | 读别的视频 | 本视频 − 别的视频 |'); P('|---|---|---|---|---|'); mn = right('masked_none_2048')

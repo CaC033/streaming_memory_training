@@ -93,10 +93,15 @@ def run_stream(R1, s, LG, AT):
         full = {li: (cache.layers[li].keys, cache.layers[li].values) for li in FULL}; set_kv(cache, masked_kv(cache, R1['lay']))
         try:
             for q in qs:
-                x = mcq(QF[q['id']]); L_ = LG[q['id']]; L_['masked_none_2048'] = rd(cache, R1['mp'], x)
+                x0 = QF[q['id']]; n = len(x0['options']); x = mcq(x0); L_ = LG[q['id']]; L_['masked_none_2048'] = rd(cache, R1['mp'], x)
+                for kk in range(1, n): L_[f'masked_none@o{kk}_2048'] = rd(cache, R1['mp'], mcq(x0, kk))
                 for nm in SEC:
                     if nm == 'R50': continue
-                    use_ck(nm); L_[f'{nm}:masked_own_2048'] = rd(cache, R1['mp'], x, SEC[nm]['own']); L_[f'{nm}:masked_other_2048'] = rd(cache, R1['mp'], x, SEC[nm]['other'])
+                    use_ck(nm)
+                    for k in ('own', 'other', 'mean'):
+                        L_[f'{nm}:masked_{k}_2048'] = rd(cache, R1['mp'], x, SEC[nm][k])
+                        if nm in ORD:
+                            for kk in range(1, n): L_[f'{nm}:masked_{k}@o{kk}_2048'] = rd(cache, R1['mp'], mcq(x0, kk), SEC[nm][k])
         finally: set_kv(cache, full)
 t00 = time.time()
 for t in todo:
