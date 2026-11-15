@@ -1,0 +1,321 @@
+===== validate.out (correction vs real 4-order data)
+conditions with 4 orders: 186
+right_raw_o0 mean err 2.4  mean abs err 7.0  max abs 25
+right_m1_lovo_posmean mean err -5.0  mean abs err 6.7  max abs 17
+right_m2_lovo_gtbalanced mean err -4.9  mean abs err 6.6  max abs 17
+per-question agreement with avg: m1 0.814 raw 0.754
+  r123/lvb 19 raw_o0 mean err -6.4 mae 6.5 |  r123/lvb 19 m1_lov mean err -7.7 mae 7.9 |  r123/lvb 19 m2_lov mean err -6.9 mae 7.2 |
+  r117 22 raw_o0 mean err 2.9 mae 8.0 |  r117 22 m1_lov mean err -2.6 mae 4.0 |  r117 22 m2_lov mean err -2.5 mae 3.9 |
+  r118 18 raw_o0 mean err 6.7 mae 9.3 |  r118 18 m1_lov mean err -2.7 mae 6.6 |  r118 18 m2_lov mean err -2.8 mae 6.6 |
+  r119 73 raw_o0 mean err 4.7 mae 7.5 |  r119 73 m1_lov mean err -6.0 mae 8.1 |  r119 73 m2_lov mean err -6.0 mae 8.3 |
+  r120 9 raw_o0 mean err -2.2 mae 6.9 |  r120 9 m1_lov mean err -4.4 mae 4.4 |  r120 9 m2_lov mean err -4.1 mae 4.1 |
+  r121 24 raw_o0 mean err 2.0 mae 5.8 |  r121 24 m1_lov mean err -4.4 mae 5.3 |  r121 24 m2_lov mean err -4.4 mae 5.4 |
+  r122 21 raw_o0 mean err 0.9 mae 4.3 |  r122 21 m1_lov mean err -4.7 mae 5.9 |  r122 21 m2_lov mean err -4.8 mae 6.0 |
+--- r123 conditions
+r0 162 168 169 183 249 231
+W1:own 160 155 155 164 259 252
+W1:other 164 157 157 167 268 245
+W2:own 168 165 165 167 272 273
+W2:other 167 170 171 175 267 250
+g0.1:W1:own 178 174 176   
+g0.1:W1:other 175 177 179   
+g0.2:W1:own 182 177 178   
+g0.2:W1:other 183 176 179   
+g0.4:W1:own 181 171 171   
+g0.4:W1:other 182 175 176   
+masked_none 88 91 92 89 254 257
+masked_W1:own 94 98 99 106 258 250
+masked_W1:other 94 94 94 94 262 244
+masked_W2:own 101 99 99 108 263 257
+masked_W2:other 94 92 92 98 268 250
+pairs with avg: 192
+raw pair diff err: mean -10.7 mae 14.5 max 35 ; sign agreement (|avg|>=5): 0.78
+m1 pair diff err: mean -5.2 mae 8.3 max 23 ; sign agreement (|avg|>=5): 0.98
+m2 pair diff err: mean -5.6 mae 8.3 max 23 ; sign agreement (|avg|>=5): 0.96
+--- r123 pairs
+W1:own - r0 | raw -2 ['-22.0', '16.0'] | m1 -13 ['-29.0', '3.0'] | m2 -14 ['-31.0', '3.0'] | avg -19 ['-38.0', '0.0']
+W1:other - r0 | raw 2 ['-19.0', '21.0'] | m1 -11 ['-29.0', '7.0'] | m2 -12 ['-33.0', '9.0'] | avg -16 ['-33.0', '1.0']
+W2:own - r0 | raw 6 ['-13.0', '23.0'] | m1 -3 ['-20.0', '12.0'] | m2 -4 ['-22.0', '13.0'] | avg -16 ['-32.0', '0.0']
+W2:other - r0 | raw 5 ['-16.0', '25.0'] | m1 2 ['-14.0', '18.0'] | m2 2 ['-14.0', '18.0'] | avg -8 ['-26.0', '9.0']
+g0.1:W1:own - r0 | raw 16 ['4.0', '29.0'] | m1 6 ['-3.0', '16.0'] | m2 7 ['-4.0', '19.0'] | avg  ['', '']
+g0.1:W1:other - r0 | raw 13 ['2.0', '25.0'] | m1 9 ['0.0', '18.0'] | m2 10 ['-1.0', '21.0'] | avg  ['', '']
+g0.2:W1:own - r0 | raw 20 ['3.0', '38.0'] | m1 9 ['-7.0', '25.0'] | m2 9 ['-7.0', '24.0'] | avg  ['', '']
+g0.2:W1:other - r0 | raw 21 ['4.0', '38.0'] | m1 8 ['-6.0', '22.0'] | m2 10 ['-3.0', '23.0'] | avg  ['', '']
+g0.4:W1:own - r0 | raw 19 ['-0.0', '39.0'] | m1 3 ['-15.0', '20.0'] | m2 2 ['-16.0', '19.0'] | avg  ['', '']
+g0.4:W1:other - r0 | raw 20 ['2.0', '38.0'] | m1 7 ['-9.0', '21.0'] | m2 7 ['-9.0', '22.0'] | avg  ['', '']
+masked_none - r0 | raw -74 ['-94.0', '-56.0'] | m1 -77 ['-99.0', '-55.0'] | m2 -77 ['-98.0', '-56.0'] | avg -94 ['-119.0', '-70.0']
+masked_W1:own - r0 | raw -68 ['-88.0', '-48.0'] | m1 -70 ['-92.0', '-48.0'] | m2 -70 ['-92.0', '-49.0'] | avg -77 ['-102.0', '-52.0']
+masked_W1:other - r0 | raw -68 ['-91.0', '-45.0'] | m1 -74 ['-98.0', '-52.0'] | m2 -75 ['-98.0', '-53.0'] | avg -89 ['-112.0', '-62.0']
+masked_W2:own - r0 | raw -61 ['-82.0', '-40.0'] | m1 -69 ['-91.0', '-47.0'] | m2 -70 ['-91.0', '-49.0'] | avg -75 ['-97.0', '-54.0']
+masked_W2:other - r0 | raw -68 ['-91.0', '-45.0'] | m1 -76 ['-95.0', '-57.0'] | m2 -77 ['-95.0', '-59.0'] | avg -85 ['-109.0', '-59.0']
+W1:own - W1:other | raw -4 ['-12.0', '3.0'] | m1 -2 ['-14.0', '10.0'] | m2 -2 ['-13.0', '9.0'] | avg -3 ['-14.0', '7.0']
+W2:own - W2:other | raw 1 ['-16.0', '17.0'] | m1 -5 ['-17.0', '7.0'] | m2 -6 ['-19.0', '6.0'] | avg -8 ['-26.0', '11.0']
+g0.1:W1:own - g0.1:W1:other | raw 3 ['-3.0', '9.0'] | m1 -3 ['-7.0', '1.0'] | m2 -3 ['-7.0', '0.0'] | avg  ['', '']
+g0.2:W1:own - g0.2:W1:other | raw -1 ['-6.0', '4.0'] | m1 1 ['-6.0', '8.0'] | m2 -1 ['-8.0', '6.0'] | avg  ['', '']
+g0.4:W1:own - g0.4:W1:other | raw -1 ['-10.0', '9.0'] | m1 -4 ['-13.0', '5.0'] | m2 -5 ['-14.0', '4.0'] | avg  ['', '']
+masked_W1:own - masked_W1:other | raw 0 ['-10.0', '10.0'] | m1 4 ['-11.0', '19.0'] | m2 5 ['-10.0', '20.0'] | avg 12 ['-2.0', '27.0']
+masked_W1:own - masked_none | raw 6 ['-14.0', '24.0'] | m1 7 ['-7.0', '22.0'] | m2 7 ['-7.0', '21.0'] | avg 17 ['-4.0', '39.0']
+masked_W1:other - masked_none | raw 6 ['-14.0', '25.0'] | m1 3 ['-19.0', '24.0'] | m2 2 ['-20.0', '22.0'] | avg 5 ['-15.0', '27.0']
+masked_W2:own - masked_W2:other | raw 7 ['-6.0', '21.0'] | m1 7 ['-7.0', '21.0'] | m2 7 ['-7.0', '21.0'] | avg 10 ['-6.0', '26.0']
+masked_W2:own - masked_none | raw 13 ['-7.0', '32.0'] | m1 8 ['-8.0', '26.0'] | m2 7 ['-9.0', '24.0'] | avg 19 ['-1.0', '40.0']
+masked_W2:other - masked_none | raw 6 ['-15.0', '25.0'] | m1 1 ['-16.0', '18.0'] | m2 0 ['-17.0', '16.0'] | avg 9 ['-8.0', '28.0']
+--- position bias (mean centred score A..D | predicted letters | gt letters)
+r70/v S1 | 0.041 0.098 0.069 -0.208 | pred 338 393 418 400 | gt 383 374 380 412
+r70/v B1 | -0.136 0.151 0.113 -0.128 | pred 299 404 438 408 | gt 383 374 380 412
+r71/v S1 | -0.003 0.033 0.151 -0.182 | pred 72 66 101 75 | gt 76 73 86 79
+r71/v C0 | -0.229 0.137 0.207 -0.114 | pred 55 76 87 96 | gt 76 73 86 79
+r79/v B2048 | -0.159 0.17 0.173 -0.184 | pred 58 77 97 82 | gt 76 73 86 79
+r100/s1lvb qonly | 0.008 -0.025 0.821 -0.804 | pred 61 40 207 6 | gt 76 73 86 79
+r100/s1lvb full | 1.193 -0.76 -0.043 -0.39 | pred 174 24 72 44 | gt 76 73 86 79
+r100/s1lvb perhead | 0.724 0.067 0.077 -0.868 | pred 155 62 77 20 | gt 76 73 86 79
+r100/s1lvb b1 | 0.949 0.193 -0.129 -1.012 | pred 147 71 73 23 | gt 76 73 86 79
+r102/s1lvb full | 0.199 -0.584 0.552 -0.167 | pred 91 46 115 62 | gt 76 73 86 79
+r102/s1lvb b1 | 0.007 -0.317 0.484 -0.174 | pred 66 54 138 56 | gt 76 73 86 79
+r104/lvb_warm own | 1.92 -0.455 -1.487 0.022 | pred 176 51 18 69 | gt 76 73 86 79
+r107/lvb carved_none | 0.928 0.173 -0.112 -0.989 | pred 145 78 70 21 | gt 76 73 86 79
+r107/lvb own | -0.176 -0.022 0.26 -0.063 | pred 56 77 106 75 | gt 76 73 86 79
+r116/lvb carved_none | 0.935 0.179 -0.124 -0.991 | pred 148 74 71 21 | gt 76 73 86 79
+r123/lvb r0 | 0.936 0.166 -0.115 -0.987 | pred 145 74 73 22 | gt 76 73 86 79
+r123/lvb W2:own | 0.032 0.14 0.448 -0.62 | pred 86 81 106 41 | gt 76 73 86 79
+r123/lvb masked_none | 0.322 0.039 0.203 -0.564 | pred 123 83 85 23 | gt 76 73 86 79
+r118/eval/L_final_lvb.jsonl none | -0.121 -0.031 0.928 -0.777 | pred 39 33 236 6 | gt 76 73 86 79
+r118/eval/L_final_lvb.jsonl own | 0.105 -0.129 0.552 -0.529 | pred 86 38 154 36 | gt 76 73 86 79
+
+===== alt_corrections.out
+r123/lvb/*.jsonl       r0             avg 183 | raw 162 (same 202) m1 168 (same 223) m3 172 (same 216) m5 169 (same 224) | oracle-const 167 (same 233)
+r123/lvb/*.jsonl       W1:own         avg 164 | raw 160 (same 228) m1 155 (same 238) m3 162 (same 234) m5 151 (same 242) | oracle-const 160 (same 251)
+r123/lvb/*.jsonl       W1:other       avg 167 | raw 164 (same 223) m1 157 (same 247) m3 161 (same 234) m5 156 (same 245) | oracle-const 158 (same 251)
+r123/lvb/*.jsonl       W2:own         avg 167 | raw 168 (same 240) m1 165 (same 249) m3 170 (same 242) m5 162 (same 247) | oracle-const 161 (same 252)
+r123/lvb/*.jsonl       W2:other       avg 175 | raw 167 (same 217) m1 170 (same 243) m3 174 (same 245) m5 170 (same 247) | oracle-const 169 (same 249)
+r123/lvb/*.jsonl       masked_none    avg  89 | raw  88 (same 219) m1  91 (same 211) m3  92 (same 219) m5  89 (same 224) | oracle-const 96 (same 229)
+r123/lvb/*.jsonl       masked_W1:own  avg 106 | raw  94 (same 210) m1  98 (same 230) m3  94 (same 226) m5  99 (same 232) | oracle-const 99 (same 240)
+r123/lvb/*.jsonl       masked_W2:own  avg 108 | raw 101 (same 216) m1  99 (same 230) m3 103 (same 226) m5  99 (same 234) | oracle-const 100 (same 237)
+r118/eval/L_final_lvb. none           avg  64 | raw  86 (same 128) m1  72 (same 204) m3  73 (same 191) m5  72 (same 204) | oracle-const 71 (same 205)
+r118/eval/L_final_lvb. own            avg 122 | raw 112 (same 199) m1 107 (same 238) m3 113 (same 223) m5 111 (same 231) | oracle-const 107 (same 238)
+r118/eval/L_final_lvb. other          avg  81 | raw  80 (same 192) m1  73 (same 223) m3  76 (same 219) m5  74 (same 226) | oracle-const 73 (same 231)
+r119/eval/G_lvb.jsonl  none           avg  64 | raw  86 (same 128) m1  72 (same 204) m3  73 (same 191) m5  72 (same 204) | oracle-const 71 (same 205)
+r119/eval/G_lvb.jsonl  own            avg  94 | raw  93 (same 173) m1  82 (same 199) m3  81 (same 203) m5  82 (same 204) | oracle-const 82 (same 213)
+r119/eval/G_lvb.jsonl  other          avg  88 | raw  95 (same 185) m1  81 (same 212) m3  83 (same 206) m5  84 (same 212) | oracle-const 78 (same 221)
+r119/eval/G_lvb.jsonl  ev             avg  96 | raw  97 (same 172) m1  83 (same 202) m3  91 (same 199) m5  83 (same 206) | oracle-const 84 (same 211)
+r117/P1_lvb_part0.json P1:own         avg  82 | raw  77 (same 104) m1  74 (same 107) m3  79 (same 105) m5  70 (same 118) | oracle-const 67 (same 123)
+r117/P1_lvb_part0.json P1:other       avg  70 | raw  70 (same  89) m1  73 (same 116) m3  67 (same 107) m5  77 (same 113) | oracle-const 72 (same 130)
+r121/eval/Dft_lvb_part own            avg  96 | raw  93 (same 179) m1  94 (same 207) m3  97 (same 195) m5  93 (same 202) | oracle-const 96 (same 213)
+r121/eval/Dft_lvb_part other          avg  89 | raw  89 (same 166) m1  86 (same 211) m3  73 (same 194) m5  78 (same 213) | oracle-const 85 (same 212)
+r121/eval/Dft_lvb_part a              avg 113 | raw 116 (same 222) m1 110 (same 225) m3 119 (same 229) m5 112 (same 238) | oracle-const 119 (same 248)
+r121/eval/Dft_lvb_part b              avg 115 | raw 115 (same 214) m1 108 (same 226) m3 108 (same 220) m5 110 (same 229) | oracle-const 115 (same 238)
+raw mean err -1.0 mae 6.3
+m1 mean err -5.5 mae 7.5
+m3 mean err -3.4 mae 6.4
+m5 mean err -5.7 mae 7.9
+r0 position effect mean [ 0.91  0.24 -0.2  -0.94] sd across questions [0.64 0.49 0.59 0.54] | content effect sd (per option) 1.2 | share of questions where the top position effect exceeds the content margin (top1-top2 of order-avg): 0.369
+   right in each single order o0..o3: [162, 168, 161, 151]  order-avg: 183
+W2:own position effect mean [-0.05  0.16  0.41 -0.52] sd across questions [0.58 0.36 0.39 0.43] | content effect sd (per option) 1.23 | share of questions where the top position effect exceeds the content margin (top1-top2 of order-avg): 0.245
+   right in each single order o0..o3: [168, 161, 165, 152]  order-avg: 167
+masked_none position effect mean [ 0.32  0.08  0.12 -0.52] sd across questions [0.32 0.3  0.25 0.31] | content effect sd (per option) 0.62 | share of questions where the top position effect exceeds the content margin (top1-top2 of order-avg): 0.366
+   right in each single order o0..o3: [88, 90, 97, 80]  order-avg: 89
+
+===== widths.out
+raw n 192 median half-width 15.5
+m1 n 192 median half-width 14.8
+avg n 192 median half-width 15.0
+s4 n 192 median half-width 8.0
+m1s4 n 192 median half-width 9.6
+r123 full-system pairs raw 18 16.8
+r123 full-system pairs avg 18 12.5
+r123 full-system pairs s4 18 9.7
+sum-scoring minus single-order mean over 186 conditions: median +0.8, min -16.8, max +22.5
+SD of right count across the 4 single orders: median 6.2, 90th pct 9.5, max 11.4
+r123/lvb r0 orig 162 each 162/168/161/151 mean4 160.5 sum 183 m1 168 m1 each 168/169/159/168 m1 mean4 166.0
+r123/lvb W1:own orig 160 each 160/156/161/158 mean4 158.75 sum 164 m1 155 m1 each 155/158/170/165 m1 mean4 162.0
+r123/lvb W2:own orig 168 each 168/161/165/152 mean4 161.5 sum 167 m1 165 m1 each 165/158/170/152 m1 mean4 161.25
+r123/lvb masked_none orig 88 each 88/90/97/80 mean4 88.75 sum 89 m1 91 m1 each 91/94/98/89 m1 mean4 93.0
+r123/lvb_b r0 orig 157 each 157/165/163/153 mean4 159.5 sum 182 m1 167 m1 each 167/169/158/164 m1 mean4 164.5
+r123/lvb_b g0.2:W1:own orig 182 each 182/185/174/178 mean4 179.75 sum 184 m1 175 m1 each 175/189/178/173 m1 mean4 178.75
+r118/eval/L_final_lvb.jsonl none orig 86 each 86/72/70/87 mean4 78.75 sum 64 m1 72 m1 each 72/68/84/79 m1 mean4 75.75
+r118/eval/L_final_lvb.jsonl own orig 112 each 112/103/121/113 mean4 112.25 sum 122 m1 107 m1 each 107/111/129/112 m1 mean4 114.75
+r118/eval/L_final_lvb.jsonl other orig 80 each 80/84/95/78 mean4 84.25 sum 81 m1 73 m1 each 73/83/100/82 m1 mean4 84.5
+
+===== noise.out (job-to-job variation, interval widths)
+## 2B detail store, segment budget carved, no section read: same weights, 8 jobs
+   r104 carved_none             right 158 / 314
+   r106 carved_none             right 158 / 314
+   r107 carved_none             right 158 / 314
+   r111 carved_none             right 156 / 314
+   r113 carved_none             right 155 / 314
+   r116 carved_none             right 156 / 314
+   r123 r0@o0                   right 162 / 314
+   r123b r0@o0                  right 157 / 314
+   pairs 28 | questions whose chosen letter differs: min 2 median 10 max 17 | |right diff|: median 2 max 7 | max letter-score diff 1.12
+## 2B detail store, no carve (B1-like): same weights, 6 jobs
+   r100 b1                      right 162 / 314
+   r103 b1                      right 160 / 314
+   r104 base                    right 158 / 314
+   r106 base                    right 156 / 314
+   r107 base                    right 158 / 314
+   r111 base                    right 153 / 314
+   pairs 15 | questions whose chosen letter differs: min 5 median 11 max 19 | |right diff|: median 4 max 9 | max letter-score diff 1.25
+## 2B full KV: 2 jobs
+   r100 full                    right 139 / 314
+   r103 full                    right 137 / 314
+   pairs 1 | questions whose chosen letter differs: min 7 median 7 max 7 | |right diff|: median 2 max 2 | max letter-score diff 0.75
+## 2B question only at stream-end position: 6 jobs
+   r100 qonly                   right 87 / 314
+   r104                         right 90 / 314
+   r106                         right 88 / 314
+   r107                         right 87 / 314
+   r111                         right 91 / 314
+   r116                         right 90 / 314
+   pairs 15 | questions whose chosen letter differs: min 4 median 8 max 13 | |right diff|: median 2 max 4 | max letter-score diff 0.38
+## ovo-118 evidence segment read: same checkpoint in 2 jobs + retrain with same seed
+   r118 L own                   right 112 / 314
+   r118 L rep own               right 115 / 314
+   r122 L_100 own (retrained, same seed) right 116 / 314
+   pairs 3 | questions whose chosen letter differs: min 7 median 10 max 11 | |right diff|: median 3 max 4 | max letter-score diff 0.50
+## 9B bases (r84-r89: B1 base; r68/r71 C0 and r79 B8192: per-head 8-layer average)
+   r84 C0                       right 199 / 314
+   r85 C0                       right 201 / 314
+   r86 c0                       right 199 / 314
+   r88 base                     right 196 / 314
+   r89 base                     right 197 / 314
+   r71 C0                       right 190 / 314
+   r68 C0                       right 192 / 314
+   r79 B8192                    right 190 / 314
+   pairs 28 | questions whose chosen letter differs: min 7 median 28 max 40 | |right diff|: median 5 max 11 | max letter-score diff 3.37
+half-width of 95% CI of paired differences (questions, 314-q set): all pairs n=668 median 14.5 (10-90%: 6.4-23.0) | own-other pairs 2B n=72 median 10.0 | segments+detail minus detail alone n=24 median 18.5
+same for 4-order ensemble scoring: n=192 median 15.0
+
+===== subset_bias.out (20 videos vs the other 83, 9B full-set runs)
+qsel38_full.json dict ['videos', 'q']
+   videos ['2sriHX3PbXw', 'FaV0tIaWWEg', 'k2FIFQIYBvA', 'rp4NKWb7dXk', 'Za2Z_JRxCuk', 'JPPMz8fEml0', 'jp2M1hIEtsk', '1FsiZgGZU70', 'hjoDzK0siaM', 'Z86xysw5Ncc', '9-gOCOu_KGU', 'NzCO0G8AGLU', 'JTa_Ue2MSwc', 'sk00epALZps', 'hROKtPqktO8', 'TJR1oYDDTwg', 'SRq0weUKskM', 'xi6r3hZe5Tg', 'o-gLbgpzCc8', 'cXDT44zT8JY',
+   q {'26': {'grp': 'right', 'kind': 'none', 'task': 'key information retrieval'}, '28': {'grp': 'D2', 'kind': 'none', 'task': 'reasoning'}, '35': {'grp': 'noise', 'kind': 'none', 'task': 'event understanding'}, '36': {'grp': 'lost', 'kind': 'none', 'task': 'event understanding'}, '37': {'grp': 'D2', 'ki
+qsel40_full.json dict ['videos', 'q']
+   videos ['q01CUy_gwdU', 'vaL_vSdZKZo', 'EwskdNETNx8', 'W-BnDvXXfOs', 'LLSJrEgOOtw', 'Cm73ma6Ibcs', '20lTg3yUrO4', '81SbCR6p3Z0', 'S8vPx-u9p_A', '2LH3JCGkEBU', 'tKIFQI9cH2c', 'RjDrZkBwzho', 'lDlA7cfNk8A', 'CgvJqGxzRfE', 'VTCDQYYKA9o', 'HfEVEGf1A8Q']
+   q {'55': {'grp': 'right', 'kind': 'none', 'task': 'key information retrieval'}, '56': {'grp': 'right', 'kind': 'none', 'task': 'event understanding'}, '61': {'grp': 'right', 'kind': 'order_sequence', 'task': 'summarization'}, '62': {'grp': 'right', 'kind': 'none', 'task': 'event understanding'}, '63':
+r70/v n 1549 in 20 videos 314 rest 1235 | median nC (video length in chunks) sel 2570 rest 4435
+   S1 acc on 20 videos 0.592 (186/314) | other 83 videos 0.530 (655/1235) | all 0.543
+   B0 acc on 20 videos 0.599 (188/314) | other 83 videos 0.535 (661/1235) | all 0.548
+   B1 acc on 20 videos 0.618 (194/314) | other 83 videos 0.551 (680/1235) | all 0.564
+   B2 acc on 20 videos 0.615 (193/314) | other 83 videos 0.535 (661/1235) | all 0.551
+   B1-S1: on 20 videos +8 (2.5 pp), rest +25 (2.0 pp)
+   task mix (share in 20 videos / share in rest): {'entity recognition': (0.4, 0.35), 'event understanding': (0.38, 0.33), 'key information retrieval': (0.07, 0.14), 'reasoning': (0.1, 0.09), 'summarization': (0.02, 0.04), 'temporal grounding': (0.03, 0.04)}
+r66/v n 1549 in 20 videos 314 rest 1235 | median nC (video length in chunks) sel 2570 rest 4435
+   S1 acc on 20 videos 0.586 (184/314) | other 83 videos 0.530 (654/1235) | all 0.541
+   S3 acc on 20 videos 0.611 (192/314) | other 83 videos 0.537 (663/1235) | all 0.552
+
+===== show2.out (selected rows: raw / m1 / single-order mean / 4-order sum)
+cond: raw/m1/s4mean/ens4
+## r86/v
+    c0 199/194/-/-; c1 190/185/-/-; c2 192/188/-/-; c3 192/186/-/-; c4 188/187/-/-; c5 192/186/-/-
+     c1 - c0 | raw -9[-21,+3] | m1 -9[-22,+3] | s4 - | ens4 -
+     c4 - c0 | raw -11[-23,+1] | m1 -7[-19,+5] | s4 - | ens4 -
+     c5 - c0 | raw -7[-19,+5] | m1 -8[-21,+3] | s4 - | ens4 -
+## r88/v
+    base 196/192/-/-; A 189/180/-/-; B 184/179/-/-; F 199/198/-/-
+     A - base | raw -7[-18,+3] | m1 -12[-24,+0] | s4 - | ens4 -
+     B - base | raw -12[-25,+0] | m1 -13[-27,+1] | s4 - | ens4 -
+     F - base | raw +3[-3,+9] | m1 +6[+0,+12] | s4 - | ens4 -
+## r89/v
+    base 197/195/-/-; 1024_none 199/198/-/-; 1024_all 184/179/-/-; 1024_other 182/179/-/-
+     1024_all - base | raw -13[-28,+1] | m1 -16[-30,-2] | s4 - | ens4 -
+     1024_all - 1024_none | raw -15[-26,-4] | m1 -19[-31,-7] | s4 - | ens4 -
+     1024_all - 1024_other | raw +2[-8,+12] | m1 +0[-12,+11] | s4 - | ens4 -
+## r90/lvb_m8/v
+    none 195/193/-/-; own 193/197/-/-; other 194/190/-/-; untrained 180/180/-/-
+     own - none | raw -2[-12,+7] | m1 +4[-6,+14] | s4 - | ens4 -
+     other - none | raw -1[-13,+11] | m1 -3[-12,+7] | s4 - | ens4 -
+     untrained - none | raw -15[-28,-2] | m1 -13[-25,-1] | s4 - | ens4 -
+     own - other | raw -1[-12,+10] | m1 +7[-3,+17] | s4 - | ens4 -
+## r91/lvb/v
+    A_none 197/193/-/-; A_side_untrained_own 183/179/-/-; A_side_untrained_other 182/182/-/-; A_side_trained_own 199/196/-/-; A_side_trained_other 193/192/-/-; B_none 199/197/-/-; B_iso_untrained_own 178/178/-/-; B_iso_untrained_other 177/175/-/-; B_iso_trained_own 194/190/-/-; B_iso_trained_other 193/189/-/-
+     A_side_trained_own - A_none | raw +2[-8,+11] | m1 +3[-8,+14] | s4 - | ens4 -
+     A_side_untrained_own - A_side_untrained_other | raw +1[-10,+12] | m1 -3[-15,+8] | s4 - | ens4 -
+     A_side_trained_own - A_side_trained_other | raw +6[+0,+12] | m1 +4[-3,+10] | s4 - | ens4 -
+## r93/v
+    none 194/191/-/-; r1 192/195/-/-; r5 189/197/-/-
+     r1 - none | raw -2[-10,+6] | m1 +4[-6,+15] | s4 - | ens4 -
+     r5 - none | raw -5[-14,+4] | m1 +6[-5,+17] | s4 - | ens4 -
+## r97/lvb
+    qonly 94/90/-/-; refeed_old_own 137/134/-/-; kvonly_old_own 110/118/-/-; kvonly_new_own 134/133/-/-; kvonly_new_oth 90/85/-/-
+     kvonly_new_own - qonly | raw +40[+21,+60] | m1 +43[+23,+62] | s4 - | ens4 -
+     kvonly_new_own - kvonly_new_oth | raw +44[+27,+61] | m1 +48[+30,+66] | s4 - | ens4 -
+## r98/v
+    none 199/194/-/-; N_all 184/186/-/-; NX_all 177/187/-/-; O_all 188/182/-/-; mask_qonly_streampos 96/90/-/-; mask_L2_N 132/132/-/-; mask_L3_N 97/106/-/-; mask_L4_N 99/102/-/-
+     N_all - none | raw -15[-30,+1] | m1 -8[-24,+8] | s4 - | ens4 -
+## r99/lvb314
+    none 199/195/-/-; N_all 192/193/-/-; NX_all 194/193/-/-; O_all 183/184/-/-
+     N_all - none | raw -7[-17,+4] | m1 -2[-12,+9] | s4 - | ens4 -
+## r85/lvb/v
+    C0 201/197/-/-; distill_ev 202/200/-/-; distill_ctrl 193/196/-/-; distill_oth 188/188/-/-; distill_own2 206/200/-/-; distill_evonly 135/134/-/-; qonly 94/90/-/-
+     distill_ev - C0 | raw +1[-8,+11] | m1 +3[-8,+15] | s4 - | ens4 -
+     distill_own2 - distill_oth | raw +18[+7,+29] | m1 +12[+4,+20] | s4 - | ens4 -
+     distill_ev - distill_ctrl | raw +9[+0,+19] | m1 +4[-5,+13] | s4 - | ens4 -
+## r113/lvb
+    carved_none 155/165/-/-; own 166/164/-/-; other 164/170/-/-; own_or 134/144/-/-; other_or 128/138/-/-; mean 162/158/-/-; c3own_0.005 160/167/-/-; c3oth_0.005 158/162/-/-; masked_none 90/90/-/-; masked_evown 113/101/-/-; masked_evoth 104/101/-/-
+     own - carved_none | raw +11[-16,+39] | m1 -1[-17,+16] | s4 - | ens4 -
+     own_or - carved_none | raw -21[-37,-4] | m1 -21[-36,-5] | s4 - | ens4 -
+     c3own_0.005 - carved_none | raw +5[-21,+30] | m1 +2[-15,+19] | s4 - | ens4 -
+     own - other | raw +2[-5,+9] | m1 -6[-15,+4] | s4 - | ens4 -
+     own_or - other_or | raw +6[-1,+13] | m1 +6[-3,+15] | s4 - | ens4 -
+     c3own_0.005 - c3oth_0.005 | raw +2[-9,+12] | m1 +5[-8,+18] | s4 - | ens4 -
+     masked_evown - masked_evoth | raw +9[-5,+23] | m1 +0[-13,+13] | s4 - | ens4 -
+     masked_evown - masked_none | raw +23[+0,+46] | m1 +11[-6,+27] | s4 - | ens4 -
+## r117/P1_lvb_part0.jsonl
+    none 84/68/78.75/69; P1:own 77/74/81.75/82; P1:other 70/73/76.75/70
+     P1:own - none | raw -7[-36,+21] | m1 +6[-14,+28] | s4 +3[-4,+10] | ens4 +13[-7,+33]
+     P1:own - P1:other | raw +7[-5,+20] | m1 +1[-18,+19] | s4 +5[+1,+10] | ens4 +12[-1,+25]
+## r118/eval/step0_lvb.jsonl
+    none 84/68/78.75/69; own 77/74/81.75/82; other 70/73/76.75/70
+     own - none | raw -7[-36,+21] | m1 +6[-14,+28] | s4 +3[-4,+10] | ens4 +13[-7,+33]
+     own - other | raw +7[-5,+20] | m1 +1[-18,+19] | s4 +5[+1,+10] | ens4 +12[-1,+25]
+## r118/eval/L_final_lvb.jsonl
+    none 86/72/78.75/64; own 112/107/112.25/122; other 80/73/84.25/81
+     own - none | raw +26[+6,+45] | m1 +35[+17,+53] | s4 +34[+22,+46] | ens4 +58[+36,+80]
+     other - none | raw -6[-23,+9] | m1 +1[-15,+16] | s4 +6[-4,+14] | ens4 +17[+5,+28]
+     own - other | raw +32[+18,+47] | m1 +34[+18,+51] | s4 +28[+18,+38] | ens4 +41[+23,+60]
+## r118/eval/L_final_rep_lvb.jsonl
+    none 86/70/79.5/63; own 115/112/113.25/120; other 81/73/82.75/81
+     own - none | raw +29[+9,+49] | m1 +42[+28,+57] | s4 +34[+22,+46] | ens4 +57[+35,+79]
+     own - other | raw +34[+20,+48] | m1 +39[+22,+55] | s4 +30[+20,+41] | ens4 +39[+22,+57]
+## r118/eval/PL_final_lvb.jsonl
+    none 86/72/78.75/64; own 93/87/92.5/93; other 79/66/77.25/72
+     own - none | raw +7[-4,+18] | m1 +15[+1,+29] | s4 +14[+8,+21] | ens4 +29[+14,+43]
+     own - other | raw +14[+4,+23] | m1 +21[+5,+36] | s4 +15[+9,+22] | ens4 +21[+8,+34]
+## r122/eval/L_25_lvb.jsonl
+    own 115/102/114.75/112; other 82/77/82.5/81
+     own - other | raw +33[+17,+50] | m1 +25[+8,+43] | s4 +32[+21,+43] | ens4 +31[+13,+49]
+## r122/eval/L_50_lvb.jsonl
+    own 118/102/116.5/112; other 80/76/85.5/83
+     own - other | raw +38[+23,+54] | m1 +26[+10,+43] | s4 +31[+21,+41] | ens4 +29[+12,+45]
+## r122/eval/L_100_lvb.jsonl
+    none 86/72/78.75/64; own 116/107/113.0/119; other 82/75/85.0/82
+     own - none | raw +30[+9,+50] | m1 +35[+18,+52] | s4 +34[+22,+46] | ens4 +55[+32,+78]
+     own - other | raw +34[+20,+49] | m1 +32[+16,+48] | s4 +28[+19,+38] | ens4 +37[+19,+57]
+## r122/eval/PC_25_lvb.jsonl
+    own 94/86/89.0/87; other 78/77/80.5/74
+     own - other | raw +16[-1,+35] | m1 +9[-6,+25] | s4 +8[+0,+17] | ens4 +13[+4,+22]
+## r122/eval/PC_100_lvb.jsonl
+    own 96/91/97.25/99; other 74/66/80.0/75
+     own - other | raw +22[+3,+41] | m1 +25[+10,+39] | s4 +17[+7,+26] | ens4 +24[+9,+39]
+## r119/eval/N0_lvb.jsonl
+    none 86/70/79.5/63; own 90/93/86.5/101; other 89/78/83.0/88; swap 96/87/86.5/93; ev 115/112/113.25/120
+     own - none | raw +4[-6,+14] | m1 +23[+8,+38] | s4 +7[-3,+18] | ens4 +38[+16,+63]
+     ev - none | raw +29[+9,+49] | m1 +42[+28,+57] | s4 +34[+22,+46] | ens4 +57[+35,+79]
+     own - other | raw +1[-8,+9] | m1 +15[+3,+27] | s4 +4[-3,+10] | ens4 +13[-2,+30]
+## r119/eval/G_lvb.jsonl
+    none 86/72/78.75/64; own 93/82/92.25/94; other 95/81/90.25/88; swap 95/81/91.75/94; ev 97/83/96.75/96
+     own - none | raw +7[-7,+22] | m1 +10[-1,+21] | s4 +14[+8,+20] | ens4 +30[+16,+44]
+     ev - none | raw +11[-4,+27] | m1 +11[-3,+24] | s4 +18[+11,+25] | ens4 +32[+19,+45]
+     own - other | raw -2[-9,+5] | m1 +1[-7,+10] | s4 +2[-2,+6] | ens4 +6[-1,+14]
+## r120/eval/W60_lvb.jsonl
+    q 84/68/78.75/69; a 110/103/107.5/115; e 105/107/105.75/111; f 97/103/100.0/104; f2 94/99/99.0/104; g 101/97/101.0/104; h60 81/78/82.75/78; h30 83/77/81.75/80; c 96/99/99.75/106
+## r121/eval/Dft_lvb_part*.jsonl
+    none 84/68/79.25/67; own 93/94/90.0/96; other 89/86/85.25/89; swap 92/89/87.0/89; a 116/110/115.75/113; aoth 83/70/83.5/79; b 115/108/111.0/115; d 97/97/100.0/105
+     own - none | raw +9[-9,+26] | m1 +26[+11,+41] | s4 +11[+0,+21] | ens4 +29[+9,+51]
+     a - none | raw +32[+7,+57] | m1 +42[+26,+57] | s4 +36[+22,+52] | ens4 +46[+23,+69]
+     own - other | raw +4[-6,+14] | m1 +8[-8,+25] | s4 +5[-1,+11] | ens4 +7[-7,+23]
+9B 288 max |position mean| per condition: median 0.27, 90th pct 0.48, max 0.59
+9B full LVBench 6 max |position mean| per condition: median 0.19, 90th pct 0.21, max 0.21
+2B 282 max |position mean| per condition: median 0.65, 90th pct 0.99, max 2.79
+0.8B 7 max |position mean| per condition: median 0.58, 90th pct 0.68, max 0.72
+[(0.524, 'r96/v', 'L3p_own'), (0.524, 'r98/v', 'mask_L2_OX'), (0.541, 'r96/v', 'L3p_oth'), (0.593, 'r97/lvb', 'kvonly_fresh_own')]
+9B detail-store-only readings 16 max 0.23
