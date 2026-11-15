@@ -13,6 +13,9 @@ if args.smoke and 'smoke' not in args.outdir:
 sys.argv = [sys.argv[0]]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from m100lib import *
+
+if os.environ.get('MEMC_DEVMAP') == 'balanced':
+    from m115multi import stream100
 OD = Path(B) / args.outdir
 OD.mkdir(parents=True, exist_ok=True)
 SCRIPT_MD5 = hashlib.md5(Path(__file__).read_bytes()).hexdigest()
@@ -37,9 +40,11 @@ def one(v):
     qs = qof(v)[:args.smoke] if args.smoke else qof(v); SID = {i: suffix(QALL[i], post_q) for i in qs}; LG = {i: {} for i in qs}
     with torch.no_grad():
         NF = None
+        full_cache_devices = []
         info = {}
         if 'full' in reads:
             t1 = time.time(); cf = full_encode(S, VCc); tim['full'] = round(time.time() - t1, 1); NF = cf.layers[FULL[0]].keys.shape[2]
+            full_cache_devices = [str(cf.layers[layer].keys.device) for layer in FULL]
             for i in qs: LG[i]['full'] = rd(cf, mp, SID[i])
             del cf; torch.cuda.empty_cache()
         for nm, fl in CONF.items():
@@ -53,6 +58,7 @@ def one(v):
     vrow = dict(kind='video', video=v, nC=nC, full_tokens=NF, sec=tim, info=info, gb_peak=round(torch.cuda.max_memory_allocated() / 1e9, 1), gpu=torch.cuda.get_device_name(0), smoke=args.smoke)
     vrow.update(
         model=os.environ.get('MEMC_MODEL'), FULL=FULL, CONF=CONF, script_md5=SCRIPT_MD5,
+        full_cache_devices=full_cache_devices,
         gb_peak_per_device={
             str(device): round(torch.cuda.max_memory_allocated(device) / 1e9, 2)
             for device in range(torch.cuda.device_count())
