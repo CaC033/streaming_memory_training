@@ -16,6 +16,8 @@ from m100lib import *
 
 if os.environ.get('MEMC_DEVMAP') == 'balanced':
     from m115multi import stream100
+if os.environ.get('T001_SLICE_ANSWER_CACHE') == '1':
+    from m115answer import qpass
 OD = Path(B) / args.outdir
 OD.mkdir(parents=True, exist_ok=True)
 SCRIPT_MD5 = hashlib.md5(Path(__file__).read_bytes()).hexdigest()
@@ -59,6 +61,7 @@ def one(v):
     vrow.update(
         model=os.environ.get('MEMC_MODEL'), FULL=FULL, CONF=CONF, script_md5=SCRIPT_MD5,
         full_cache_devices=full_cache_devices,
+        slice_answer_cache=os.environ.get('T001_SLICE_ANSWER_CACHE') == '1',
         gb_peak_per_device={
             str(device): round(torch.cuda.max_memory_allocated(device) / 1e9, 2)
             for device in range(torch.cuda.device_count())
