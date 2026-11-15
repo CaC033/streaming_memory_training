@@ -6,14 +6,11 @@ and query scoring to the device that holds each layer's cache.
 
 import torch
 
-from m100lib import CAP, DEV, FACL, FULL, NL, NKVH, WN, att_, fwd, lm, queries
+from m100lib import CAP, DEV, FACL, FULL, NL, NKVH, WN, att_, fwd, lm
 from memc3 import _rope
 
 
 def layer_queries(hidden, layer, positions, device):
-    if device == positions.device:
-        return queries(hidden, layer, positions, n=128)
-
     attention = lm.layers[layer].self_attn
     layer_hidden = hidden[layer]
     selected = torch.randperm(len(layer_hidden), device=DEV)[:128]
