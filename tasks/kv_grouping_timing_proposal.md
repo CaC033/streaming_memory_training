@@ -79,7 +79,7 @@ python scripts/perhead_eval.py --modes B1 --smoke 2 --audit-retention-every 64 -
 
 Use fresh output directories for these runs. Compare all question rows exactly and check that the audit produced at least one positive-capacity eviction sample. If the shortest video yields no samples, select a longer video for both runs with `--videos=<id>`. Only after equivalence should a pilot measure rescue frequency and representative/evidence overlap. Hold each question's archived evidence interval out of ranking and use it only for analysis after the stream.
 
-## Google Cloud smoke result (ovo-130)
+## Google Cloud smoke result
 
 On an A100 40 GB in `us-central1-b`, Qwen3.5-2B processed the same first 32 seconds of LVBench video `iA_69g87Ilw` twice, with and without the observer. The full-video attempt was stopped when the reference run's visual extraction proved too slow for a smoke. The prefix smoke used 2,048 entries per full-attention layer on average and a 256-entry recent window to reach eviction in a short stream. The two smoke questions were used only to check numerical equivalence.
 
