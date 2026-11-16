@@ -78,3 +78,13 @@ python scripts/perhead_eval.py --modes B1 --smoke 2 --audit-retention-every 64 -
 ```
 
 Use fresh output directories for these runs. Compare all question rows exactly and check that the audit produced at least one positive-capacity eviction sample. If the shortest video yields no samples, select a longer video for both runs with `--videos=<id>`. Only after equivalence should a pilot measure rescue frequency and representative/evidence overlap. Hold each question's archived evidence interval out of ranking and use it only for analysis after the stream.
+
+## Google Cloud smoke result (ovo-130)
+
+On an A100 40 GB in `us-central1-b`, Qwen3.5-2B processed the same first 32 seconds of LVBench video `iA_69g87Ilw` twice, with and without the observer. The full-video attempt was stopped when the reference run's visual extraction proved too slow for a smoke. The prefix smoke used 2,048 entries per full-attention layer on average and a 256-entry recent window to reach eviction in a short stream. The two smoke questions were used only to check numerical equivalence.
+
+- All four unrounded score vectors (two B1 and two shared-store reference vectors) matched bit for bit. The saved question rows, retained-entry counts and budget statistics also matched. Both runs peaked at 4.6 GB. They took 141.1 s and 142.3 s respectively after input prep. The CPU/GPU environment used torch 2.9.0 with CUDA 12.8, Transformers 5.5.4 and FlashAttention 2.8.3.
+- The first head of layer 3 saw one eligible eviction, with 3,620 candidates for 3,584 slots. No pairs met the 0.90 threshold across its adjacent chunks.
+- A separate branch-coverage smoke on the same prefix, with a 1,024-entry budget and 0.70 threshold, exercised real pairs in all 18 audited evictions. Across the sampled evictions there were 541 matched pair occurrences. Pooling rescued 11 pairs with similarity matching and 13 with the matched random control, where both entries in each rescued pair would have been dropped by individual ranking. These are counts from a single prefix at a reduced budget. They do not measure LVBench accuracy or establish a benefit from similarity or earlier grouping.
+
+Raw per-video outputs, unrounded score hashes, run scripts, logs and summary JSONs are saved under `experiments/ovo_bench/results/smoke_grouping_gcp/`. The CPU and GPU checks establish observer equivalence for this smoke case. The timing comparison and full-video diagnostic remain separate experiments.
