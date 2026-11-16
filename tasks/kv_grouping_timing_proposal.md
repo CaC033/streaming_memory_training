@@ -49,3 +49,15 @@ WARN similarity 0.17  ledger ovo-115 (benchmark comparison): T001: full KV vs bo
 ```
 
 The related direction blocks still matter even though the checker matches direction labels literally. Review the proposed fixed-trace diagnostic and timing comparison with the project humans before claiming an experiment ID or submitting jobs.
+
+## CPU smoke result
+
+Run `python3 scripts/smoke/kv_grouping_timing_trace.py`. The synthetic trace checks one layer and head with exact key identities and fixed capacity.
+
+| Trace | Result |
+|---|---|
+| Two adjacent copies score 0.03 each against two 0.05 entries | Token ranking drops both copies. Pooled scoring keeps one representative at 0.06. A control with the same pair size and temporal distance paired to unrelated content keeps neither original copy. |
+| Pressure keeps two copies while the exit schedule has already grouped them | With the same scores for the next chunk, the schedules keep the same entries once pressure triggers grouping. |
+| A later query scores a new candidate while the old cache differs | The candidate receives 0.25 under pressure and about 0.333 after earlier replacement. It displaces the repeated object in the early arm. Exact-duplicate count weighting restores the pressure arm's decision in this trace. |
+
+The first model diagnostic should calculate ordinary top-k and pooled top-k on the **same** sampled attention weights at selected eviction points, without feeding a changed cache back into the model. Record how many groups cross the cutoff and how many overlap annotated evidence. Then compare the actual timing arms in paired streams. This distinguishes score fragmentation from changes to later attention caused by earlier replacement. The CPU trace establishes that both effects can occur and supplies no estimate of their frequency on LVBench.
