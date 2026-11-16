@@ -38,13 +38,45 @@ The earlier run (ovo-125 B2) trained on 11,568 segments from 150 streams, about 
   308 of these videos also have excerpts in already-encoded streams. Only the missing streams are encoded. The videos are not on Drive.
   `fetch_videos.py` downloads them from the public Hugging Face dataset `Mutonix/Vript`.
 
-## Setup
+## Setup: what to download from where
 
-1. Models from Hugging Face: `Qwen/Qwen3.5-2B` and `tencent/WeMM-Embedding-2B` (`trust_remote_code=True`).
-2. Packages: `T002_code/requirements.txt`. Use the same versions where possible: torch 2.10 (cu128), transformers 5.5.4, flash-attn 2.8.3,
-   flash-linear-attention 0.5.2, triton 3.6.0, qwen-vl-utils 0.0.14, decord 0.6.0.
-3. Data root: copy the Drive folder so that `$T002_DATA/streams.json` and `$T002_DATA/tiles/*.npz` exist.
-4. Set `QWEN_PATH`, `WEMM_PATH`, `T002_DATA` and `T002_OUT`.
+There are three sources:
+
+| what | from | size |
+|---|---|---|
+| 172 existing WeMM segment files + `streams.json` | Google Drive, folder `streaming_memory_T002_vript_stage1/` (link: ____, shared by the user) | 160 MB |
+| 485 Vript source videos | Hugging Face dataset https://huggingface.co/datasets/Mutonix/Vript (public), fetched by `fetch_videos.py` | 106.8 GB |
+| two models | Hugging Face https://huggingface.co/Qwen/Qwen3.5-2B and https://huggingface.co/tencent/WeMM-Embedding-2B | about 10 GB |
+
+```
+# 0. code
+git clone https://github.com/RenaGao/streaming_memory_training.git && cd streaming_memory_training/tasks/T002_code
+pip install -r requirements.txt          # same versions where possible: torch 2.10 (cu128), transformers 5.5.4, flash-attn 2.8.3,
+                                         # flash-linear-attention 0.5.2, triton 3.6.0, qwen-vl-utils 0.0.14, decord 0.6.0
+
+# 1. paths (choose your own)
+export T002_DATA=/path/t002_data T002_OUT=/path/t002_out QWEN_PATH=/path/models/Qwen3.5-2B WEMM_PATH=/path/models/WeMM-Embedding-2B
+
+# 2. models
+hf download Qwen/Qwen3.5-2B --local-dir $QWEN_PATH
+hf download tencent/WeMM-Embedding-2B --local-dir $WEMM_PATH
+
+# 3. Drive data: download the folder (browser zip, rclone or gdown), then put it in this layout.
+#    Drive features/tiles/*.npz  ->  $T002_DATA/tiles/*.npz
+#    Drive data/streams.json     ->  $T002_DATA/streams.json
+#    e.g. with rclone (remote "gd" pointing at the shared folder):
+#    rclone copy gd:streaming_memory_T002_vript_stage1/features/tiles $T002_DATA/tiles
+#    rclone copyto gd:streaming_memory_T002_vript_stage1/data/streams.json $T002_DATA/streams.json
+ls $T002_DATA/tiles | wc -l               # must print 172
+md5sum $T002_DATA/streams.json            # must print f66a7ae73a22d81abbdfc3041fa3e943
+
+# 4. Vript videos from Hugging Face. Only the 485 listed in videos_needed.json are fetched, by HTTP range reads from the
+#    dataset's zip files, not the whole dataset. Set HF_TOKEN only if HF asks for login.
+python fetch_videos.py --dry_run          # prints 485 videos / 396 zips / 106.8 GB and checks the first zip; downloads nothing
+for p in 0 1 2 3 4 5; do python fetch_videos.py --part $p --nparts 6 & done; wait      # -> $T002_DATA/raw/<video>.mp4
+```
+
+After step 4, run the steps below from step 1 (transcode). Step 0 in the table below is the download just done.
 
 ## Steps
 
