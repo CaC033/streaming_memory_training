@@ -18,7 +18,7 @@ def parse_args():
     parser.add_argument("--recent", type=int, default=1024)
     parser.add_argument("--threshold", type=float, default=0.70)
     parser.add_argument("--smoke", action="store_true")
-    parser.add_argument("--linear-vision-projection", action="store_true")
+    parser.add_argument("--channels-last-vision-projection", action="store_true")
     args = parser.parse_args()
     if not (0 < args.recent < args.budget and -1 <= args.threshold <= 1):
         parser.error("Require 0 < recent < budget and threshold in [-1, 1]")
@@ -52,20 +52,13 @@ def main():
     from streammem.stores import stream_layers
     from streammem.video import Vid, build_inp, load_questions, qprefix
 
-    if args.linear_vision_projection:
+    if args.channels_last_vision_projection:
         projection = model.model.visual.patch_embed.proj
-        assert projection.kernel_size == projection.stride
-        assert projection.padding == (0, 0, 0) and projection.dilation == (1, 1, 1)
-        assert projection.groups == 1
-        weight = projection.weight.flatten(1)
 
-        def project_patches(patches):
-            if tuple(patches.shape[2:]) != projection.kernel_size:
-                raise ValueError("Linear projection requires exactly one non-overlapping patch per sample")
-            output = torch.nn.functional.linear(patches.flatten(1), weight, projection.bias)
-            return output[:, :, None, None, None]
+        def format_patches(_projection, inputs):
+            return (inputs[0].contiguous(memory_format=torch.channels_last_3d),)
 
-        projection.forward = project_patches
+        projection.register_forward_pre_hook(format_patches)
     reading.install()
     q_all = load_questions(args.qfile or paths.LVB_QFILE)
     seeds = json.loads(Path(paths.SEED_INDEX).read_text())
@@ -75,7 +68,7 @@ def main():
     reading_names = ("baseline", "similarity", "random")
     settings = dict(model=paths.MODEL, threshold=args.threshold, budget=args.budget,
                     recent=args.recent, smoke=args.smoke,
-                    vision_projection="linear" if args.linear_vision_projection else "conv3d")
+                    vision_projection="conv3d_channels_last" if args.channels_last_vision_projection else "conv3d")
 
     for video in args.videos:
         dest = args.outdir / (video + ".jsonl")
