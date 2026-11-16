@@ -52,7 +52,7 @@ The related direction blocks still matter even though the checker matches direct
 
 ## CPU smoke result
 
-Run `python3 scripts/smoke/kv_grouping_timing_trace.py`. The synthetic trace checks one layer and head with exact key identities and fixed capacity.
+Run `python3 -m scripts.smoke.kv_grouping_timing_trace`. The synthetic trace checks one layer and head with exact key identities and fixed capacity.
 
 | Trace | Result |
 |---|---|
@@ -61,3 +61,20 @@ Run `python3 scripts/smoke/kv_grouping_timing_trace.py`. The synthetic trace che
 | A later query scores a new candidate while the old cache differs | The candidate receives 0.25 under pressure and about 0.333 after earlier replacement. It displaces the repeated object in the early arm. Exact-duplicate count weighting restores the pressure arm's decision in this trace. |
 
 The first model diagnostic should calculate ordinary top-k and pooled top-k on the **same** sampled attention weights at selected eviction points, without feeding a changed cache back into the model. Record how many groups cross the cutoff and how many overlap annotated evidence. Then compare the actual timing arms in paired streams. This distinguishes score fragmentation from changes to later attention caused by earlier replacement. The CPU trace establishes that both effects can occur and supplies no estimate of their frequency on LVBench.
+
+## Qwen2B shadow diagnostic
+
+The diagnostic observes the packaged per-head B1 stream with twice the old capacity in the first three full-attention layers and zero old capacity in the last three. This is a self-paired diagnostic. Its capacity schedule and query RNG call pattern differ from the archived T001 implementation.
+
+At the first eligible eviction and every 64th eligible eviction thereafter by default, compare the same candidates and later-use scores in the first full-attention layer and KV head zero. Match visual entries in the latest old chunk and the immediately preceding chunk by mutual nearest-neighbor cosine on their cached keys. These keys include RoPE. Use a 0.90 threshold for the first pass. Compare to random pairings that preserve the number of pairs, one-to-one matching, and chunk distance. Log pair count, pair overlap in the random control, how many pairs lost both members under normal ranking but survive pooled ranking, and the surviving representatives' chunk counts. Scores, slot limits, questions and live model attention are shared. The reported sample is limited to these observable candidates, times, layer and head.
+
+The audit has a CPU test on synthetic tensors and an independent check with an attached observer on a six-layer synthetic stream. The latter checked unchanged KVs, retained IDs, budget and global RNG. The GPU smoke is still needed to exercise the actual Qwen2B kernels. From the branch checkout on a GPU node with the normal LVBench data and model, run:
+
+```sh
+export STREAMMEM_ROOT=/path/to/project-with-LVBench
+export STREAMMEM_MODEL=/path/to/Qwen3.5-2B
+python scripts/perhead_eval.py --modes B1 --smoke 2 --outdir results/smoke_grouping_baseline
+python scripts/perhead_eval.py --modes B1 --smoke 2 --audit-retention-every 64 --outdir results/smoke_grouping_shadow
+```
+
+Use fresh output directories for these runs. Compare all question rows exactly and check that the audit produced at least one positive-capacity eviction sample. If the shortest video yields no samples, select a longer video for both runs with `--videos=<id>`. Only after equivalence should a pilot measure rescue frequency and representative/evidence overlap. Hold each question's archived evidence interval out of ranking and use it only for analysis after the stream.

@@ -129,5 +129,39 @@ def main():
     print("The retained entries change. Exact-duplicate count weighting restores the late decision.")
 
 
+def check_shadow_audit():
+    import torch
+
+    from streammem.retention_audit import RetentionAudit, _compare
+
+    scores = torch.tensor([[0.03, 0.05, 0.03, 0.05]])
+    tokens = torch.tensor([[0, 1, 2, 3]])
+    keys = torch.tensor([[[[1., 0., 0.], [0., 1., 0.], [1., 0., 0.], [0., 0., 1.]]]])
+    kept = scores.topk(2, dim=1).indices.sort(1).values
+    audit = RetentionAudit(
+        [(0, 2), (2, 4)], torch.ones(4, dtype=torch.long),
+        visual_id=1, layer=3, every=2, threshold=0.9, seed=0,
+    )
+
+    args = tokens, scores, keys, kept
+    before = [value.clone() for value in args]
+    rng = torch.random.get_rng_state()
+    audit(0, 7, *args)
+    for chunk in range(6):
+        audit(chunk, 3, *args)
+
+    assert [row["at_chunk"] for row in audit.rows] == [0, 2, 4]
+    assert audit.evictions == 6
+    first = audit.rows[0]
+    assert first["pairs"] == 1
+    assert first["similarity"]["rescued_representatives_by_chunk"] == {0: 1}
+    assert first["random"]["rescued_pairs"] == 0
+    assert all(torch.equal(value, original) for value, original in zip(args, before))
+    assert torch.equal(torch.random.get_rng_state(), rng)
+    assert _compare([], [0.1, 0.1, 0.1], {2}, 1) == ({2}, [])
+    print("Shadow audit: passed score rescue, matched control, sampling, RNG and tie checks.")
+
+
 if __name__ == "__main__":
     main()
+    check_shadow_audit()
