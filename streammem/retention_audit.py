@@ -10,6 +10,37 @@ import torch
 import torch.nn.functional as F
 
 
+def adjacent_visual_candidates(spans, ids, visual_id, tokens):
+    latest = bisect_right(spans, int(tokens[-1]), key=itemgetter(0)) - 1
+    start = spans[latest][0]
+    previous = spans[max(0, latest - 1)][0]
+    visual = ids[tokens] == visual_id
+    earlier = ((tokens >= previous) & (tokens < start) & visual).nonzero(as_tuple=True)[0]
+    later = ((tokens >= start) & visual).nonzero(as_tuple=True)[0]
+    return latest, earlier, later
+
+
+def mutual_pairs(vectors, earlier, later, threshold):
+    if not earlier.numel() or not later.numel():
+        return earlier.new_empty((0, 2))
+    similarities = F.normalize(vectors[earlier].float(), dim=-1) @ F.normalize(
+        vectors[later].float(), dim=-1
+    ).T
+    best_similarity, best_later = similarities.max(dim=1)
+    best_earlier = similarities.argmax(dim=0)
+    matches = (best_similarity >= threshold) & (
+        best_earlier[best_later] == torch.arange(len(earlier), device=earlier.device)
+    )
+    return torch.stack((earlier[matches], later[best_later[matches]]), dim=1)
+
+
+def random_pairs(earlier, later, count, rng):
+    if not count:
+        return earlier.new_empty((0, 2))
+    sampled = zip(rng.sample(earlier.tolist(), count), rng.sample(later.tolist(), count))
+    return earlier.new_tensor(list(sampled))
+
+
 def _compare(pairs, scores, baseline, cap):
     """Return the counterfactual retained positions and fully rescued pairs."""
     pooled_scores = dict(enumerate(scores))
@@ -53,29 +84,13 @@ class RetentionAudit:
             return
 
         tokens = tokens[0]
-        latest = bisect_right(self.spans, int(tokens[-1]), key=itemgetter(0)) - 1
-        start = self.spans[latest][0]
-        previous = self.spans[max(0, latest - 1)][0]
-        visual = self.ids[tokens] == self.visual_id
-        earlier = ((tokens >= previous) & (tokens < start) & visual).nonzero(as_tuple=True)[0]
-        later = ((tokens >= start) & visual).nonzero(as_tuple=True)[0]
-        pairs = []
-        if earlier.numel() and later.numel():
-            vectors = keys[0, 0]
-            similarities = F.normalize(vectors[earlier].float(), dim=-1) @ F.normalize(
-                vectors[later].float(), dim=-1
-            ).T
-            best_similarity, best_later = similarities.max(dim=1)
-            best_earlier = similarities.argmax(dim=0)
-            matches = (best_similarity >= self.threshold) & (
-                best_earlier[best_later] == torch.arange(len(earlier), device=tokens.device)
-            )
-            pairs = list(zip(earlier[matches].tolist(), later[best_later[matches]].tolist()))
-
-        control = list(zip(
-            self.random.sample(earlier.tolist(), len(pairs)),
-            self.random.sample(later.tolist(), len(pairs)),
-        ))
+        latest, earlier, later = adjacent_visual_candidates(
+            self.spans, self.ids, self.visual_id, tokens,
+        )
+        matched = mutual_pairs(keys[0, 0], earlier, later, self.threshold)
+        pairs = [tuple(pair) for pair in matched.tolist()]
+        control = random_pairs(earlier, later, len(pairs), self.random)
+        control = [tuple(pair) for pair in control.tolist()]
         baseline = set(retained[0].tolist())
         scores = scores[0].tolist()
         row = {

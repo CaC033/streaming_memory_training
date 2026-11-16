@@ -72,10 +72,10 @@ def stream_A(S, seed, M=8192, recent=1024, nq=128, ncs=None):
 FAC = {'B0': [1] * 8, 'B1': [2] * 4 + [0] * 4, 'B2': [1] * 4 + [0] * 4, 'B3': [2] * 8}
 
 @torch.no_grad()
-def stream_layers(S, fac, seed, VCc, n1, nr1, recent=1024, nq=128, ncs=None, on_evict=None):
+def stream_layers(S, fac, seed, VCc, n1, nr1, recent=1024, nq=128, ncs=None, on_evict=None, select_old=None):
     """per-cell streams with per-layer old-capacity factors fac (list of 8, or a FAC key). Cache per layer = [prefix | old_j | recent].
     Returns cache, per-layer token ids [(NKV, N_j)], stats. Needs n1/nr1/VCc from stream_A on the same video.
-    An optional observer sees pre-eviction candidates, scores, keys and selected columns. Its return value is ignored."""
+    An optional observer sees pre-eviction candidates. An optional selector returns kept columns and their scores."""
     if isinstance(fac, str): fac = FAC[fac]
     torch.manual_seed(seed)
     nC = len(S['spans']) if ncs is None else ncs; P = S['P']; WN = recent; NL8 = len(FULL)
@@ -112,10 +112,14 @@ def stream_layers(S, fac, seed, VCc, n1, nr1, recent=1024, nq=128, ncs=None, on_
                 Lr = cache.layers[li]; N_ = Lr.keys.shape[2]
                 if on_evict is not None:
                     on_evict(k, li, otok[j], oscr[j], Lr.keys[:, :, P:P + no], ki)
+                if select_old is not None and cap > 0:
+                    ki, next_scores = select_old(otok[j], oscr[j], Lr.keys[:, :, P:P + no], ki)
+                else:
+                    next_scores = oscr[j].gather(1, ki)
                 full = torch.cat([torch.arange(P, device=DEV)[None].expand(NKV, -1), ki + P, torch.arange(P + no, N_, device=DEV)[None].expand(NKV, -1)], 1)
                 ix = full[None, :, :, None]
                 Lr.keys = torch.gather(Lr.keys, 2, ix.expand(-1, -1, -1, Lr.keys.shape[-1])); Lr.values = torch.gather(Lr.values, 2, ix.expand(-1, -1, -1, Lr.values.shape[-1]))
-                otok[j] = otok[j].gather(1, ki); oscr[j] = oscr[j].gather(1, ki); nev += 1
+                otok[j] = otok[j].gather(1, ki); oscr[j] = next_scores; nev += 1
             else: deficit[j] += cap - no
             assert cache.layers[li].keys.shape[2] == P + otok[j].shape[1] + nrec
     toks = [torch.cat([torch.arange(P, device=DEV)[None].expand(NKV, -1), otok[j], rtok[None].expand(NKV, -1)], 1) for j in range(NL8)]
