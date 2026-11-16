@@ -7,4 +7,4 @@ resources, deliverables and the questions the user must decide first. Background
 
 | id | title | status | owner | file |
 |---|---|---|---|---|
-| T001 | Full LVBench (103 videos, 1,549 q): Qwen3.5-0.8B / 2B / 4B run, 9B from existing results — full KV vs B1-like bounded store | claimed (ovo-115) | Codex | [T001_lvbench_full_kv_vs_b1_four_sizes.md](T001_lvbench_full_kv_vs_b1_four_sizes.md) (data: `T001_data/`) |
+| T001 | Full LVBench (103 videos, 1,549 q): Qwen3.5-0.8B / 2B / 4B run, 9B from existing results — full KV vs B1-like bounded store | done (ovo-115) | Codex | [T001_lvbench_full_kv_vs_b1_four_sizes.md](T001_lvbench_full_kv_vs_b1_four_sizes.md) (data: `T001_data/`) |
