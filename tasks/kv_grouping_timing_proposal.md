@@ -89,7 +89,7 @@ On an A100 40 GB in `us-central1-b`, Qwen3.5-2B processed the same first 32 seco
 
 Raw per-video outputs, unrounded score hashes, run scripts, logs and summary JSONs are saved under `experiments/ovo_bench/results/smoke_grouping_gcp/`. The CPU and GPU checks establish observer equivalence for this smoke case. The timing comparison and full-video diagnostic remain separate experiments.
 
-## QA pilot (ovo-131)
+## QA pilot (ovo-134)
 
 The question is whether using similarity to pool retention scores under memory pressure changes question accuracy relative to ordinary per-token ranking and locally matched random pooling. This tests the value of similarity-based pooling before varying its timing.
 
@@ -98,3 +98,5 @@ Run three arms per video on frozen Qwen3.5-2B. Use 2 fps, original end-of-video 
 At each positive-capacity eviction, the similarity arm proposes disjoint mutual-nearest visual pairs over the two latest adjacent candidate chunks in each layer and KV head. The cutoff is 0.70 cosine on cached keys. This is an exploratory cutoff from the earlier branch-coverage smoke. The random arm matches the pair count and chunk distance against its own candidates at that eviction. The streams can diverge, so overall counts may differ. The arms keep exactly the baseline slot count. Use the higher-score real KV as the representative. Carry its pooled score forward only if its partner is actually evicted. The question pass uses the same attention and no count bias.
 
 Use the three shortest complete LVBench videos by the original metadata (`iA_69g87Ilw`, `2sriHX3PbXw`, `gbDR39yIs3Y`). This is a runtime-bounded pilot. Keep per-video files, report correct answers and paired flips for all three arms, and report pair and changed-eviction counts. A one-prefix GPU smoke must exercise nonempty grouping and equal budgets before submitting the complete-video runs. Use the full benchmark before drawing an accuracy conclusion.
+
+Results and limits are recorded in the [QA pilot report](../experiments/ovo_bench/reports/134_2026-11-17_grouped_retention_qa_pilot.md).
