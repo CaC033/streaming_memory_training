@@ -1,0 +1,51 @@
+# When to group similar visual KVs
+
+**Prior check.** ms-48 and ms-54 found benefits from grouping and keeping a real representative in the older shared store. The current B1 detail store ranks individual KVs per layer and KV head. In ovo-66, that per-head approach scored 855 versus 838 for the older grouped store at the same budget, with a CI that included zero (SYNTHESIS §2). That comparison changed both head sharing and grouping. T001 (ovo-115) provides the full LVBench B1 reference. The closed direction on synthesized keys and values motivates using original entries throughout this test.
+
+direction: per-head detail retention with temporal grouping
+level: 1
+new evidence: The older grouped store sums attention within one chunk when memory fills, while B1 ranks individual entries. Neither comparison varies when cross-chunk grouping takes effect within the same per-head store at matched bytes.
+
+## Hypothesis
+
+Repeated views of the same evidence can each fall below the eviction cutoff despite receiving enough combined later-use attention to earn a slot. Pooling their scores as entries leave the recent window should preserve more useful evidence than waiting for memory pressure, and the effect should be larger for similarity groups than for size- and time-matched random groups.
+
+## Timing variants
+
+| Variant | When groups are identified | When grouping changes the stored KVs | What the comparison asks |
+|---|---|---|---|
+| B1 baseline | Individual entries | Standard per-head admission and eviction | What survives token-level ranking? |
+| At memory pressure | Match adjacent-chunk candidates in the old store and the outgoing chunk when admission would exceed the byte cap | Pool scores, retain one real representative per group, then rank any entries still competing for space | Does grouping at eviction help at all, with the B1 per-head layout? |
+| At recent-window exit | Run the same matching on the outgoing chunk and eligible entries in the old store as each chunk leaves the recent window | Pool scores and commit representatives before ranking or evicting, even with free capacity | Does earlier consolidation preserve groups or free slots for other details? |
+| During the recent window | Form provisional groups when the second matching chunk arrives. Accumulate attention over the original entries and the same scoring window | Commit representatives at recent-window exit, as above | Does observing membership earlier recover groups whose members would no longer be available to match at exit? |
+
+Compare memory pressure with recent-window exit first. Both match only currently retained KVs and the outgoing chunk, within the same fixed temporal radius. The arrival-time variant can match intact entries while both chunks are still recent. If it yields identical membership and pools the same score contributions as the exit variant, it should produce identical rankings. Verify this with a fixed trace before running it.
+
+A follow-up could move **physical replacement** inside the recent window after a repeated match. That makes subsequent queries attend to a different cache and answers a separate question. Compare it with the provisional-groups variant using the same matching rule. A count bias of `log(group size)` would preserve the group's softmax mass for identical keys. Keep any bias comparison separate because near-duplicates can differ in position and value. Leave physical replacement out of the first pilot.
+
+## Matched comparison
+
+- Start with frozen Qwen3.5-2B, the B1 layer allocation, and the established 2 fps and recent-window settings. Compare arms per video in one job with the same query samples, scoring window, answer pass and question order. Keep grouping specific to each layer and KV head.
+- Start with matches from adjacent chunks only. Use one similarity rule and threshold across the timing variants, calibrated on a synthetic trace or non-evaluation video. Use a bounded candidate set and deterministic ties. Retain the real KV with the highest individual score. Sum the later-use scores of members so each token contributes once. Keep a group tally for ranking, without applying it as an answer-pass logit bias.
+- Count group metadata and any extra persistent candidate state against the same byte ceiling. Keep the recent window intact for the first comparison. Process frames once and seal the store before the question. Use only online information to choose what to keep.
+- For the content control, run the same pooling with random groups matched on member count and temporal distance within each layer and KV head. This tests whether similarity matters beyond freeing slots. Also report how pooled scores depend on group size and how often a large group wins over brief evidence. A mean-score diagnostic can distinguish a benefit from pooled evidence from a general preference for larger groups.
+
+## Checks and decision
+
+1. On a fixed trace, check that a group with high combined attention and low individual scores survives the group cutoff, contributions are counted once, and equal membership produces equal scores across schedules. On a one-video smoke run, require bit-for-bit baseline results with grouping disabled and with singleton groups under the matching budgets. Have someone who did not write the code review the comparison before GPU submission.
+2. On a small paired LVBench pilot, record the fraction of groups whose members would all lose at the token cutoff but whose pooled score would qualify, and whether the retained representative overlaps annotated evidence. Use annotations only for measurement. Record the actual lead time from grouping to the first affected eviction, active bytes, number of representatives, and processing time. If the pressure and exit schedules make essentially the same decisions, timing is not an informative axis in that setting.
+3. If the pilot separates the schedules and similarity wins over the random-group control, use the full 103-video, 1,549-question LVBench set before drawing a conclusion. Report paired accuracy, both flip counts, and a 95% video-bootstrap CI at matched bytes. If both grouping schedules similarly improve over B1, the evidence supports group scoring and leaves the timing advantage unestablished.
+
+## Research-record check
+
+`check_loop.py` exited 0 for the proposal. Relevant lines from its output:
+
+```text
+BLOCK direction '有界真实 KV 细节存储': 7 failed attempts in a row (ms-54, ovo-03, ovo-06, ovo-07, ovo-46, ovo-47, ovo-50); no new proposal at level <= 1; go to level 2 or close it in closed.md
+BLOCK direction '写入侧：存储单位（按层按头留存）': 3 failed attempts in a row (ovo-56, ovo-65, ovo-66); no new proposal at level <= 2; go to level 3 or close it in closed.md
+WARN 9/10 of the last attempts are level-1 component changes
+proposal: direction 'per-head detail retention with temporal grouping', level 1, new evidence: given
+WARN similarity 0.17  ledger ovo-115 (benchmark comparison): T001: full KV vs bounded retention by model size
+```
+
+The related direction blocks still matter even though the checker matches direction labels literally. Review the proposed fixed-trace diagnostic and timing comparison with the project humans before claiming an experiment ID or submitting jobs.
