@@ -73,6 +73,9 @@ md5sum $T002_DATA/streams.json            # must print f66a7ae73a22d81abbdfc3041
 
 # 4. Vript videos from Hugging Face. Only the 485 listed in videos_needed.json are fetched, by HTTP range reads from the
 #    dataset's zip files, not the whole dataset. Set HF_TOKEN only if HF asks for login.
+#    File names: videos_needed.txt lists the 485 files (<video id>.mp4). On HF, Vript stores each long video as one member of
+#    vript_long_videos/video_<zip>_of_1095.zip; videos_needed.json gives per video its zip number, member name and byte size
+#    (e.g. --M1auvYQJA.mp4 is in vript_long_videos/video_571_of_1095.zip, 213,520,931 bytes). 396 zips are involved.
 python fetch_videos.py --dry_run          # prints 485 videos / 396 zips / 106.8 GB and checks the first zip; downloads nothing
 for p in 0 1 2 3 4 5; do python fetch_videos.py --part $p --nparts 6 & done; wait      # -> $T002_DATA/raw/<video>.mp4
 ```
