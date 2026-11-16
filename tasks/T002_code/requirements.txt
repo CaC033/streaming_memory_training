@@ -1,0 +1,18 @@
+# Versions of the environment the ovo-125 B2 run and the t002 equality check used (Spartan conda env videoGen, read 2026-11-16).
+# python 3.10.20, CUDA 12.8 build of torch
+torch==2.10.0          # +cu128
+transformers==5.5.4
+accelerate==1.13.0
+tokenizers==0.22.2
+safetensors==0.7.0
+flash-attn==2.8.3      # Qwen3.5 is loaded with attn_implementation='flash_attention_2'
+flash-linear-attention==0.5.2   # module 'fla' (+ fla-core 0.5.2): Gated DeltaNet chunk kernels used with grad; Triton below
+triton==3.6.0
+qwen-vl-utils==0.0.14  # WeMM video input path (process_vision_info, smart_resize)
+decord==0.6.0
+numpy==1.26.3
+pillow==10.2.0
+imageio-ffmpeg==0.5.1  # ships ffmpeg 4.2.2 (ffmpeg-linux64-v4.2.2) used by transcode.py
+requests==2.31.0
+# causal-conv1d is NOT installed (not needed: the DeltaNet conv runs through torch).
+# Models: Qwen/Qwen3.5-2B and tencent/WeMM-Embedding-2B from Hugging Face (WeMM is loaded with trust_remote_code=True).

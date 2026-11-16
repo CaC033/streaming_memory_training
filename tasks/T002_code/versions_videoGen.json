@@ -1,0 +1,20 @@
+{
+ "python": "3.10.20",
+ "torch": "2.10.0+cu128",
+ "transformers": "5.5.4",
+ "flash_attn": "2.8.3",
+ "fla": "0.5.2",
+ "qwen_vl_utils": "?",
+ "decord": "0.6.0",
+ "numpy": "1.26.3",
+ "PIL": "10.2.0",
+ "imageio_ffmpeg": "0.5.1",
+ "requests": "2.31.0",
+ "accelerate": "1.13.0",
+ "tokenizers": "0.22.2",
+ "triton": "3.6.0",
+ "safetensors": "0.7.0",
+ "causal_conv1d": "ERR ModuleNotFoundError(\"No module named 'causal_conv1d'\")",
+ "torch_cuda": "12.8",
+ "ffmpeg_exe": "/data/gpfs/projects/punim2888/anaconda3/envs/videoGen/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux64-v4.2.2"
+}
