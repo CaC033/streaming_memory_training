@@ -1,5 +1,7 @@
 # When to group similar visual KVs
 
+**Archived after the QA pilot.** The executable code and analysis are preserved in git commit `512bb97`. The current branch keeps the proposal, experiment record, and report. The commands below document the original runs and use the archived revision.
+
 **Prior check.** ms-48 and ms-54 found benefits from grouping and keeping a real representative in the older shared store. The current B1 detail store ranks individual KVs per layer and KV head. In ovo-66, that per-head approach scored 855 versus 838 for the older grouped store at the same budget, with a CI that included zero (SYNTHESIS §2). That comparison changed both head sharing and grouping. T001 (ovo-115) provides the full LVBench B1 reference. The closed direction on synthesized keys and values motivates using original entries throughout this test.
 
 direction: per-head detail retention with temporal grouping

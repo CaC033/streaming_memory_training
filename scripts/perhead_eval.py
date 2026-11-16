@@ -17,23 +17,14 @@ ap.add_argument('--recent', type=int, default=1024); ap.add_argument('--nq', typ
 ap.add_argument('--qfile', default=None); ap.add_argument('--seed_index', default=None)
 ap.add_argument('--modes', default='B0,B1,B2', help='keys of streammem.stores.FAC; B1 = current best')
 ap.add_argument('--check_stop', type=int, default=0, help='smoke: B3 vs B0 must agree bit for bit while the budget is not yet full')
-ap.add_argument('--audit-retention-every', type=int, default=0, help='Audit every Nth B1 eviction in the first full-attention layer, KV head 0')
-ap.add_argument('--audit-cosine', type=float, default=0.9)
 args = ap.parse_args(); sys.argv = [sys.argv[0]]
-if args.audit_retention_every < 0 or not -1.0 <= args.audit_cosine <= 1.0:
-    ap.error('audit cadence must be nonnegative and cosine threshold must be in [-1, 1]')
-if args.audit_retention_every and 'B1' not in args.modes.split(','):
-    ap.error('retention audit requires B1 in --modes')
-if args.audit_retention_every and args.smoke and 'smoke' not in args.outdir:
-    ap.error('retention smoke output path must contain smoke')
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import torch, numpy as np, torch.nn.functional as Fn
 from streammem import paths
-from streammem.backbone import FULL, VTOK, DEV, build_gpu, maxpos
+from streammem.backbone import FULL, DEV, build_gpu, maxpos
 from streammem.video import load_questions, nvis, Vid, build_inp, qprefix, evchunks
 from streammem.passes import kid_of, suffix
 from streammem.stores import stream_A, stream_layers, FAC
-from streammem.retention_audit import RetentionAudit
 from streammem import reading
 reading.install()
 QALL = load_questions(args.qfile or paths.LVB_QFILE)
@@ -58,7 +49,6 @@ def one_video(v, Bc):
     seed = 0 * 100003 + int(SIDX[v]); qs = qof(v)
     if args.smoke: qs = qs[:args.smoke]
     RES = {i: {} for i in qs}; VST = {}; tim = {}; CST = {}; NKV = None
-    audits = {}
     def prep(ncs):
         nck = nC if ncs is None else ncs; mp = maxpos(S, nck - 1); N = S['spans'][nck - 1][1]; Q = {}
         for i in qs:
@@ -96,20 +86,7 @@ def one_video(v, Bc):
         if ncs is None: cov_stats('S1', tA, rs, Q, out, NKV)
         nA = len(tokA); del cA; torch.cuda.empty_cache()
         for m in modes:
-            observer = None
-            fac = [2] * (len(FULL) // 2) + [0] * (len(FULL) // 2) if m == 'B1' else m
-            if args.audit_retention_every and m == 'B1' and ncs is None:
-                observer = RetentionAudit(
-                    S['spans'], S['ids'], VTOK, FULL[0], args.audit_retention_every, args.audit_cosine, seed,
-                )
-            t1 = time.time()
-            cc, toks, st = stream_layers(
-                S, fac, seed, VCc, n1, nr1, recent=args.recent, nq=args.nq, ncs=ncs, on_evict=observer,
-            )
-            tim[f'{m}_stream' if ncs is None else f'chk_{m}'] = round(time.time() - t1, 1)
-            if observer is not None:
-                audits[m] = dict(layer=FULL[0], kv_head=0, threshold=args.audit_cosine,
-                                 evictions=observer.evictions, cadence=observer.every, samples=observer.rows)
+            t1 = time.time(); cc, toks, st = stream_layers(S, m, seed, VCc, n1, nr1, recent=args.recent, nq=args.nq, ncs=ncs); tim[f'{m}_stream' if ncs is None else f'chk_{m}'] = round(time.time() - t1, 1)
             answer(m, cc, toks, rs, mp, N, Q, out)
             if ncs is None: cov_stats(m, toks, rs, Q, out, NKV); CST[m] = dict(st, nA=nA)
             del cc, toks; torch.cuda.empty_cache()
@@ -122,8 +99,6 @@ def one_video(v, Bc):
     rows = [dict(kind='q', id=i, video=v, task=QALL[i]['task'], gt=QALL[i]['gt'], nC=nC, evk=[Q[i]['evk'][0], Q[i]['evk'][-1]] if Q[i]['evk'] else None,
                  cov=RES[i].pop('cov'), R=RES[i]) for i in qs]
     vrow = dict(kind='video', video=v, nC=nC, P=P, rs=rs, stats=VST, cell_stream=CST, sec=tim, gb_peak=round(torch.cuda.max_memory_allocated() / 1e9, 1), sec_total=round(time.time() - t0, 1), smoke=args.smoke)
-    if audits:
-        vrow['retention_audit'] = audits
     f = f'{OD}/v/{v}.jsonl'
     with open(f + '.tmp', 'w') as fo:
         for r_ in rows: fo.write(json.dumps(r_) + '\n')
