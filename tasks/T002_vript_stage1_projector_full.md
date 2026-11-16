@@ -6,7 +6,7 @@
 | owner | |
 | deadline | GPU access ends 2026-11-18. Send back whatever checkpoints exist by then, even if training has not finished. |
 | code | [`T002_code/`](T002_code/): stand-alone, no project imports; see [`T002_code/README.md`](T002_code/README.md) |
-| data on Google Drive | folder `streaming_memory_T002_vript_stage1/` (the user shares it with you) |
+| data on Google Drive | folder `streaming_memory_T002_vript_stage1/`: https://drive.google.com/drive/folders/1jIg07n6180mmVWxKSxIdj2gaFfXfV_NY?usp=sharing (anyone with the link can edit) |
 | estimated runtime | about 10–12 h on one GPU (L40S figures below); less if encoding runs on several GPUs |
 
 ## Goal
@@ -44,7 +44,7 @@ There are three sources:
 
 | what | from | size |
 |---|---|---|
-| 172 existing WeMM segment files + `streams.json` | Google Drive, folder `streaming_memory_T002_vript_stage1/` (link: ____, shared by the user) | 160 MB |
+| 172 existing WeMM segment files + `streams.json` | Google Drive, folder `streaming_memory_T002_vript_stage1/` (https://drive.google.com/drive/folders/1jIg07n6180mmVWxKSxIdj2gaFfXfV_NY?usp=sharing) | 160 MB |
 | 485 Vript source videos | Hugging Face dataset https://huggingface.co/datasets/Mutonix/Vript (public), fetched by `fetch_videos.py` | 106.8 GB |
 | two models | Hugging Face https://huggingface.co/Qwen/Qwen3.5-2B and https://huggingface.co/tencent/WeMM-Embedding-2B | about 10 GB |
 
@@ -61,12 +61,13 @@ export T002_DATA=/path/t002_data T002_OUT=/path/t002_out QWEN_PATH=/path/models/
 hf download Qwen/Qwen3.5-2B --local-dir $QWEN_PATH
 hf download tencent/WeMM-Embedding-2B --local-dir $WEMM_PATH
 
-# 3. Drive data: download the folder (browser zip, rclone or gdown), then put it in this layout.
+# 3. Drive data. Easiest: open the link in a browser and download the folder (Drive zips it), then put it in this layout:
 #    Drive features/tiles/*.npz  ->  $T002_DATA/tiles/*.npz
 #    Drive data/streams.json     ->  $T002_DATA/streams.json
-#    e.g. with rclone (remote "gd" pointing at the shared folder):
-#    rclone copy gd:streaming_memory_T002_vript_stage1/features/tiles $T002_DATA/tiles
-#    rclone copyto gd:streaming_memory_T002_vript_stage1/data/streams.json $T002_DATA/streams.json
+#    Or with rclone (any Google Drive remote "gd" of your account; the folder id comes from the link):
+#    rclone copy gd:features/tiles $T002_DATA/tiles --drive-root-folder-id 1jIg07n6180mmVWxKSxIdj2gaFfXfV_NY
+#    rclone copyto gd:data/streams.json $T002_DATA/streams.json --drive-root-folder-id 1jIg07n6180mmVWxKSxIdj2gaFfXfV_NY
+#    (gdown --folder stops at 50 files per folder; tiles/ has 172, so do not use gdown for it.)
 ls $T002_DATA/tiles | wc -l               # must print 172
 md5sum $T002_DATA/streams.json            # must print f66a7ae73a22d81abbdfc3041fa3e943
 
@@ -107,7 +108,7 @@ Training settings, all defaults of `train.py` and identical to B2:
 
 ## Outputs to send back
 
-Upload these into `returns/` in the same Drive folder:
+Upload these into a new folder `returns/` inside the same Drive folder (https://drive.google.com/drive/folders/1jIg07n6180mmVWxKSxIdj2gaFfXfV_NY?usp=sharing):
 
 1. `$T002_OUT/stage1/`:
    - every `val_step<N>.pt` (saved every 250 updates, never overwritten)
