@@ -1,4 +1,7 @@
-# ovo-134 完整系统里片段增益的来源拆分（不训练）
+# ovo-136 完整系统里片段增益的来源拆分（不训练）
+
+编号说明：本实验原编号 ovo-134，2026-11-17 因与协作者的 ovo-134（已先推到 GitHub）撞号改为 ovo-136。冻结首测原文（first_test_sha=757a0dfdc0bd）与 Slurm 作业名（m134*）保留原样；脚本已改名为 m136*.py / an136.py，结果目录 results/r134 改为 results/r136。
+
 
 日期 2026-11-17（服务器时间）；作业 7 个，全部完成：全黑片段编码 m134w 35235897，冒烟 m134s 35235909，正式 m134c1 / m134c2 35237651、35237652（15 个已缓存视频），m134l1 / l2 / l3 35237653、35237654、35237655（5 个未缓存视频，重新流一遍视频）。合计 0.57 GPU 小时（sacct：274 + 118 + 272 + 187 + 283 + 337 + 583 = 2,054 秒；预算约 0.8）。没有被抢占。没有训练。
 
@@ -7,7 +10,7 @@
 1. **far 不做的题：21 题。** 这 21 题的证据覆盖全部 51 组（多为整段视频题），没有“不在证据时段内”的组可换。far 那一行只算其余 293 题，并和 own 在同一批 293 题上比。
 2. **主表里“只用细节库 / own / other”三行取自 ovo-130 文件，不重跑**（任务书要求）。own 和只用细节库在本作业里也重读了一遍，只用作核对（见第 4 节）。重读结果和 ovo-130 选中的选项 98.8% 相同，但不是全部逐位相同，所以第 2.3 节另给一张“同一作业内”的对比；两张表结论相同。
 3. **全黑片段按视频的画面尺寸各编码一次。** 20 个视频有 3 种缩放后尺寸（384×672 有 17 个，352×480 有 2 个，416×576 有 1 个）。每个视频用和自己尺寸相同的那一个黑片段向量。
-4. **5 个未缓存视频的缓存另存到 results/r134/lvb_cache（500 MB）。** 格式与 results/r130/lvb_cache 相同，以后可以直接读。
+4. **5 个未缓存视频的缓存另存到 results/r136/lvb_cache（500 MB）。** 格式与 results/r130/lvb_cache 相同，以后可以直接读。
 
 ## 1 目的
 
@@ -82,13 +85,13 @@
 - 打分：选项字母的下一个词分数取最大；4 种循环选项顺序。
 - far：证据段按 m130b.evg 的规则取（与 [ev_a, ev_b] 重叠的 30 秒段；没有就取最近的一段）。每个证据段 t 换成证据时段以外、与 t 段号差最大的本视频段（相同时取段号小的）的 WeMM 向量，仍写在 TPOS[t]，再照常合并。
 - shuffle：permutation 种子 = 134000 + 视频在 qsel51 里的序号，第 t 槽放第 perm[t] 段的向量，写在 TPOS[t]。
-- black：60 帧（2 fps × 30 秒）全零像素，按 m108w.py / m101w.py 的 WeMM-Embedding-2B 设置编码（指令 “Understand the content of the provided video.”，min_pixels 4·32·32，max_pixels 256·32·32，sample_fps 2），存 results/r134/black.npz，读入时先转 fp16（与已存的段向量相同）。黑片段向量与核对视频各段的余弦平均 0.31、最大 0.43。
+- black：60 帧（2 fps × 30 秒）全零像素，按 m108w.py / m101w.py 的 WeMM-Embedding-2B 设置编码（指令 “Understand the content of the provided video.”，min_pixels 4·32·32，max_pixels 256·32·32，sample_fps 2），存 results/r136/black.npz，读入时先转 fp16（与已存的段向量相同）。黑片段向量与核对视频各段的余弦平均 0.31、最大 0.43。
 - 15 个视频读 results/r130/lvb_cache 的问答时刻状态；另外 5 个（2sriHX3PbXw、2zkJFv-ro4A、S8vPx-u9p_A、TJR1oYDDTwg、xi6r3hZe5Tg）按 m130b.one 重新流一遍视频，存缓存后从缓存读。
 
 ### 3.2 文件
 
-- 脚本：ovo_bench/m134w.py（黑片段编码），m134.py（读），m134.slurm，an134.py（分析）。
-- 结果：results/r134/lvb/<视频>.jsonl（逐题、4 顺序、各读法的选项分数；far 的证据段和替换段号），results/r134/smoke/，results/r134/black.npz / black.json，results/r134/lvb_cache（5 个视频），results/r134/an134_out.md，results/r134/_ledger_row.json，日志 results/r134/logs。
+- 脚本：ovo_bench/m136w.py（黑片段编码），m136.py（读），m136.slurm，an136.py（分析）。
+- 结果：results/r136/lvb/<视频>.jsonl（逐题、4 顺序、各读法的选项分数；far 的证据段和替换段号），results/r136/smoke/，results/r136/black.npz / black.json，results/r136/lvb_cache（5 个视频），results/r136/an136_out.md，results/r136/_ledger_row.json，日志 results/r136/logs。
 
 ## 4 核对
 
@@ -107,16 +110,16 @@
 
 ## 6 记录
 
-- 事先写定的读法：E/frozen_first_tests.jsonl，card “ovo-134 完整系统里片段增益的来源拆分（far / shuffle / black / lora_off）”，sha 757a0dfdc0bd，冻结于 2026-11-17T11:54:36（服务器时间），早于全部作业提交。全文：
+- 事先写定的读法：E/frozen_first_tests.jsonl，card “ovo-136 完整系统里片段增益的来源拆分（far / shuffle / black / lora_off）”，sha 757a0dfdc0bd，冻结于 2026-11-17T11:54:36（服务器时间），早于全部作业提交。全文：
 
-  > ovo-134 完整系统（写入端 B：ovo-125 B2 投影层 + ovo-126 K/V LoRA；细节库 8K + 片段区合并成 ≤51 组，单独 softmax × 固定门 0.2，每段从提示前缀状态单独写入，条目位置 = 该段的视频流位置），LVBench 314 题，主读数 = 4 种选项顺序的平均答对数。已有（ovo-130，不重跑）：只用细节库 160.2，本视频片段 own 178.2，别的视频片段 179.8。新读法：far（每个证据段换成本视频里离它最远、不在证据时段内的段的 WeMM 向量，写在证据段自己的位置，再照常合并）；shuffle（本视频各段向量在槽位间随机打乱，每个视频固定种子）；black（每段都是 30 秒全黑片段的 WeMM 向量，LoRA 开，写在各槽位位置）；lora_off（本视频段，写入时关掉 K/V LoRA，B2 投影层仍开）。black 在 own 的 5 以内（173.2–183.2）→ 系统增益不需要片段内容（条目本身就给）。far 在 own 的 3 以内 → 系统没用到证据段；far ≤ own − 5 且按视频 bootstrap 区间在 0 以下 → 用到了（far 与 own 在同一批题上比：证据组覆盖全部组的题不做 far，单独报题数）。lora_off ≤ 只用细节库 + 5（≤ 165）→ 无内容增益是 LoRA 训练产生的；lora_off ≥ own − 5（≥ 173.2）→ 不是 LoRA 产生的。shuffle 只做描述（对 own）。另报每种读法被选中的显示位置分布（4 顺序 × 314 = 1,256 次）。
+  > ovo-136 完整系统（写入端 B：ovo-125 B2 投影层 + ovo-126 K/V LoRA；细节库 8K + 片段区合并成 ≤51 组，单独 softmax × 固定门 0.2，每段从提示前缀状态单独写入，条目位置 = 该段的视频流位置），LVBench 314 题，主读数 = 4 种选项顺序的平均答对数。已有（ovo-130，不重跑）：只用细节库 160.2，本视频片段 own 178.2，别的视频片段 179.8。新读法：far（每个证据段换成本视频里离它最远、不在证据时段内的段的 WeMM 向量，写在证据段自己的位置，再照常合并）；shuffle（本视频各段向量在槽位间随机打乱，每个视频固定种子）；black（每段都是 30 秒全黑片段的 WeMM 向量，LoRA 开，写在各槽位位置）；lora_off（本视频段，写入时关掉 K/V LoRA，B2 投影层仍开）。black 在 own 的 5 以内（173.2–183.2）→ 系统增益不需要片段内容（条目本身就给）。far 在 own 的 3 以内 → 系统没用到证据段；far ≤ own − 5 且按视频 bootstrap 区间在 0 以下 → 用到了（far 与 own 在同一批题上比：证据组覆盖全部组的题不做 far，单独报题数）。lora_off ≤ 只用细节库 + 5（≤ 165）→ 无内容增益是 LoRA 训练产生的；lora_off ≥ own − 5（≥ 173.2）→ 不是 LoRA 产生的。shuffle 只做描述（对 own）。另报每种读法被选中的显示位置分布（4 顺序 × 314 = 1,256 次）。
 
-- 台账行：results/r134/_ledger_row.json（未改 ledger.csv，未提交 git）。
+- 台账行：results/r136/_ledger_row.json（未改 ledger.csv，未提交 git）。
 - RUNNING.md 行已更新为完成。
 
-## 附：an134.py 输出全文
+## 附：an136.py 输出全文
 
-题数 314，ovo-134 缺 0 题
+题数 314，ovo-136 缺 0 题
 far 可做 293 题；证据组覆盖全部组、不做 far 的 21 题
 
 ## 本作业重读的 own / 只用细节库 与 ovo-130 是否一致（核对用，不进主表）

@@ -1,4 +1,4 @@
-"""ovo-134 (2026-11-17): where the full-system segment gain comes from, write side B (ovo-125 B2 projector + ovo-126 K/V LoRA 'O'), full system
+"""ovo-136 (2026-11-17): where the full-system segment gain comes from, write side B (ovo-125 B2 projector + ovo-126 K/V LoRA 'O'), full system
 (8K detail store + segment section merged to <= 51 groups, separate softmax over the section x fixed gate 0.2), every segment written independently
 from the prompt-prefix state at its stream position TPOS[t]..TPOS[t]+9 (m130b.py write_pre / kind 'P', verbatim), 4 cyclic option orders.
 Reads per question x order: r0 (detail store alone; re-read, compared with the cache ref and ovo-130), own (re-read, compared with ovo-130
@@ -7,16 +7,16 @@ g0.2:O:P:own), and the new readings
              farthest from t in time (|t - s| in tile index, ties -> smaller s) among segments outside the evidence span, written at TPOS[t];
              merged as usual. Questions whose evidence groups cover all groups: no far read (counted).
   shuffle  : own WeMM vectors permuted across slots, perm = RandomState(134000 + index of the video in qsel51).permutation(nT), written at TPOS[t].
-  black    : every slot = WeMM vector of a 30-s all-black clip (results/r134/black.npz, key = the video's frame size; cast to fp16 like the tiles),
+  black    : every slot = WeMM vector of a 30-s all-black clip (results/r136/black.npz, key = the video's frame size; cast to fp16 like the tiles),
              LoRA on, written at TPOS[t].
   lora_off : own segments written with the K/V LoRA disabled (projector B2 on).
 --mode cached: question-time state from results/r130/lvb_cache/<video>.pt (m130b format). --mode live: stream the video as m130b.one (8K budget,
-512-entry section carved out, no side writes), save results/r134/lvb_cache/<video>.pt in the same format (ref = r0 read live), then read it back
+512-entry section carved out, no side writes), save results/r136/lvb_cache/<video>.pt in the same format (ref = r0 read live), then read it back
 through the cached path (r0 re-read vs live ref = cache check).
-Output results/r134/lvb/<video>.jsonl (resume: videos with an output file are skipped)."""
+Output results/r136/lvb/<video>.jsonl (resume: videos with an output file are skipped)."""
 import os, sys, json, time, argparse
-ap = argparse.ArgumentParser(); ap.add_argument('--outdir', default='results/r134/lvb'); ap.add_argument('--mode', default='cached'); ap.add_argument('--videos', default='')
-ap.add_argument('--c130', default='results/r130/lvb_cache'); ap.add_argument('--c134', default='results/r134/lvb_cache'); ap.add_argument('--lora', default='results/r126/L/final.pt'); ap.add_argument('--smoke', type=int, default=0)
+ap = argparse.ArgumentParser(); ap.add_argument('--outdir', default='results/r136/lvb'); ap.add_argument('--mode', default='cached'); ap.add_argument('--videos', default='')
+ap.add_argument('--c130', default='results/r130/lvb_cache'); ap.add_argument('--c134', default='results/r136/lvb_cache'); ap.add_argument('--lora', default='results/r126/L/final.pt'); ap.add_argument('--smoke', type=int, default=0)
 args = ap.parse_args(); sys.argv = [sys.argv[0]]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from m104lib import *
@@ -31,7 +31,7 @@ qof = lambda v: sorted(i for i in QALL if QALL[i]['video_rel'] == v)
 vids = [v for v in args.videos.split(',') if v]; assert vids and all(v in VALL for v in vids)
 PRJ = load_proj100(f'{B}/results/r125/B2/final.pt'); PRJ.eval(); st_ = torch.load(f'{B}/{args.lora}', map_location='cpu', weights_only=False); LSD = {k: t.float().to(DEV) for k, t in st_['lora'].items()}
 n_ = LZ.load(LSD); assert n_ == 24, n_; cur = LZ.state(); LORA_SWAP = max(float((cur[k] - LSD[k].cpu()).abs().max()) for k in cur); del cur
-BLK = dict(np.load(f'{B}/results/r134/black.npz')); BKEY = json.load(open(f'{B}/results/r134/black.json'))['video_key']
+BLK = dict(np.load(f'{B}/results/r136/black.npz')); BKEY = json.load(open(f'{B}/results/r136/black.json'))['video_key']
 O130 = {}
 assert bool((MG.GATE['g'] == 0).all()); GV = 0.2; print('write side B2 +', args.lora, 'lora step', st_.get('step'), 'gpu', GPU, flush=True)
 def rd(cache, mp, sid, E=None, BZ=None): return [round(float(a), 4) for a in qpass(cache, mp, sid, E, BZ, lens=False, scorer=lscore)[0]]

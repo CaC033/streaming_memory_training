@@ -1,8 +1,8 @@
-"""ovo-134 black clip: WeMM-Embedding-2B vector of a 30-s all-black clip (60 frames = 2 fps x 30 s, all pixels 0), encoded exactly as the LVBench 30-s
+"""ovo-136 black clip: WeMM-Embedding-2B vector of a 30-s all-black clip (60 frames = 2 fps x 30 s, all pixels 0), encoded exactly as the LVBench 30-s
 tiles results/r101/r83v/v/<vid>.npz 'tile' (m101w.py / m108w.py: instruction 'Understand the content of the provided video.', min_pixels 4*32*32,
 max_pixels 256*32*32, sample_fps 2, frame-bundle grid expansion), once per distinct LVBench frame size (each video at its own smart_resize size).
 Check: tile 0 of the shortest LVBench video is decoded and re-encoded the same way and compared with the stored tile.
-Out: results/r134/black.npz {HxW: (2048,) float32}, results/r134/black.json {video: HxW key, checks}."""
+Out: results/r136/black.npz {HxW: (2048,) float32}, results/r136/black.json {video: HxW key, checks}."""
 import os, sys, json, time
 import numpy as np, torch
 from PIL import Image
@@ -52,6 +52,6 @@ info['CHECK_cos_reencode_stored'] = float(torch.nn.functional.cosine_similarity(
 T = np.stack([z['tile'][k].astype(np.float32) for k in range(len(z['tile']))]); kb = f'{h}x{w}'
 info['black_cos_to_tiles_of_check_video_mean_max'] = [float((T @ OUT[kb] / (np.linalg.norm(T, axis=1) * np.linalg.norm(OUT[kb]))).mean()), float((T @ OUT[kb] / (np.linalg.norm(T, axis=1) * np.linalg.norm(OUT[kb]))).max())]
 info['black_norms'] = {k: float(np.linalg.norm(x)) for k, x in OUT.items()}; info['tile_norm_mean'] = float(np.linalg.norm(T, axis=1).mean())
-os.makedirs(f'{B}/results/r134', exist_ok=True); np.savez(f'{B}/results/r134/black.npz', **OUT)
-json.dump(dict(video_key={v: f'{HW[v][0]}x{HW[v][1]}' for v in LV}, info=info), open(f'{B}/results/r134/black.json', 'w'), indent=1)
+os.makedirs(f'{B}/results/r136', exist_ok=True); np.savez(f'{B}/results/r136/black.npz', **OUT)
+json.dump(dict(video_key={v: f'{HW[v][0]}x{HW[v][1]}' for v in LV}, info=info), open(f'{B}/results/r136/black.json', 'w'), indent=1)
 print('CHECK', json.dumps(info), flush=True); print('ALL_DONE134W', flush=True)

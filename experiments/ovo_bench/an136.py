@@ -1,6 +1,6 @@
-"""ovo-134 analysis -> results/r134/an134_out.md. Main metric = 4-order mean correct (sum over questions of the share of the 4 cyclic option orders
+"""ovo-136 analysis -> results/r136/an136_out.md. Main metric = 4-order mean correct (sum over questions of the share of the 4 cyclic option orders
 answered right). Clustered bootstrap by video (10,000 draws, seed 0, as an133.py). Existing rows (detail store alone r0, own g0.2:O:P:own, other
-g0.2:O:P:other) from results/r130/lvb; new rows (far, shuffle, black, lora_off) from results/r134/lvb; own/r0 re-read in this job only as a check."""
+g0.2:O:P:other) from results/r130/lvb; new rows (far, shuffle, black, lora_off) from results/r136/lvb; own/r0 re-read in this job only as a check."""
 import json, glob, os, collections, numpy as np
 B = '/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/ovo_bench'; OUT = []
 P = lambda *a: OUT.append(' '.join(str(x) for x in a))
@@ -11,8 +11,8 @@ def rdd(d):
             x = json.loads(l)
             if x.get('kind') == 'q': Q[x['id']] = x
     return Q
-A = rdd('results/r130/lvb'); N = rdd('results/r134/lvb'); ids = sorted(A); assert len(ids) == 314, len(ids); miss = [i for i in ids if i not in N]
-P(f'题数 {len(ids)}，ovo-134 缺 {len(miss)} 题'); ids_n = [i for i in ids if i in N]
+A = rdd('results/r130/lvb'); N = rdd('results/r136/lvb'); ids = sorted(A); assert len(ids) == 314, len(ids); miss = [i for i in ids if i not in N]
+P(f'题数 {len(ids)}，ovo-136 缺 {len(miss)} 题'); ids_n = [i for i in ids if i in N]
 vids = {i: A[i]['video'] for i in ids}
 am = lambda v: int(np.argmax(v))
 def ok(x, k, o): v = x['lg'][f'{k}@o{o}']; return int(am(v) == (x['gt'] - o) % len(v))
@@ -76,9 +76,9 @@ for nm, k in (('只用细节库', 'r0'), ('far', 'far'), ('shuffle', 'shuffle'),
     P(f'| {nm} | {len(ch)} | {sum(ch)} | {np.median(md):.3f} / {np.percentile(md, 90):.3f} |')
 ch = [int(am(A[i]['lg'][f'g0.2:O:P:other@o{o}']) != am(A[i]['lg'][f'g0.2:O:P:own@o{o}'])) for i in ids for o in O4]; P(f'| （ovo-130 other 对 ovo-130 own） | {len(ch)} | {sum(ch)} | |')
 GP = {}
-for f in glob.glob(f'{B}/results/r134/lvb/*.jsonl'):
+for f in glob.glob(f'{B}/results/r136/lvb/*.jsonl'):
     for l in open(f):
         x = json.loads(l)
         if x.get('kind') == 'video': GP[x['video']] = (x['gpu'], x['job'], x['mode'])
 P('\n## 各视频的 GPU / 作业\n'); P('; '.join(f'{v} {g[0].replace("NVIDIA ", "")} {g[1]} {g[2]}' for v, g in sorted(GP.items())))
-open(f'{B}/results/r134/an134_out.md', 'w').write('# ovo-134 分析输出（an134.py）\n' + '\n'.join(OUT) + '\n'); print('\n'.join(OUT))
+open(f'{B}/results/r136/an136_out.md', 'w').write('# ovo-136 分析输出（an136.py）\n' + '\n'.join(OUT) + '\n'); print('\n'.join(OUT))
