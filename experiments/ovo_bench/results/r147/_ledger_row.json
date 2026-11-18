@@ -1,0 +1,22 @@
+{
+ "id": "ovo-147",
+ "date": "2026-11-18",
+ "folder": "ovo_bench",
+ "report_file": "ovo_bench/reports/147_2026-11-18_vmt_missing_videos_youtube.md",
+ "title": "从 YouTube 补下 HF 源缺的 877 个 ActivityNet / YouCook2 视频，转码、选题、WeMM 编码、出流（数据，不训练）",
+ "tests": "yt-dlp ≤480p 8 路；vmt_fetch 原转码；vmt_select 原规则（新视频全归训练）；m133w 原编码；m133streams 原规则（池只用新视频，种子 1471）",
+ "benchmark": "—",
+ "n": "877 个视频",
+ "full_set": "no",
+ "main_result": "下到 592 / 877（失败多为私有或下架）；转码 593 / 594；508 个视频 3,327 道选择题；出流后不重复题 1,601（ActivityNet 1,136 / YouCook2 465）",
+ "control_other": "试下 20 个成功 15 个，时长与题目时间点核对一致",
+ "verdict": "数据就绪，供 ovo-148 使用",
+ "notes": "1 个转码失败 gRoxcqIRXOU（文件头损坏）；原始下载已删；需登录 / 年龄验证 8 个未尝试",
+ "source": "用户：“下载视频并处理feature啊”",
+ "gpu_hours": "1.40",
+ "jobs": "m147tc 35337829；m147w0–7 35337830–35337837；m147st 35337838",
+ "frozen_md5": "",
+ "direction": "段路：单段答题（分步计划第 1 步），投影层冻结 + 写入侧键值 LoRA",
+ "level": "1",
+ "bar_met": "no"
+}
