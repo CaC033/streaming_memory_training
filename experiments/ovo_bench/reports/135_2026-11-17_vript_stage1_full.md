@@ -16,3 +16,9 @@ The 172 supplied WeMM files were reused and 223 were generated. The repeated pri
 Artifacts in `experiments/ovo_bench/results/r135/returns/T002/`: final projector, resumable state, 29 periodic checkpoints, candidate metadata, training and validation logs, preparation logs, and 223 new feature files. All 321 files on the SHA-256 manifest were verified after transfer. The cloud copy is on persistent disk `t002-data` under `/mnt/t002/returns/T002/`.
 
 Verdict: kept the completed checkpoint for downstream evaluation.
+
+## Erratum (2026-11-18)
+
+Cloud cleanup completed at the user’s request after local verification. The earlier statement about the cloud copy is superseded by this record. All five experiment VMs, the temporary CPU audit VM, and nine disks were deleted. Final inventories have zero instances, disks, snapshots, reserved addresses, GPU reservations, instance templates and forwarding rules in project virtual-door-488705-h4.
+
+The 321-file return bundle was rechecked locally. Additional archives under results/r135/cloud-cleanup preserve 4,886 files of prepared inputs, features, smoke checkpoints, exact code, environment versions and logs, including the earlier grouping experiment. Archive hashes and every payload were verified. Two unreadable unfinished Spot files (v0344/v0346) have complete, verified main-run replacements in the return bundle. Source videos, transcodes, public model copies and software caches were reproducible copies removed with the disks. Backup manifests, verification results, source video inventory and cloud deletion records are saved locally. The user will upload the return bundle manually.
