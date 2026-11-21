@@ -73,3 +73,11 @@ experiments/tools/_check_records_backup*
 /experiments/ovo_bench/analysis_ovo94/devil/r91_att_summary.json
 # backup copy made before the ovo-100 MEMC_MODEL change
 /experiments/memory_splice/memc.py.bak_ovo100
+
+# scratch and local copies (2026-11-21)
+experiments/ledger.csv.bak_*
+experiments/ovo_bench/handoff_t002/
+tools/ytdl/
+*.pkl
+experiments/ovo_bench/analysis_unstuck_20261115/loop/tmp_*/
+experiments/ovo_bench/analysis_ovo119_complement/*_err.txt

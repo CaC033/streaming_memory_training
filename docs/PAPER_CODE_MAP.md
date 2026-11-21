@@ -1,0 +1,65 @@
+# Paper ↔ code map (2B line, ovo-145 to ovo-154)
+
+Which script produced each table of the ACL draft (repo `RenaGao/-ACL-2027-memory-light-training`, `latex/acl_latex.tex`,
+commit `eae9268`, 2026-11-21). All scripts are in `experiments/ovo_bench/`; reports are `experiments/ovo_bench/reports/NNN_*.md`;
+per-question outputs sit on Spartan under `experiments/ovo_bench/results/rNNN/` (git-ignored). Numbers in the paper are copied
+from the analysis outputs listed here (`results/rNNN/an*_out.md`).
+
+## How a job runs
+
+Every evaluation is one SLURM array of parts over videos, launched as
+
+```
+SCRIPT=m153.py ARGS="--part 3 --nparts 20" sbatch --parsable --export=ALL -J m153_3 --time=02:00:00 m153.slurm
+```
+
+The `.slurm` files set `MEMC_MODEL` (frozen Qwen3.5-2B), `PYTHONPATH=experiments/lvu_oracle_ecbench/pylib` (flash-linear-attention
+0.5.2 installed there with `pip --target`; git-ignored), `TRITON_CACHE_DIR=/tmp/$SLURM_JOB_ID/triton`, and run
+`$PY $SCRIPT $ARGS` with the `videoGen` conda env. Every eval script writes one `<video>.jsonl` per video (atomic rename) and
+skips videos whose file exists, so a killed or pre-empted part is resumed by resubmitting the same command.
+Each script's docstring states what it changes relative to its parent script.
+
+## Shared code (what the method is)
+
+| File | Contents |
+|---|---|
+| `m100lib.py` | `stream100`: the streaming loop with the detail store (later-use score per KV head, store only in full-attention layers 3/7/11 at 2× budget, layers 15/19/23 prefix + 1,024-token recent window, equal-bytes check); `load_proj100` (projector) |
+| `m104lib.py` | star-imports `m100lib` and imports `memc` (`../memory_splice/`); `sec_mean` (count-weighted group merging), `groups_for` |
+| `m90lib.py` | `nsec_schedule` (segment-section size per chunk), `vision_all`, `qpass` (question read), `lscore5` (letter scores) |
+| `m38lib.py` | `Vid` (2 fps frame reader), `build_inp`, `nvis` |
+| `m110lora.py` | rank-16 K/V LoRA on the six full-attention layers, active only while segment tokens are written (`install`, `load`, `on`) |
+| `m111g.py` | gated two-softmax read of the segment section (`GATE`, `attnG`) |
+| `write_pre` (in each eval script) | writes one segment's 10 K/V entries from the prompt-prefix state at the segment's stream positions |
+
+Same-budget baselines (Recent, Random) are not separate code: `m154.py` / `m153.py` build `stream154` from the source of
+`stream100` and replace only the retention-score line (`RETSC`: position for Recent, uniform random for Random).
+
+## Training (segment path)
+
+| Stage | Experiment | Code | Output |
+|---|---|---|---|
+| Stage 1 projector (28,923 Vript segments, 378 streams, λ = 1, 7,231 updates) | ovo-135 (T002) | `tasks/T002_code/` (standalone: `fetch_videos.py` → `transcode.py` → `encode_segments.py` → `prep.py` → `text_embed.py` → `none_ll.py` → `cands.py` → `train.py`; see its README) | `results/r135/returns/T002/stage1/final.pt` |
+| Stage 2 K/V adapters (2,221 VideoMarathon questions, 1,000 × 16, seed 118) | ovo-145 | `m145.py` (= `m126.py` with the T002 projector; execs the `m118` training snapshot) + `m145.slurm` | `results/r145/L/final.pt` |
+| WeMM 30-s segment vectors | ovo-149/152/153 | `m149w.py` (LVBench), `m152w.py` (OVO-Bench), `m153w.py` (Video-MME) | `results/r149/tiles`, `r152/tiles`, `r153/tiles` |
+
+## Paper tables
+
+| Paper item | Experiment | Eval script | Analysis → output | Report |
+|---|---|---|---|---|
+| Tab. main, LVBench Recent / Random / Ours (store) | ovo-150 | `m150.py`, `m150.slurm` | `an150.py` → `results/r150/an150_out.md` | `150_2026-11-19_detail_store_ablation_full_lvbench.md` |
+| Tab. main, LVBench Ours (store + segments) | ovo-151 | `m151.py`, `m151.slurm` | `an151.py` → `results/r151/an151_out.md` | `151_2026-11-19_segment_side_ablation_full_lvbench.md` |
+| Tab. main / Tab. size, LVBench Full KV (0.8B/2B/4B) | ovo-115 (T001) | `m115a.py` (brief `tasks/T001_lvbench_full_kv_vs_b1_four_sizes.md`; run on GCP by a collaborator) | `an115.py`; the GCP outputs (`results/r115/`) are not on Spartan, the numbers are in the report | `115_2026-11-16_lvbench_full_kv_vs_b1.md` |
+| Tab. main, Video-MME (all rows), Tab. vmme | ovo-153 | `m153.py`, `m153.slurm` (8K rows added mid-run; earlier version in `results/r153/old_scripts/`; fill pass `--only8k --vlist --gpu`) | `an153.py` → `results/r153/an153_out.md` | `153_2026-11-21_videomme_8k_baselines.md` |
+| Tab. main, OVO-Bench Full KV / Ours (store) / Ours (store + segments) | ovo-152 | `m152.py`, `m152.slurm` | `an152.py 152` → `results/r152/an152_out.md` | `152_2026-11-19_ovo_bench_baselines_best.md` |
+| Tab. main, OVO-Bench Recent / Random | ovo-154 (+ same-GPU rerun) | `m154.py`, `m154g.py`, `m154.slurm` | `an154g.py` → `results/r154/an154g_out.md` | `154_2026-11-20_ovo_bench_8k_baselines.md` (addendum) |
+| Tab. ablation (detail store) | ovo-150 | `m150.py` | `an150.py` | report 150 |
+| Tab. segments (gates, w/o adapters, earlier write path, own vs other) | ovo-151 | `m151.py` | `an151.py` | report 151 |
+| Single-segment read (§ segments) | ovo-145 | `m145.py` eval part | `an145.py` → `results/r145/an145_out.md` | `145_2026-11-18_lora_on_t002_projector.md` |
+| Option-preference analysis (§ analysis) | – | `analysis_option_bias_20261121.py`, `analysis_pickA_20261121.py` (read the ovo-149 and ovo-153 outputs; no GPU) | `results/r153/option_bias_out.txt` | report 153 erratum |
+| Appendix "Development subset" (314 LVBench questions) | ovo-100 to ovo-127 | `m100*.py` … `m127.py` | see each report | reports 100–127 |
+
+## Not in git
+
+Data (`data/`, `experiments/ovo_bench/data/`), per-question results (`results/`), logs and weights are on Spartan at the same
+relative paths under `/data/gpfs/projects/punim2888/InteractionMEM-TTT/`. Public sources are downloaded, not copied:
+LVBench, Video-MME (HF `lmms-lab/Video-MME`), OVO-Bench, Vript, VideoMarathon, `Qwen/Qwen3.5-2B`, `tencent/WeMM-Embedding-2B`.

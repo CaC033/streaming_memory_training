@@ -1,5 +1,7 @@
 # HANDOFF — streaming long-video memory (InteractionMEM-TTT)
 
+> 2026-11-21: for the scripts behind each table of the current ACL draft (full LVBench, Video-MME, OVO-Bench; ovo-145 to ovo-154) see [`PAPER_CODE_MAP.md`](PAPER_CODE_MAP.md). The code map below covers the earlier experiments.
+
 Entry point for a new agent or collaborator. Written 2026-11-13, at commit time of ovo-111 (running). Read this file, then
 [`AGENTS.md`](../AGENTS.md) (binding working rules), then only the report you need. Every number below is copied from the file
 named next to it; paths are relative to `experiments/ovo_bench/` unless they start with `experiments/`, `docs/` or `$`.

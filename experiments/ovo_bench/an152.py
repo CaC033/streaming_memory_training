@@ -2,7 +2,7 @@
 carved store + segments); r0 = the carved store of the best-version stream (equal bytes). Answer = argmax over the question's n options (5 letter scores).
 Main = original order; supplementary = mean over the cyclic orders the job ran (min(n, 4)). Paired within job, video-clustered bootstrap (10,000, seed 0)."""
 import json, glob, sys, collections, numpy as np
-E = sys.argv[1]; B = '/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/ovo_bench'; R = f'{B}/results/r{E}'; SUB = {'152': 'ovo', '153': 'vmme'}[E]; GRP = {'152': 'track', '153': 'track'}[E]
+E = sys.argv[1]; B = '/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/ovo_bench'; R = f'{B}/results/r{E}'; SUB = {'152': 'ovo', '153': 'vmme'}[E]; GRP = 'track'
 OUT = []; P = lambda *a: OUT.append(' '.join(str(x) for x in a)); Q = {}; V = {}
 for f in glob.glob(f'{R}/{SUB}/*.jsonl'):
     for l in open(f):
@@ -18,6 +18,9 @@ def boot(d, sel=None, n=10000):
     b = S[r.integers(0, len(u), (n, len(u)))].sum(1); return float(d.sum()), float(np.percentile(b, 2.5)), float(np.percentile(b, 97.5))
 fm = lambda t: f'{t[0]:+.1f} [{t[1]:+.1f}, {t[2]:+.1f}]'
 ROWS = [('full', '2B 全部 KV（存储不设上限）'), ('b1', '2B 只用细节库（B1，8K）'), ('g0.2:X:P:own', '最佳版本：细节库（扣出片段区）+ 片段（T002 投影层 + ovo-145 LoRA）')]
+if E == '153':   # ovo-153 has no separate b1 stream: the store-alone row is r0 (same stream as the best version, segment section carved out, equal bytes)
+    for i in Q: Q[i]['lg'].update({k.replace('r0@', 'b1@'): v for k, v in Q[i]['lg'].items() if k.startswith('r0@')})
+    ROWS[1] = ('b1', '2B 只用细节库（8K，与最佳版本同存储总量：扣出片段区、不读片段）')
 name = {'152': 'OVO-Bench（回溯 + 实时）', '153': 'Video-MME（不加字幕）'}[E]
 P(f'# ovo-{E} 汇总（an152.py {E} 输出）：{name}\n'); P(f'题数 {len(ids)}；视频 {len(V)}；GPU：' + '、'.join(f'{g} {n}' for g, n in collections.Counter(x['gpu'].replace('NVIDIA ', '') for x in V.values()).items()) + '\n')
 for nm, allo in (('原选项顺序（主数）', False), ('各选项顺序平均（补充）', True)):

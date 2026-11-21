@@ -13,7 +13,8 @@ run on any machine, data and code map, open items), then read [`AGENTS.md`](AGEN
 - Records: `experiments/ledger.csv` (one row per experiment), `experiments/RUNNING.md` (in-flight work),
   `experiments/<dir>/reports/NN_*.md` (one frozen report per experiment), `experiments/{SYNTHESIS,STATE,DESIGN,INDEX}.md`,
   `closed.md`, `superseded.md` (these last ones were written for the 9B line, up to 2026-11-05).
-- Code that jobs run: `experiments/ovo_bench/*.py` (current line: `m100lib.py` … `m111t.py`, see the code map in HANDOFF),
+- Paper table → script, analysis output and report: [`docs/PAPER_CODE_MAP.md`](docs/PAPER_CODE_MAP.md) (ACL draft as of 2026-11-21).
+- Code that jobs run: `experiments/ovo_bench/*.py` (current line: `m100lib.py` … `m154g.py`; older code map in HANDOFF),
   `experiments/memory_splice/memc*.py` (model loading). `streammem/` and `scripts/` are a cleaner, not yet verified copy of the
   9B pipeline that no job uses.
 - Cluster notes: `docs/spartan.md`, `docs/pitfalls.md`; Spartan SLURM specifics for the 2B line: HANDOFF Appendix A.
