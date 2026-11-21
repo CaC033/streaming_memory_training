@@ -1,7 +1,7 @@
-"""ovo-153 (2026-11-19, no training): Video-MME (no subtitles, 2,700 MC, 900 videos, questions at the video end) = m152.py verbatim with the question
-file data/videomme/vmme_stream.jsonl and output results/r153. Rows: full KV, b1 (detail store alone), r0 (carved store) + best version (X own, gate 0.2).
-m152 docstring follows."""
-"""ovo-152 (2026-11-19, no training): OVO-Bench backward + real-time (data/videomme/vmme_stream.jsonl, 1,468 MC, 512 videos) on Qwen3.5-2B. Each question is
+"""ovo-153 (2026-11-20, no training): Video-MME, all 900 videos / 2,700 MC (short / medium / long, no subtitles; user 2026-11-20: full benchmark), questions at the video end. Code = m152.py (ovo-152, incl. its budget-check patch) with: question file
+data/videomme/vmme_stream.jsonl (all tracks); tiles results/r153/tiles; two streams only (user 2026-11-20): full = full KV, and the best-version
+stream, whose r0 read (segment section carved out, not read) is the store-alone row at equal bytes. m152 docstring follows."""
+"""ovo-152 (2026-11-19, no training): OVO-Bench backward + real-time (data/ovo_mcq_rtbt.jsonl, 1,468 MC, 512 videos) on Qwen3.5-2B. Each question is
 asked at its own time: the stream runs to the video's last question time and at chunk nvis(realtime)-1 the questions of that time are read from the
 current cache (the stream is causal, so this equals streaming up to that time). Per video, three streams (m100lib.stream100, unchanged):
   full = full KV (all 6 full-attention layers keep everything: facl 1, no budget)
@@ -12,7 +12,7 @@ Prompt = LVBench prompt with letters A-E; scores = 5 letter scores (m90lib.lscor
 cyclic rotations k = 0 .. min(n, 4) - 1; main score = original order. No other-video control (user 2026-11-19: other benchmarks run baselines + best version only).
 Tiles: results/r153/tiles (m152w.py). Smoke: --smoke N."""
 import os, sys, json, time, argparse
-ap = argparse.ArgumentParser(); ap.add_argument('--part', type=int, default=0); ap.add_argument('--nparts', type=int, default=1); ap.add_argument('--outdir', default='results/r153/vmme'); ap.add_argument('--smoke', type=int, default=0)
+ap = argparse.ArgumentParser(); ap.add_argument('--part', type=int, default=0); ap.add_argument('--nparts', type=int, default=1); ap.add_argument('--outdir', default='results/r153/vmme'); ap.add_argument('--smoke', type=int, default=0); ap.add_argument('--only8k', type=int, default=0); ap.add_argument('--vlist', default=''); ap.add_argument('--gpu', default='')
 args = ap.parse_args(); sys.argv = [sys.argv[0]]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from m104lib import *
@@ -44,6 +44,20 @@ def write_pre(soft, pos0):   # m149 / m130 write_pre verbatim
     resetq(); e = torch.cat([EV[:1], soft, EV[1:]])[None]; p = (pos0 + torch.arange(GWS, device=DEV)).view(1, 1, -1).expand(3, 1, -1)
     with LZ.on(): lm(inputs_embeds=e, position_ids=p, past_key_values=cq, use_cache=True)
     E = {li: (cq.layers[li].keys[:, :, NQ[li]:].clone(), cq.layers[li].values[:, :, NQ[li]:].clone()) for li in FULL}; resetq(); return E
+# ovo-152 patch (2026-11-19): stream100 verbatim except the equal-bytes check. A question in the first ~10 s can see a finished segment before any entry
+# has left the recent window, so nothing can be carved for it; the check is relaxed to the hard cap (6 layers x MBUD) and the overshoot is recorded.
+import inspect, m100lib as _m100
+_src = inspect.getsource(_m100.stream100).replace('def stream100', 'def stream152').replace("assert tot <= btot, ('budget', k, tot, btot)", "assert tot <= max(btot, NL * MBUD), ('budget', k, tot, btot)")
+assert 'max(btot, NL * MBUD)' in _src; exec(_src, _m100.__dict__); stream100 = _m100.stream152
+# 2026-11-20 (user chose A): add the ovo-154 8K baselines in the same job. Brec = keep newest, Brand = random keep; only the retention score of entries
+# leaving the recent window changes (RETSC, verbatim from m154.py). mode 'score' returns the frozen later-use score unchanged, so full / r0 are as before.
+RETS = {'mode': 'score'}
+def RETSC(ru, lv, NKV):
+    if RETS['mode'] == 'recent': return lv[None].expand(NKV, -1).float()
+    if RETS['mode'] == 'rand': return torch.rand(NKV, len(lv), device=DEV)
+    return ru
+_src4 = _src.replace('def stream152', 'def stream154').replace('cscr = torch.cat([oscr[j], ruse[j][:, :nf]], 1)', 'cscr = torch.cat([oscr[j], RETSC(ruse[j][:, :nf], lv, NKV)], 1)')
+assert 'RETSC(' in _src4 and 'max(btot, NL * MBUD)' in _src4; _m100.RETSC = RETSC; exec(_src4, _m100.__dict__); stream100 = _m100.stream154
 FIRST = [True]
 def one(v):
     t0 = time.time(); V = Vid(v, all_frames=True); assert V.nC == need[v]; Bc = build_inp(V.arr, list(range(V.nC)), V.nC); V.arr = None
@@ -56,7 +70,7 @@ def one(v):
     u = VALL[(VALL.index(v) + 1) % len(VALL)]; Wu = np.load(f'{TLD}/{STEM(u)}.npz')['tile'].astype(np.float32); io = [min(int(t * len(Wu) / nT), len(Wu) - 1) for t in range(nT)]
     with torch.no_grad(): SOFT = {'own': PRJ(torch.from_numpy(z['tile'].astype(np.float32)).to(DEV))}
     TPOS = [maxpos(S, ke) + 1 for ke in kends]; t1 = time.time()
-    RAW = {s_: [write_pre(SOFT[s_][t], TPOS[t]) for t in range(nT)] for s_ in ('own',)}   # user 2026-11-19: baselines + best version only, no other-video control; tim['prefix_writes'] = round(time.time() - t1, 1)
+    RAW = {s_: [write_pre(SOFT[s_][t], TPOS[t]) for t in range(nT)] for s_ in ('own',)}; tim['prefix_writes'] = round(time.time() - t1, 1)   # user 2026-11-19: baselines + best version only, no other-video control
     def reads(name, k, cache, seg=False):
         mp = maxpos(S, k); nTk = sum(1 for ke in kends if ke <= k); SEC = None
         if seg and nTk > 0:
@@ -71,23 +85,25 @@ def one(v):
                         for s_ in ('own',): LG[i][f'g{GV}:X:P:{s_}@o{kk}'] = rd(cache, mp, SID[(i, kk)], *SEC[s_]) if SEC is not None else LG[i][f'{name}@o{kk}']
                     finally: MG.GATE['g'].data.zero_()
     with torch.no_grad():
-        for name, facl, nsched, nsec, seg in (('full', [1] * len(FULL), [10 ** 12] * nC, [0] * nC, False), ('b1', None, [min(MBUD, S['spans'][k][1]) for k in range(nC)], [0] * nC, False),
-                                              ('r0', None, [min(MBUD, S['spans'][k][1]) for k in range(nC)], nsec_schedule(kends, nC, GWS, GMAX * GWS), True)):
-            t1 = time.time()
+        for name, facl, nsched, nsec, seg in [x for x in (('full', [1] * len(FULL), [10 ** 12] * nC, [0] * nC, False),                                               ('r0', None, [min(MBUD, S['spans'][k][1]) for k in range(nC)], nsec_schedule(kends, nC, GWS, GMAX * GWS), True), ('Brec', None, [min(MBUD, S['spans'][k][1]) for k in range(nC)], [0] * nC, False), ('Brand', None, [min(MBUD, S['spans'][k][1]) for k in range(nC)], [0] * nC, False)) if (not args.only8k or x[0] in ('Brec', 'Brand'))]:
+            t1 = time.time(); RETS['mode'] = {'Brec': 'recent', 'Brand': 'rand'}.get(name, 'score')
             def hook(k, cache, name=name, seg=seg):
                 if k in KQ: reads(name, k, cache, seg)
             cache, lay, st = stream100(S, 0, VCc, nsched, nsec, hook=hook, facl=facl); tim[f'stream_{name}'] = round(time.time() - t1, 1)
+            if name == 'r0': SM['r0_over_base_max'] = st['over_base_max']
             if name == 'full': SM['full_old_per_layer'] = [d['old'] for d in lay]; SM['full_evictions'] = st['n_evict']
             del cache; torch.cuda.empty_cache()
-    if FIRST[0]: SM['pass'] = bool(SM['full_evictions'] == 0); print('CHECK', json.dumps(SM), flush=True); FIRST[0] = False
+    if FIRST[0]: SM['pass'] = bool(SM.get('full_evictions', 0) == 0); print('CHECK', json.dumps(SM), flush=True); FIRST[0] = False
     rows = [dict(kind='q', id=i, video=v, task=QALL[i]['task'], track=QALL[i]['track'], gt=QALL[i]['gt'], n_opt=len(QALL[i]['options']), realtime=QALL[i]['realtime'], lg=LG[i]) for i in qs]
     vrow = dict(kind='video', video=v, other=u, nC=nC, nT=nT, P=P, sec=tim, smoke=SM, gb_peak=round(torch.cuda.max_memory_allocated() / 1e9, 1), gpu=GPU, job=JOB, node=NODE, total=round(time.time() - t0, 1))
     with open(f'{OD}/{STEM(v)}.jsonl.tmp', 'w') as fo:
         for r_ in rows + [vrow]: fo.write(json.dumps(r_) + '\n')
     os.replace(f'{OD}/{STEM(v)}.jsonl.tmp', f'{OD}/{STEM(v)}.jsonl')
     ok = lambda r, k: int(np.argmax(r['lg'][k + '@o0'][:r['n_opt']]) == r['gt'])
-    print(v, 'chunks', nC, 'q', len(qs), 'sec', tim, 'total', round(time.time() - t0, 1), 'right_o0', {k: sum(ok(r, k) for r in rows) for k in ('full', 'b1', 'r0', 'g0.2:X:P:own')}, flush=True)
+    print(v, 'chunks', nC, 'q', len(qs), 'sec', tim, 'total', round(time.time() - t0, 1), 'right_o0', {k: sum(ok(r, k) for r in rows) for k in ('full', 'r0', 'g0.2:X:P:own', 'Brec', 'Brand') if k + '@o0' in rows[0]['lg']}, flush=True)
     del S; torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats()
+if args.vlist:   # fill pass: videos answered before the 8K baselines were added, rerun Brec/Brand only on the same GPU type
+    VL = [l.strip() for l in open(args.vlist) if l.strip()]; vids = VL[args.part::args.nparts]; assert args.only8k and args.gpu in GPU, ('fill', GPU, args.gpu)
 print('videos', len(vids), flush=True)
 for v in vids:
     if not os.path.exists(f'{OD}/{STEM(v)}.jsonl'): one(v)

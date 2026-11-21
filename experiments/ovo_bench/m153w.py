@@ -1,6 +1,6 @@
-"""ovo-153 (c): m152w.py with the Video-MME question file (data/videomme/vmme_stream.jsonl, 2,700 MC on 900 videos, questions at the video end);
+"""ovo-153 (c): m152w.py on Video-MME, all 900 videos (data/videomme/vmme_stream.jsonl);
 output results/r153/tiles/<videoID>.npz."""
-"""ovo-152 (c): m149w.py with the OVO-Bench question file (data/videomme/vmme_stream.jsonl, backward + real-time, 1,468 MC on 512 videos); tiles up to the
+"""ovo-152 (c): m149w.py with the OVO-Bench question file (data/ovo_mcq_rtbt.jsonl, backward + real-time, 1,468 MC on 512 videos); tiles up to the
 last question time of each video; output results/r153/tiles/<video_rel with / -> __>.npz. Everything else m149w verbatim."""
 """ovo-149 (c): WeMM-Embedding-2B 30-s tiles only, for the LVBench videos that results/r101/r83v/v does not cover. Code = m101w.py (ovo-101) verbatim for
 the encoder, run(), vconv() and decode() (2 fps frames at k+0 / k+0.5 s, WeMM per-frame size <= 256*32*32, instruction 'Understand the content of the provided
