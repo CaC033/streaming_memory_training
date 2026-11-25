@@ -1,9 +1,0 @@
-1232 30 results/grid_1232_30.jsonl
-1233 30 results/grid_1233_30.jsonl
-2672 0 results/grid_2672_0.jsonl
-2672 15 results/grid_2672_15.jsonl
-2673 1 results/grid_2673_1.jsonl
-2673 5 results/grid_2673_5.jsonl
-2673 30 results/grid_2673_30.jsonl
-1225 30 results_ctrl/grid_1225_30_w192.jsonl
-1232 15 results_ctrl/grid_1232_15_w192.jsonl

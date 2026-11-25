@@ -50,23 +50,29 @@ by 5.9 (3.7 to 8.1). The segment path adds 6.3 points on LVBench (4.1 to 8.6), b
 not depend on the content of the segments, so we report segments as an optional module and do not claim that they store
 video content. See the paper for the full analysis.
 
-## Repository layout
+## Code
 
-| Path | Contents |
-|---|---|
-| `experiments/ovo_bench/m100lib.py` | the streaming loop with the detail store (`stream100`) |
-| `experiments/ovo_bench/m150.py` … `m154g.py` | evaluation scripts behind the paper tables (LVBench, Video-MME, OVO-Bench) |
-| `experiments/ovo_bench/an150.py` … `an154g.py` | analysis scripts that print the tables |
-| `experiments/memory_splice/memc*.py` | model loading |
-| `tasks/T002_code/` | stage 1 projector training for the segment path (standalone, with its own README) |
-| `docs/PAPER_CODE_MAP.md` | **paper table → eval script → analysis script → report** |
-| `experiments/*/reports/` | one frozen report per experiment |
-| `docs/demo/`, `docs/assets/` | the demo above |
+All scripts are in `experiments/ovo_bench/`; model loading is in `experiments/memory_splice/memc.py`.
 
-The repository is the working record of the project: it also contains earlier experiments, internal notes and task briefs
-(`docs/HANDOFF.md`, `AGENTS.md`, `tasks/`, `experiments/ledger.csv`). `streammem/` and `scripts/` are an unverified copy of an
-earlier 9B pipeline that no reported result uses.
-Collaborators continuing the project should start with [`docs/HANDOFF.md`](docs/HANDOFF.md).
+| Paper item | Evaluation | Analysis |
+|---|---|---|
+| LVBench: Recent, Random, Later-Use Memory (store) | `m150.py` | `an150.py` |
+| LVBench: store + segments | `m151.py` | `an151.py` |
+| LVBench: Full KV | `m115a.py` | – |
+| LVBench: DeltaS (2B) | `m156.py` | `an156.py` |
+| Video-MME: all rows except DeltaS | `m153.py` | `an153.py` |
+| Video-MME: DeltaS (2B) | `m160.py` | `an160.py` |
+| OVO-Bench: Full KV, store, store + segments | `m152.py` | `an152.py` |
+| OVO-Bench: Recent, Random | `m154.py`, `m154g.py` | `an154g.py` |
+| Option-preference analysis | – | `analysis_option_bias_20261121.py`, `analysis_pickA_20261121.py` |
+
+Shared code: `m100lib.py` (streaming loop with the detail store, `stream100`), `m90lib.py` (segment schedule, question
+read), `m38lib.py` (frame reader, prompt), `m104lib.py`, `m110lora.py` (K/V adapters), `m111g.py` (gated segment read).
+Segment path: WeMM segment vectors `m149w.py` / `m152w.py` / `m153w.py`; stage 1 projector training
+[`tasks/T002_code/`](tasks/T002_code/); stage 2 K/V adapter training `m145.py`. Each script's docstring says what it changes
+relative to its parent script.
+
+The development history, experiment reports and notes are on the [`dev`](https://github.com/RenaGao/streaming_memory_training/tree/dev) branch.
 
 ## Setup
 
@@ -82,9 +88,9 @@ huggingface-cli download tencent/WeMM-Embedding-2B --local-dir models/WeMM-Embed
 ```
 
 Benchmarks (not included): [LVBench](https://github.com/THUDM/LVBench), [Video-MME](https://huggingface.co/datasets/lmms-lab/Video-MME),
-[OVO-Bench](https://github.com/JoeLeelyf/OVO-Bench). The scripts read question files such as
-`experiments/ovo_bench/data/lvb_full_stream.jsonl` (one row per question, with the video path); the expected files and their
-sizes are listed in `docs/HANDOFF.md` §e.6.
+[OVO-Bench](https://github.com/JoeLeelyf/OVO-Bench). The scripts read one question file per benchmark from
+`experiments/ovo_bench/data/` (`lvb_full_stream.jsonl`, `videomme/vmme_stream.jsonl`, `ovo_mcq_rtbt.jsonl`; one row per
+question with its video path and question time).
 
 ```bash
 export SMT_ROOT=$PWD                              # repository root (scripts default to the authors' cluster path)
@@ -112,4 +118,4 @@ A BibTeX entry will be added with the arXiv version.
 
 ## License
 
-Code: [MIT](LICENSE). Vendored flash-linear-attention, models and datasets: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Code: [MIT](LICENSE). Models and datasets: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

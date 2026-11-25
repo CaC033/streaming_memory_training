@@ -1,8 +1,0 @@
-measurement,current,why_needed,in_draft
-"answer-position hidden states, all layers, all 1114 q",rep_textstream 122 q / 8 videos; rep_ttt 58 q / 4 videos,drift and probe analyses currently rest on 11% of questions,yes
-full 4-option logit lens per layer,only p(correct) per layer,cannot tell which option wins at each layer or when the correct one overtakes,yes
-"per-head, unrounded attention to evidence","head-averaged, 5-decimal rounding (6-9% of evidence shares at the floor)",enrichment differences could sit in a few heads; boosting all heads equally may be the wrong lever,yes
-attention on caption KV vs other-video caption KV for all 1114 q,rep_textstream 122 q,content control at the attention level,yes
-attention and hidden states under evidence boost x16,lvb_boost stores only summed evidence mass,to see which layers the boost changes and whether the decision layer moves,yes
-attention restricted to answer-bearing tokens (not whole evidence chunk),evidence defined at 16 s chunk level,a read failure can only be claimed if the answer tokens themselves are in memory,"no (needs token-level answer grounding, e.g. OCR or grounding boxes; not drafted)"
-full-context question attention on all evicted tokens for all 1114 q,"lvb_route3 diag (989 q, summary only) and cdata (uid order unverified)",is the full-context model itself targeted when wrong?,no

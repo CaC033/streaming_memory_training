@@ -1,7 +1,0 @@
-train 206 test 314  longest-correct share train 0.63 test 0.33
-t=1 |ga|=0.1398 |ha|=0.1398 gb=-0.6990 hb=+0.0170 kappa=+0.435 projected fmt |g|=0.0789 projected content g=-0.7064
-t=2 |ga|=0.0933 |ha|=0.1366 gb=-0.3812 hb=+0.0802 kappa=-0.619 projected fmt |g|=0.1778 projected content g=-0.3315
-t=5 |ga|=0.0509 |ha|=0.1142 gb=-0.2045 hb=+0.1393 kappa=-0.656 projected fmt |g|=0.1253 projected content g=-0.1131
-t=20 |ga|=0.0176 |ha|=0.0683 gb=-0.1143 hb=+0.1844 kappa=-0.523 projected fmt |g|=0.0463 projected content g=-0.0178
-t=50 |ga|=0.0207 |ha|=0.0489 gb=-0.0933 hb=+0.1953 kappa=-0.456 projected fmt |g|=0.0256 projected content g=-0.0043
-t=150 |ga|=0.0196 |ha|=0.0476 gb=-0.0787 hb=+0.2054 kappa=-0.377 projected fmt |g|=0.0161 projected content g=-0.0013

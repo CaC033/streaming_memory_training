@@ -1,7 +1,8 @@
 """ovo-160 analysis -> results/r160/an160_out.md. DeltaS (2B) on Video-MME, original option order; other rows from ovo-153 (results/r153/vmme, same questions).
 Paired differences vs Ours (store, r0) with a video-level bootstrap (10,000, seed 0)."""
+import os
 import json, glob, numpy as np, collections
-B_ = '/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/ovo_bench'; OUT = []; P = lambda *a: OUT.append(' '.join(str(x) for x in a))
+B_ = os.environ.get('SMT_ROOT', '/data/gpfs/projects/punim2888/InteractionMEM-TTT') + '/experiments/ovo_bench'; OUT = []; P = lambda *a: OUT.append(' '.join(str(x) for x in a))
 def load(d):
     Q = {}
     for f in glob.glob(d + '/*.jsonl'):

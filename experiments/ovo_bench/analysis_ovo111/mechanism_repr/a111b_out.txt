@@ -1,6 +1,0 @@
-2048 own mean proj on LVBench bias dir 0.188 rho(G) -0.141 G<=med 0.368 G>med -0.044 G range 21 51 median 47.0
-2048 other mean proj on LVBench bias dir 0.215 rho(G) -0.093 G<=med 0.302 G>med 0.103 G range 21 51 median 47.0
-2048 zero mean proj on LVBench bias dir 0.280 rho(G) -0.165 G<=med 0.381 G>med 0.150 G range 21 51 median 47.0
-8192 own mean proj on LVBench bias dir 0.441 rho(G) -0.075 G<=med 0.572 G>med 0.274 G range 21 51 median 47.0
-8192 other mean proj on LVBench bias dir 0.506 rho(G) -0.031 G<=med 0.538 G>med 0.465 G range 21 51 median 47.0
-8192 zero mean proj on LVBench bias dir 0.261 rho(G) -0.121 G<=med 0.307 G>med 0.203 G range 21 51 median 47.0

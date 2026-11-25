@@ -1,6 +1,0 @@
-gates |g| per layer max/mean [0.24799999594688416, 0.3619999885559082, 0.23999999463558197, 0.13899999856948853, 0.15600000321865082, 0.17299999296665192] [0.09700000286102295, 0.1720000058412552, 0.1379999965429306, 0.04500000178813934, 0.08399999886751175, 0.0560000017285347]
-logit gap ev - max(other groups) nats: mean -2.12 median -2.05 p90 -0.73 ; share with gap >= log(G-1)+1=4.91: 0.0000 ; log(ev share/uniform) mean -0.423
-LVB WeMM top1: evidence 30-s tile 182, evidence merged group 165, best-over-groups 144, other video ev group 71 (of 314)
-evidence group size (tiles): mean 2.04, share merged (>1 tile) 0.87
-VAL 209: p(correct) own - evidence-groups-swapped (lambda 1 vs 0): mean +0.0026, median +0.0001, |.|>0.01 in 66 q, answer changed in 0 q
-VAL 209: p(correct) own - other (whole section): mean +0.0093; evonly_m - mean: mean +0.0132

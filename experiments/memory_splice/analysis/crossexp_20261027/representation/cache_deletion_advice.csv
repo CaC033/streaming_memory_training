@@ -1,8 +1,0 @@
-path,size_GB,used_in_this_analysis,what_is_lost,needed_by_rep_all_DRAFT
-memory_splice/results/lab,40.4,no,"ms-12/13 reruns; per-chunk layer-8 visual features for 76 LVBench videos (re-creatable by one streaming pass, about 1 GPU-day)",no
-memory_splice/results/lab2,24.3,"no (the localisation results used here live in results/loc/probe and loc/*_ranks.jsonl, not in lab2)","ms-43/45 index training reruns; multi-layer per-chunk features (loc/feat.pt, 1.26 GB, keeps the 8-layer chunk features actually used by the index)",no
-memory_splice/results/lab3,12.5,no,ms-13 stage 4b scorer training; question-free future-attention targets per sampled token,no
-memory_splice/results/cdata,67.7,no,the only full-context question attention over ALL evicted tokens per question besides lvb_route3 diag (needed to ask whether full-context attention is targeted on wrong answers); per-query uid order is unverified,no
-memory_splice/results/rcache,26.0,no,ms-15 merged-token reader reruns and ms-51 merged-vs-real key analysis (closed direction),no
-malow_control/data/lvb_frame_cache,42.8,no,nothing unique: re-decodable from mp4 (malow_control/data/lvb_videos); slower MaLoW reruns,no
-lvu_oracle_ecbench/data/frames1fps,22.9,no,"nothing unique: re-decodable from videos_raw; oracle runners read frames here, so re-decode with the same torchcodec settings to keep identical frames across models",no

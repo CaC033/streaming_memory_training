@@ -1,6 +1,0 @@
-## Trained state / Option C memory + raw details (2026-10-22)
-Scripts: tstate_nq.py, tstate_lvb.py, analyze_tstate_nq.py; eval_cr.py, analyze_cr.py. Outputs results/tstate_nq_summary.csv, results/tstate_lvb_summary.csv, results/cr_summary.csv.
-- NExT-QA splice (300 q x 2 asks): window only base 0.473 / trained DeltaNet state (b_mem) 0.572; window + raw 5%: base 0.647, trained state 0.640 (-0.007 [-0.058, +0.045]). Clearing the state with raw present costs 0.078-0.088 (base and trained).
-- LVBench (1114 q, raw 4096): base 0.469, trained state 0.432 (-0.038 [-0.063, -0.011]); window only 0.385 vs 0.356. Base model state cleared + raw 0.434 (-0.035). The DeltaNet LoRA does not transfer; the base DeltaNet state is useful.
-- Option C memory (asks at 120/240/480 s): memory minus window c_mem +0.063, r_cosine +0.051, r_fifo +0.010, r_single +0.012; memory + raw 5% minus raw 5%: +0.004, +0.000, +0.002, +0.002 (all n.s.). Semantic merging beats fifo/single for memory alone (+0.044 / +0.043) but not with raw present (+0.007 / -0.012).
-- Conclusion: memory trained without raw details stores what raw details already contain; train with raw present + other-video contrast (memc4.py / train_c4.py).

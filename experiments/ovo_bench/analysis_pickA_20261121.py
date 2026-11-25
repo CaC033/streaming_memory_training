@@ -1,5 +1,6 @@
+import os
 import json,glob,collections,numpy as np
-B='/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/ovo_bench/results'
+B=os.environ.get('SMT_ROOT', '/data/gpfs/projects/punim2888/InteractionMEM-TTT') + '/experiments/ovo_bench/results'
 Q={}
 for f in glob.glob(B+'/r153/vmme/*.jsonl'):
     for l in open(f):

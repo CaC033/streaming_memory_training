@@ -1,2 +1,0 @@
-ovo-111 314 {'none': 156, 'own': 164, 'none+bias': 171, 'own-bias': 149, 'other': 162}
-ovo-107 314 {'none': 158, 'own': 178, 'none+bias': 166, 'own-bias': 149, 'other': 178}

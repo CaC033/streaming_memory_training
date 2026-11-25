@@ -1,8 +1,0 @@
-usable train mc questions with text+tiles 4761 of 13283
-plain set 4761 longest-correct share 0.54  reweighted share 0.25
-rotation groups 2812 copies 11248
-plain                    fmt(ntok/10,longest,yes)=[+3.06,+0.65,+1.36] pos=[-0.06,+0.04,-0.05] b=+0.474 | LVB fmt+content own 141 other 100 own-other +41 | with no-read scores own 171 other 156 own-other +15 picks-longest 0.49
-reweighted (simplest)    fmt(ntok/10,longest,yes)=[+2.77,-0.56,-0.49] pos=[-0.06,+0.02,-0.06] b=+0.464 | LVB fmt+content own 151 other 65 own-other +86 | with no-read scores own 167 other 155 own-other +12 picks-longest 0.34
-rotation groups          fmt(ntok/10,longest,yes)=[+0.12,+0.03,-0.67] pos=[-0.23,+0.03,+0.01] b=+3.777 | LVB fmt+content own 183 other 70 own-other +113 | with no-read scores own 194 other 133 own-other +61 picks-longest 0.34
-plain + rotation         fmt(ntok/10,longest,yes)=[+0.29,+0.76,+0.76] pos=[-0.05,+0.07,-0.01] b=+1.081 | LVB fmt+content own 172 other 89 own-other +83 | with no-read scores own 191 other 154 own-other +37 picks-longest 0.44
-dose mixing              fmt(ntok/10,longest,yes)=[+1.14,+0.36,+0.45] pos=[-0.05,-0.00,-0.02] b=+0.282 | LVB fmt+content own 153 other 97 own-other +56 | with no-read scores own 171 other 166 own-other +5 picks-longest 0.41

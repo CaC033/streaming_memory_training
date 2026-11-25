@@ -1,3 +1,4 @@
+import os
 import json,glob,collections,numpy as np,sys
 def load(pat):
     Q={}
@@ -20,7 +21,7 @@ def run(Q,K,grp):
         for t in sorted(set(tr)):
             mm=tr==t; line+=f' | {t}: {acc[mm].sum()}->{cal[mm].sum()}/{mm.sum()}'
         print(line)
-B='/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/ovo_bench/results'
+B=os.environ.get('SMT_ROOT', '/data/gpfs/projects/punim2888/InteractionMEM-TTT') + '/experiments/ovo_bench/results'
 QV=load(B+'/r153/vmme/*.jsonl')
 for f in glob.glob(B+'/r153/vmme_b/*.jsonl'):
     for l in open(f):

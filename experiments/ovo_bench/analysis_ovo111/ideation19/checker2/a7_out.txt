@@ -1,6 +1,0 @@
-VAL own_2048-none: slope per option token +0.436 logit, corr +0.488, sd of centred delta 1.283
-VAL other_2048-none: slope per option token +0.389 logit, corr +0.465, sd of centred delta 1.201
-VAL mean_2048-none: slope per option token +0.379 logit, corr +0.485, sd of centred delta 1.122
-VAL zero_2048-none: slope per option token +0.247 logit, corr +0.433, sd of centred delta 0.821
-VAL: within-question corr of option similarity, own-video evidence vs other-video same slot: -0.033
-LVB: within-question corr of option similarity, own-video evidence vs other-video same slot: +0.100

@@ -1,5 +1,0 @@
-[{"name": "fixed time", "rule": "time"},
- {"name": "oracle: all evidence chunks in one dedicated unit, rest by time", "rule": "oracle_ev"},
- {"name": "oracle: each evidence visit in its own unit, rest by time", "rule": "oracle_visit"},
- {"name": "semantic, layer 23 centered, merge most similar adjacent pair", "rule": "agg_adj", "layer": 23, "center": true},
- {"name": "semantic, layer 23 centered, join previous unit if similarity > 0.2", "rule": "adj_thr", "layer": 23, "tau": 0.2, "center": true}]

@@ -1,9 +1,0 @@
-## Unified KV design: results (uni_cache.py, uni_reader.py, analyze_uni.py, results/lvb_unified; 1114 q, 76 videos, 2 folds by video; 2026-10-25)
-Window 4096 + carried state + bounded store of real KV read in place (no re-encoding). Store pruned online to the top 8192 by later-use. Full KV (teacher) 0.601, window 0.386.
-- Base model: most-used tokens 1024 / 2048 / 4096 / 8192: 0.426 / 0.450 / 0.475 / 0.505; grouped representatives + count: 0.452 / 0.489 / 0.508 / 0.518. Grouped - tokens: +0.026 [+0.003, +0.051], +0.040 [+0.015, +0.065], +0.033 [+0.008, +0.058], +0.014 [-0.014, +0.039].
-- Count: grouped 4096 with count - without +0.024 [+0.005, +0.043]. Grouped store of another video 0.344 (below window): own - other +0.164 [+0.129, +0.199].
-- Reader LoRA: trained on grouped, read grouped 4096 0.520 (vs base grouped 4096 +0.012 [-0.013, +0.036]); grouped 8192 0.543; tokens 4096 0.502; window only 0.384. Trained on tokens, read tokens 4096 0.495 (vs base tokens +0.020 [-0.001, +0.042]); grouped 4096 0.522.
-- Pre-registered: fixed-capacity replication +0.033 PASS; stacking 1 (reader on top of grouped) +0.012 FAIL; stacking 2 (grouped on top of reader) +0.025 [-0.005, +0.054] (point estimate passes, CI includes 0). The reader and grouping do not stack; the reader's own gain is smaller than in the Route 2 pilot (+0.020 vs +0.038).
-- Best: reader + grouped 8192 0.543 = 73% of the window-to-full-KV gap with 8192 stored entries (256 MiB; full KV about 183k tokens). Full design (reader + grouped 4096) - most-used tokens 4096 +0.045 [+0.016, +0.074].
-- Read cost: counts are read as copies, so grouped 4096 reads 18,852 entries on average (tokens 4096: 4,092). Bytes are equal; attention reads are not. Base grouped 2048 (10,756 read entries) 0.489 vs tokens 8192 (6,934 entries, more bytes) 0.505.
-- Reader validation accuracy was noisy (5 videos, 0.43-0.54 across epochs).
