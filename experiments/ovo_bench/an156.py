@@ -1,7 +1,8 @@
 """ovo-156 analysis -> results/r156/an156_out.md. Full LVBench. Main = original option order (o0); supplementary = mean of 4 cyclic orders.
 Every row vs base in the same job, video-clustered bootstrap (10,000, seed 0). Cross-job reference: ovo-115 full KV 583 / B1 686 (T001, GCP, m115a)."""
+import os
 import json, glob, collections, numpy as np
-B = '/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/ovo_bench'; R = f'{B}/results/r156'; OUT = []; P = lambda *a: OUT.append(' '.join(str(x) for x in a))
+B = os.environ.get('SMT_ROOT', '/data/gpfs/projects/punim2888/InteractionMEM-TTT') + '/experiments/ovo_bench'; R = f'{B}/results/r156'; OUT = []; P = lambda *a: OUT.append(' '.join(str(x) for x in a))
 Q = {}; V = {}
 for f in glob.glob(f'{R}/lvb/*.jsonl'):
     for l in open(f):
