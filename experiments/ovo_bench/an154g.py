@@ -1,8 +1,8 @@
 """ovo-154 analysis -> results/r154/an154g_out.md. OVO-Bench backward + real-time (1,468 q), each question read at its own time.
 Merges ovo-152 rows (full KV, B1 8K, best version) with ovo-154 8K baselines (Brec = keep newest, Brand = random keep), same videos/questions.
 Main = original option order. Paired, video-clustered bootstrap (10,000, seed 0). Official-style score = per track mean of task accuracies, then mean of tracks."""
-import json, glob, collections, numpy as np
-B = '/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/ovo_bench'; OUT = []; P = lambda *a: OUT.append(' '.join(str(x) for x in a))
+import os, json, glob, collections, numpy as np
+B = os.environ.get('SMT_ROOT', '/data/gpfs/projects/punim2888/InteractionMEM-TTT') + '/experiments/ovo_bench'; OUT = []; P = lambda *a: OUT.append(' '.join(str(x) for x in a))
 Q = {}
 for e, sub in (('152', 'ovo'), ('154', 'ovo')):
     for f in glob.glob(f'{B}/results/r{e}/{sub}/*.jsonl'):

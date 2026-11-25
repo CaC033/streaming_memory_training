@@ -10,6 +10,6 @@
 #SBATCH -o /data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/ovo_bench/logs/m90_%x_%a_%A.out
 export DECORD_EOF_RETRY_MAX=40960 TRITON_CACHE_DIR=/tmp/$SLURM_JOB_ID/triton HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 cd /data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/ovo_bench
-PY=/home/ydai18395/envs/wemm/bin/python
+PY=$HOME/envs/wemm/bin/python
 nvidia-smi --query-gpu=name --format=csv,noheader
 eval "$PY $SCRIPT $ARGS"

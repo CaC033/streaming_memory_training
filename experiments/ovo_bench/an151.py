@@ -1,7 +1,7 @@
 """ovo-151 analysis -> results/r151/an151_out.md. Full LVBench, segment-side ablations of the open-source write side, one stream per video.
 Main = original order; supplementary = mean of 4 cyclic orders; paired within job, video-clustered bootstrap (10,000, seed 0)."""
-import json, glob, collections, numpy as np
-B = '/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/ovo_bench'; R = f'{B}/results/r151'; OUT = []; P = lambda *a: OUT.append(' '.join(str(x) for x in a))
+import os, json, glob, collections, numpy as np
+B = os.environ.get('SMT_ROOT', '/data/gpfs/projects/punim2888/InteractionMEM-TTT') + '/experiments/ovo_bench'; R = f'{B}/results/r151'; OUT = []; P = lambda *a: OUT.append(' '.join(str(x) for x in a))
 Q = {}; V = {}
 for f in glob.glob(f'{R}/lvb/*.jsonl'):
     for l in open(f):

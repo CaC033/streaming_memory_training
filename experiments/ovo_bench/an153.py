@@ -2,8 +2,8 @@
 Rows: full KV (reference), 8K keep-newest (Brec), 8K random (Brand), 8K detail store (r0: best-version stream with the segment section carved out,
 not read; equal bytes), best version (store + segments, T002 projector + ovo-145 LoRA, gate 0.2). Brec/Brand for 130 videos answered before the 8K
 rows were added come from the fill pass (results/r153/vmme_b, same GPU type). Original option order; paired video-clustered bootstrap (10,000, seed 0)."""
-import json,glob,collections,numpy as np
-B='/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/ovo_bench/results'; OUT=[]; P=lambda *a: OUT.append(' '.join(str(x) for x in a))
+import os, json,glob,collections,numpy as np
+B=os.environ.get('SMT_ROOT', '/data/gpfs/projects/punim2888/InteractionMEM-TTT') + '/experiments/ovo_bench/results'; OUT=[]; P=lambda *a: OUT.append(' '.join(str(x) for x in a))
 Q={}; V={}
 for f in glob.glob(B+'/r153/vmme/*.jsonl'):
     for l in open(f):

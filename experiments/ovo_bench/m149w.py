@@ -9,7 +9,7 @@ args = ap.parse_args()
 import numpy as np, torch
 from PIL import Image
 from decord import VideoReader, cpu as dcpu
-B = '/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/ovo_bench'; MP = '/data/gpfs/projects/punim2888/models/WeMM-Embedding-2B'
+B = os.environ.get('SMT_ROOT', '/data/gpfs/projects/punim2888/InteractionMEM-TTT') + '/experiments/ovo_bench'; MP = os.environ.get('WEMM_MODEL', '/data/gpfs/projects/punim2888/models/WeMM-Embedding-2B')   # SMT_ROOT: repo root; WEMM_MODEL: tencent/WeMM-Embedding-2B
 from transformers import AutoModel, AutoProcessor
 from qwen_vl_utils import process_vision_info, smart_resize
 QALL = {x['id']: x for x in map(json.loads, open(f'{B}/data/lvb_full_stream.jsonl'))}

@@ -1,12 +1,12 @@
 """ovo-38 shared code: mainstream encoding (as ovo_stream6 full KV: 2 fps, 2 frames per 1-s chunk, 98-112 visual tokens, chunk
 timestamps k+0.25 s, prompt 'ours'), block prefill, answer pass with capture / patch hooks, logit lens, attention mass."""
 import os, sys, json, math, numpy as np
-sys.path.insert(0, '/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice')
+sys.path.insert(0, os.environ.get('SMT_ROOT', '/data/gpfs/projects/punim2888/InteractionMEM-TTT') + '/experiments/memory_splice')   # SMT_ROOT: repo root (default: the Spartan checkout)
 from memc3 import *            # model, proc, lm, LT, FULL, VTOK, LET, DEV, fwd, build_gpu, maxpos, CAP, apply_rotary_pos_emb
 import torch
 from decord import VideoReader, cpu as dcpu
 from transformers.video_utils import VideoMetadata
-B = '/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/ovo_bench'
+B = os.environ.get('SMT_ROOT', '/data/gpfs/projects/punim2888/InteractionMEM-TTT') + '/experiments/ovo_bench'
 QALL = {x['id']: x for x in map(json.loads, open(f'{B}/data/lvb_full_stream.jsonl'))}
 LIN = [i for i, t in enumerate(LT) if t != 'full_attention']; NL = len(LT)
 TXT0 = 'The following is a video stream, shown in time order.'

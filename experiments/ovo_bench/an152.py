@@ -1,8 +1,8 @@
 """ovo-152 / ovo-153 analysis (argv[1] = 152 or 153) -> results/r15x/an15x_out.md. Rows: full KV, detail store alone (b1), best version (X own, gate 0.2,
 carved store + segments); r0 = the carved store of the best-version stream (equal bytes). Answer = argmax over the question's n options (5 letter scores).
 Main = original order; supplementary = mean over the cyclic orders the job ran (min(n, 4)). Paired within job, video-clustered bootstrap (10,000, seed 0)."""
-import json, glob, sys, collections, numpy as np
-E = sys.argv[1]; B = '/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/ovo_bench'; R = f'{B}/results/r{E}'; SUB = {'152': 'ovo', '153': 'vmme'}[E]; GRP = 'track'
+import os, json, glob, sys, collections, numpy as np
+E = sys.argv[1]; B = os.environ.get('SMT_ROOT', '/data/gpfs/projects/punim2888/InteractionMEM-TTT') + '/experiments/ovo_bench'; R = f'{B}/results/r{E}'; SUB = {'152': 'ovo', '153': 'vmme'}[E]; GRP = 'track'
 OUT = []; P = lambda *a: OUT.append(' '.join(str(x) for x in a)); Q = {}; V = {}
 for f in glob.glob(f'{R}/{SUB}/*.jsonl'):
     for l in open(f):

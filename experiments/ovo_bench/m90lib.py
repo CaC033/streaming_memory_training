@@ -9,7 +9,7 @@ import m78lib
 import torch, numpy as np, torch.nn as nn, torch.nn.functional as Fn
 from decord import VideoReader, cpu as dcpu
 from transformers.video_utils import VideoMetadata
-B = '/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/ovo_bench'; MS = '/data/gpfs/projects/punim2888/InteractionMEM-TTT/experiments/memory_splice'
+B = os.environ.get('SMT_ROOT', '/data/gpfs/projects/punim2888/InteractionMEM-TTT') + '/experiments/ovo_bench'; MS = os.environ.get('SMT_ROOT', '/data/gpfs/projects/punim2888/InteractionMEM-TTT') + '/experiments/memory_splice'   # SMT_ROOT: repo root
 VID = f'{MS}/data/nextqa/NExTVideo'; NL8 = len(FULL); FAC = [2] * 4 + [0] * 4; WN = 1024; MBUD = 8192; EMB = model.get_input_embeddings()
 LET5 = [sorted({proc.tokenizer.encode(L, add_special_tokens=False)[0], proc.tokenizer.encode(' ' + L, add_special_tokens=False)[0]}) for L in 'ABCDE']
 def lscore5(hn):

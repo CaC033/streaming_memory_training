@@ -1,22 +1,115 @@
-# Streaming memory for long videos (InteractionMEM-TTT)
+# Later-Use Memory
 
-Bounded, question-agnostic, online memory for streaming long-video QA on a frozen Qwen3.5 model (Qwen3.5-2B since ovo-100;
-Qwen3.5-9B before). Frames are seen once, in order; what to keep is decided before any question arrives; storage is fixed and
-does not grow with video length. Storage = a detail store of real visual KV entries + a WeMM segment path (one vector per 30 s,
-written as soft-token KV entries into a small section).
+**Bounded streaming video memory with stream-written segment tokens**
 
-**New agent or collaborator: start with [`docs/HANDOFF.md`](docs/HANDOFF.md)** (current system, experiment timeline, how to
-run on any machine, data and code map, open items), then read [`AGENTS.md`](AGENTS.md) (binding working rules).
+<p align="center">
+  <a href="https://renagao.github.io/streaming_memory_training/demo/">
+    <img src="docs/assets/later_use_demo.gif" width="720" alt="A 64-minute video streams past three memories of the same size; at the end each is asked the kids' hair colour">
+  </a>
+  <br>
+  <sub>Click for the interactive demo. One LVBench video (63.8 min), three memories with the same budget. Asked at the end
+  what colour the two kids' hair is (shown at 01:12), Later-Use Memory answers Green (correct); Random and Keep newest answer Black.</sub>
+</p>
 
-## Where things are
-- Tasks for other agents (self-contained briefs): [`tasks/README.md`](tasks/README.md).
-- Records: `experiments/ledger.csv` (one row per experiment), `experiments/RUNNING.md` (in-flight work),
-  `experiments/<dir>/reports/NN_*.md` (one frozen report per experiment), `experiments/{SYNTHESIS,STATE,DESIGN,INDEX}.md`,
-  `closed.md`, `superseded.md` (these last ones were written for the 9B line, up to 2026-11-05).
-- Paper table → script, analysis output and report: [`docs/PAPER_CODE_MAP.md`](docs/PAPER_CODE_MAP.md) (ACL draft as of 2026-11-21).
-- Code that jobs run: `experiments/ovo_bench/*.py` (current line: `m100lib.py` … `m154g.py`; older code map in HANDOFF),
-  `experiments/memory_splice/memc*.py` (model loading). `streammem/` and `scripts/` are a cleaner, not yet verified copy of the
-  9B pipeline that no job uses.
-- Cluster notes: `docs/spartan.md`, `docs/pitfalls.md`; Spartan SLURM specifics for the 2B line: HANDOFF Appendix A.
-- Data, per-question results, logs and weights are not in git; on Spartan they sit at the same relative paths under
-  `/data/gpfs/projects/punim2888/InteractionMEM-TTT/` (sizes and what to copy: HANDOFF §e.6).
+A frozen video-language model watches a long video once, in order, and must answer questions that arrive only afterwards.
+Its key/value (KV) cache cannot grow with the video, so something has to decide which visual entries to keep, before any
+question is known. **Later-Use Memory** keeps the entries that the model itself keeps looking back at.
+
+## Method
+
+The video is processed in chunks. While a visual KV entry $j$ sits in the cache, every later chunk $k$ attends to it with the
+model's ordinary attention weights $A_{q\to j}$. Later-Use Memory adds these weights up over all later chunks:
+
+$$
+u_j \;=\; \sum_{k\,:\,j \in \mathcal{W}_k} \;\sum_{q \in \mathcal{Q}_k} A_{q\to j}
+$$
+
+where $\mathcal{Q}_k$ are the queries of chunk $k$ and $\mathcal{W}_k$ is the set of entries chunk $k$ can see. When the
+detail store is full, each layer and KV head keeps its top-$C$ entries by $u_j$. Nothing is trained: the score is read from
+attention that the frozen model computes anyway. The two same-budget baselines replace only the score: a uniform random
+number (Random) or the token position (Recent, keeps the newest entries).
+
+An optional segment path writes 10 K/V entries per 30-s segment of video into a small section of the cache, while the
+video streams (WeMM-Embedding-2B segment vectors, a trained projector and K/V adapters).
+
+## Results
+
+Qwen3.5-2B, all bounded methods at the same 8K memory budget. Accuracy in %.
+
+| Method | LVBench | Video-MME all | long | medium | short | OVO-Bench |
+|---|---:|---:|---:|---:|---:|---:|
+| Full KV (unbounded, reference) | 37.6 | 59.2 | 41.6 | 62.7 | 73.3 | 52.5 |
+| Recent | 32.9 | 56.1 | 41.9 | 52.9 | 73.7 | 53.1 |
+| Random | 39.5 | 61.2 | 46.6 | 63.4 | 73.7 | 53.0 |
+| DeltaS (2B, our implementation) | 38.7 | 60.1 | 47.2 | 60.1 | 73.1 | – |
+| **Later-Use Memory (store)** | **44.6** | 61.4 | 48.1 | 62.8 | 73.4 | 52.1 |
+| Later-Use Memory (store + segments) | 51.5 | 62.0 | 51.3 | 60.8 | 73.8 | 51.3 |
+
+On LVBench the store is ahead of Recent by 11.7 points (95% CI 9.1 to 14.5), of Random by 5.1 (3.0 to 7.2) and of DeltaS
+by 5.9 (3.7 to 8.1). The segment path adds 6.3 points on LVBench (4.1 to 8.6), but our controls show that this gain does
+not depend on the content of the segments, so we report segments as an optional module and do not claim that they store
+video content. See the paper for the full analysis.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `experiments/ovo_bench/m100lib.py` | the streaming loop with the detail store (`stream100`) |
+| `experiments/ovo_bench/m150.py` … `m154g.py` | evaluation scripts behind the paper tables (LVBench, Video-MME, OVO-Bench) |
+| `experiments/ovo_bench/an150.py` … `an154g.py` | analysis scripts that print the tables |
+| `experiments/memory_splice/memc*.py` | model loading |
+| `tasks/T002_code/` | stage 1 projector training for the segment path (standalone, with its own README) |
+| `docs/PAPER_CODE_MAP.md` | **paper table → eval script → analysis script → report** |
+| `experiments/*/reports/` | one frozen report per experiment |
+| `docs/demo/`, `docs/assets/` | the demo above |
+
+The repository is the working record of the project: it also contains earlier experiments, internal notes and task briefs
+(`docs/HANDOFF.md`, `AGENTS.md`, `tasks/`, `experiments/ledger.csv`). `streammem/` and `scripts/` are an unverified copy of an
+earlier 9B pipeline that no reported result uses.
+Collaborators continuing the project should start with [`docs/HANDOFF.md`](docs/HANDOFF.md).
+
+## Setup
+
+Python 3.10 and one CUDA GPU (our runs used L40S 48 GB, A100 and H100). Pinned versions are in
+[`tasks/T002_code/requirements.txt`](tasks/T002_code/requirements.txt):
+
+```bash
+pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cu128
+pip install transformers==5.5.4 accelerate==1.13.0 flash-attn==2.8.3 flash-linear-attention==0.5.2 \
+            qwen-vl-utils==0.0.14 decord==0.6.0 numpy==1.26.3 pillow==10.2.0 imageio-ffmpeg==0.5.1
+huggingface-cli download Qwen/Qwen3.5-2B --local-dir models/Qwen3.5-2B
+huggingface-cli download tencent/WeMM-Embedding-2B --local-dir models/WeMM-Embedding-2B   # segment path only
+```
+
+Benchmarks (not included): [LVBench](https://github.com/THUDM/LVBench), [Video-MME](https://huggingface.co/datasets/lmms-lab/Video-MME),
+[OVO-Bench](https://github.com/JoeLeelyf/OVO-Bench). The scripts read question files such as
+`experiments/ovo_bench/data/lvb_full_stream.jsonl` (one row per question, with the video path); the expected files and their
+sizes are listed in `docs/HANDOFF.md` §e.6.
+
+```bash
+export SMT_ROOT=$PWD                              # repository root (scripts default to the authors' cluster path)
+export MEMC_MODEL=$SMT_ROOT/models/Qwen3.5-2B
+export WEMM_MODEL=$SMT_ROOT/models/WeMM-Embedding-2B
+export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+cd experiments/ovo_bench
+python m150.py --smoke 3                          # shortest video, 3 questions, bitwise self-checks
+python m150.py --part 0 --nparts 1                # full LVBench: Later-Use / Random / Recent stores
+python an150.py                                   # prints the table
+```
+
+Each evaluation script writes one `<video>.jsonl` per video and skips videos that are already done, so long runs can be
+split with `--part i --nparts n` and resumed. The `.slurm` files are for the authors' cluster.
+
+## Demo
+
+The demo shows one LVBench video (YouTube id `28CIeC8cZks`) with the actual scores and retention decisions of the three
+same-budget rules (Keep newest = Recent in the table). Frames are shown for research illustration.
+It is a single HTML file, [`docs/demo/index.html`](docs/demo/index.html), that runs offline.
+
+## Citation
+
+A BibTeX entry will be added with the arXiv version.
+
+## License
+
+Code: [MIT](LICENSE). Vendored flash-linear-attention, models and datasets: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

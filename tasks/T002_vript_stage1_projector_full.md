@@ -6,7 +6,7 @@
 | owner | |
 | deadline | GPU access ends 2026-11-18. Send back whatever checkpoints exist by then, even if training has not finished. |
 | code | [`T002_code/`](T002_code/): stand-alone, no project imports; see [`T002_code/README.md`](T002_code/README.md) |
-| data on Google Drive | folder `streaming_memory_T002_vript_stage1/`: https://drive.google.com/drive/folders/1jIg07n6180mmVWxKSxIdj2gaFfXfV_NY?usp=sharing (anyone with the link can edit) |
+| data on Google Drive | folder `streaming_memory_T002_vript_stage1/`: link shared privately by the authors |
 | estimated runtime | about 10–12 h on one GPU (L40S figures below); less if encoding runs on several GPUs |
 
 ## Goal
@@ -44,7 +44,7 @@ There are three sources:
 
 | what | from | size |
 |---|---|---|
-| 172 existing WeMM segment files + `streams.json` | Google Drive, folder `streaming_memory_T002_vript_stage1/` (https://drive.google.com/drive/folders/1jIg07n6180mmVWxKSxIdj2gaFfXfV_NY?usp=sharing) | 160 MB |
+| 172 existing WeMM segment files + `streams.json` | Google Drive, folder `streaming_memory_T002_vript_stage1/` (link shared privately by the authors) | 160 MB |
 | 485 Vript source videos | Hugging Face dataset https://huggingface.co/datasets/Mutonix/Vript (public), fetched by `fetch_videos.py` | 106.8 GB |
 | two models | Hugging Face https://huggingface.co/Qwen/Qwen3.5-2B and https://huggingface.co/tencent/WeMM-Embedding-2B | about 10 GB |
 
@@ -111,7 +111,7 @@ Training settings, all defaults of `train.py` and identical to B2:
 
 ## Outputs to send back
 
-Upload these into a new folder `returns/` inside the same Drive folder (https://drive.google.com/drive/folders/1jIg07n6180mmVWxKSxIdj2gaFfXfV_NY?usp=sharing):
+Upload these into a new folder `returns/` inside the same Drive folder (link shared privately by the authors):
 
 1. `$T002_OUT/stage1/`:
    - every `val_step<N>.pt` (saved every 250 updates, never overwritten)
