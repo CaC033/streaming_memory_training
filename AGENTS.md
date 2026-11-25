@@ -14,6 +14,8 @@ variant narrows the design, it does not turn the project into an analysis paper.
 ## 1. Start of every session (fixed order, do not load whole reports)
 0. New to the project: read `docs/HANDOFF.md` first. It is the current state (Qwen3.5-2B line since ovo-100, 2026-11-09);
    STATE.md, SYNTHESIS.md, DESIGN.md and §0/§8 below still describe the Qwen3.5-9B setting as of 2026-11-05.
+0. Work on branch `dev` (all records, reports and experiment code). `main` is the public release branch and holds only the
+   code behind the paper tables; do not commit to it directly — copy finished code there with `git checkout dev -- <paths>`.
 1. `git pull --rebase`. Never start from a stale checkout: the records below are shared with another person.
 2. `experiments/RUNNING.md` — what is in flight. Add your own row now (see §3). If another session holds a file you need to
    edit, wait for its row to say done.
