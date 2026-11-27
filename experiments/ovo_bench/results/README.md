@@ -24,6 +24,7 @@ their own time in the stream.
 | `r152/answers_ovo.csv` | 2B | OVO-Bench backward + real-time, 1,468 q | Tab. main (OVO-Bench: Full KV, Ours (store), Ours (store + segments)) | Full KV, Ours (store), Ours (store + segments) |
 | `r154/answers_ovo.csv` | 2B | OVO-Bench | Tab. main (OVO-Bench: Recent, Random) | Recent, Random |
 | `r153/answers_vmme.csv` | 2B | Video-MME, no subtitles, 2,700 q | Tab. main (Video-MME); Tab. vmme | Full KV, Ours (store), Ours (store + segments), Recent, Random |
+| `r160/answers_vmme.csv` | 2B | Video-MME | Tab. main (DeltaS (2B), Video-MME); Tab. vmme | DeltaS (2B) |
 | `r155/answers_lvb.csv` | 2B | LVBench | Tab. ablation | Unfrozen score, Unfrozen, decayed, Shared within layer, All six layers, w/o early-layer read, w/o late-layer read |
 | `r156/answers_lvb.csv` | 2B | LVBench | Tab. main (DeltaS (2B)); Tab. ablation (DeltaS score) | DeltaS (2B), DeltaS score |
 | `r157/answers_lvb.csv` | 2B | LVBench | Tab. ablation | Shared across layers |
