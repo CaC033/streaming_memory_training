@@ -58,8 +58,33 @@ Same-budget baselines (Recent, Random) are not separate code: `m154.py` / `m153.
 | Option-preference analysis (§ analysis) | – | `analysis_option_bias_20261121.py`, `analysis_pickA_20261121.py` (read the ovo-149 and ovo-153 outputs; no GPU) | `results/r153/option_bias_out.txt` | report 153 erratum |
 | Appendix "Development subset" (314 LVBench questions) | ovo-100 to ovo-127 | `m100*.py` … `m127.py` | see each report | reports 100–127 |
 
+## Per-question answers in git
+
+The answers behind the main-text tables are committed (force-added past `.gitignore`) as one table per experiment,
+`experiments/ovo_bench/results/rNNN/answers_<set>.csv`. Each row is one question: `id`, `video`, `task` (`track` for OVO-Bench and
+Video-MME), `gt`, and one column per condition and option order, `<condition>@o<k>`, holding the option the model chose as its
+original letter (A-E). `o0` is the original option order used in the tables; `o1`-`o3` are the cyclic rotations
+(`rot(x, k)` in the eval scripts). Condition names are those of each eval script and report. Scores are not included; the
+`an*_out` files next to the tables are the analysis outputs the paper numbers are copied from.
+
+| Paper item | Experiment | Answers |
+|---|---|---|
+| Tab. main / Tab. ablation, LVBench | ovo-150 | `r150/answers_lvb.csv` (1,549 q), `r150/an150_out.md` |
+| Tab. main / Tab. segments, LVBench + segments | ovo-151 | `r151/answers_lvb.csv` (1,549 q), `r151/an151_out.md` |
+| Tab. main, OVO-Bench Full KV / Ours | ovo-152 | `r152/answers_ovo.csv` (1,468 q), `r152/an152_out.md` |
+| Tab. main / Tab. vmme, Video-MME | ovo-153 | `r153/answers_vmme.csv` (2,700 q), `r153/answers_vmme_b.csv` (390 q, 8K fill pass, merged by question id), `r153/an153_out.md`, `r153/option_bias_out.txt` |
+| Tab. main, OVO-Bench Recent / Random | ovo-154 | `r154/answers_ovo.csv` (1,468 q), `r154/answers_ovo_g.csv` (856 q, same-GPU rerun, replaces those rows), `r154/an154_out.md`, `r154/an154g_out.md` |
+| Tab. ablation (score, read layers) | ovo-155 | `r155/answers_lvb.csv`, `r155/an155_out.md` |
+| Tab. main DeltaS (2B) / Tab. ablation DeltaS score | ovo-156 | `r156/answers_lvb.csv`, `r156/an156_out.md` |
+| Tab. ablation (one selection for all units) | ovo-157 | `r157/answers_lvb.csv`, `r157/an157_out.md` |
+| Tab. ablation (budgets) | ovo-158 | `r158/answers_lvb.csv`, `r158/an158_out.md` |
+| Tab. ablation (late layers' share unused) | ovo-159 | `r159/answers_lvb.csv`, `r159/an159_out.md` |
+| Tab. 9b_budget (9B) | ovo-70 | `r70/answers_v.csv` (original order only), `r70/an70_out.txt` |
+
+LVBench Full KV for 0.8B/2B/4B (ovo-115, Tab. size) ran on GCP; its per-question files are not on Spartan and not in git.
+
 ## Not in git
 
-Data (`data/`, `experiments/ovo_bench/data/`), per-question results (`results/`), logs and weights are on Spartan at the same
+Data (`data/`, `experiments/ovo_bench/data/`), per-question scores and other results (`results/`), logs and weights are on Spartan at the same
 relative paths under `/data/gpfs/projects/punim2888/InteractionMEM-TTT/`. Public sources are downloaded, not copied:
 LVBench, Video-MME (HF `lmms-lab/Video-MME`), OVO-Bench, Vript, VideoMarathon, `Qwen/Qwen3.5-2B`, `tencent/WeMM-Embedding-2B`.
