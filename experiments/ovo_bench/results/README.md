@@ -68,7 +68,7 @@ LVBench Full KV for 0.8B / 2B / 4B (Tab. size) was run on another cluster and is
 | No video | Question only, no video in memory |
 | M=4096 / M=2048 | Ours at half / quarter budget |
 | late share unused | Layers 3/7/11 at 1x, the late layers' share not moved there |
-| This video's evidence segment (r145) | Single-segment read: no stream, only the question's evidence segments are written (stage-1 projector + stage-2 LoRA) and the question reads only them |
+| This video's evidence segment (r145) | Single-segment read: only the question's evidence segments are written (stage-1 projector + stage-2 LoRA) and the question reads only them |
 | Other video's segment (r145) | Same read with as many consecutive segments of another video (`other_video` column) |
 | Question only (r145) | Same prompt with no segments |
 | Even split / First four, 1x / First four, 2x (9B) | Long-term entries in all eight full-attention layers / only the first four at the same per-layer size (0.56 of the bytes) / only the first four at 2x (same bytes) |
