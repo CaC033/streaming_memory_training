@@ -31,7 +31,11 @@ their own time in the stream.
 | `r158/answers_lvb.csv` | 2B | LVBench | Tab. ablation (bottom block) | M=4096, M=4096, shared across layers, M=2048, M=2048, shared across layers |
 | `r159/answers_lvb.csv` | 2B | LVBench | Tab. ablation (bottom block) | M=4096, late share unused |
 | `r70/answers_v.csv` | 9B | LVBench | Tab. 9b_budget | Even split, First four, 1x, First four, 2x (original option order only) |
+| `size_9b/answers_lvb.csv` | 9B | LVBench, 1,533 q (the longest video's 16 q are missing from the Full KV run) | Tab. size, 9B row | Full KV, Ours (store) (= `r70` First four, 2x) |
 | `r145/answers_single_segment_lvb.csv` | 2B | LVBench development subset, 314 q / 20 videos | § segments, "The content is readable in isolation" (39.2 / 25.8 / 27.4%) | This video's evidence segment, Other video's segment, Question only |
+| `r145/answers_single_segment_val.csv` | 2B | VideoMarathon validation, 209 q | same paragraph (81.3 / 63.6 / 56.5%) | same columns |
+| `r149/answers_lvb.csv` | 2B | LVBench | § Option preference, "a second run of the LVBench reads" (44.8 / 51.2 / 51.5%) | Store only, Ours (store + segments), with the other video's segments |
+| `r108/correct_cosine_lvb.csv` | WeMM-Embedding-2B only, no language model | LVBench development subset, 314 q | § What the section stores (58.0 / 25.2 / 51.3%) | 1 = correct option ranked first by cosine, 0 = not; the file has no chosen letter, only right/wrong |
 
 Each ablation file also has an `Ours (store)` column (and most a `No video` column): the same method run again in that job, so the ablation
 row can be compared on the same GPU. These reruns score 44.4-44.6% because of GPU numeric noise; the paper's 44.6% is `r150`. Where a
