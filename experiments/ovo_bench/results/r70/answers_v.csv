@@ -1,11 +1,11 @@
-id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
+question_id,video,task,correct,Even split,"First four, 1x","First four, 2x",Old store A (sets entry counts; not in paper)
 1734,-WnyRMZqV1U,entity recognition,C,C,C,C,C
 1735,-WnyRMZqV1U,reasoning,A,A,A,A,A
 1736,-WnyRMZqV1U,event understanding,A,C,C,C,D
 1738,-WnyRMZqV1U,entity recognition,B,B,B,B,B
 1744,-WnyRMZqV1U,event understanding,D,D,D,D,D
 1745,-WnyRMZqV1U,event understanding,C,C,C,C,C
-1746,-WnyRMZqV1U,entity recognition,A,A,A,B,B
+1746,-WnyRMZqV1U,entity recognition,A,A,B,A,B
 1749,-WnyRMZqV1U,event understanding,D,D,D,D,D
 1750,-WnyRMZqV1U,summarization,B,B,B,B,B
 1753,-WnyRMZqV1U,entity recognition,A,C,C,C,C
@@ -15,7 +15,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 2561,-hgaSElC3wU,entity recognition,C,C,C,C,C
 2565,-hgaSElC3wU,entity recognition,B,C,C,C,C
 2567,-hgaSElC3wU,reasoning,B,B,B,B,B
-2568,-hgaSElC3wU,event understanding,D,D,C,D,C
+2568,-hgaSElC3wU,event understanding,D,D,D,C,C
 2573,-hgaSElC3wU,entity recognition,B,B,A,A,B
 2574,-hgaSElC3wU,event understanding,C,C,C,C,C
 2576,-hgaSElC3wU,entity recognition,A,B,B,B,B
@@ -28,9 +28,9 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 2251,16Z-XQh9jhk,entity recognition,C,C,C,C,C
 2253,16Z-XQh9jhk,entity recognition,C,D,D,D,D
 2255,16Z-XQh9jhk,entity recognition,B,C,C,C,D
-2256,16Z-XQh9jhk,entity recognition,A,B,B,A,B
+2256,16Z-XQh9jhk,entity recognition,A,B,A,B,B
 2257,16Z-XQh9jhk,entity recognition,A,C,C,C,C
-2259,16Z-XQh9jhk,event understanding,D,C,D,C,D
+2259,16Z-XQh9jhk,event understanding,D,C,C,D,D
 2260,16Z-XQh9jhk,entity recognition,C,A,A,A,A
 2262,16Z-XQh9jhk,entity recognition,D,D,D,D,D
 2264,16Z-XQh9jhk,entity recognition,B,D,D,D,C
@@ -51,7 +51,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 3417,1FsiZgGZU70,event understanding,A,C,C,C,C
 3419,1FsiZgGZU70,entity recognition,C,C,C,C,C
 3420,1FsiZgGZU70,entity recognition,B,B,B,B,B
-3421,1FsiZgGZU70,event understanding,C,B,A,B,B
+3421,1FsiZgGZU70,event understanding,C,B,B,A,B
 3422,1FsiZgGZU70,reasoning,A,A,A,A,A
 3424,1FsiZgGZU70,entity recognition,D,A,A,A,A
 3425,1FsiZgGZU70,entity recognition,D,C,C,C,C
@@ -59,7 +59,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 3431,1FsiZgGZU70,event understanding,B,B,B,B,B
 3432,1FsiZgGZU70,event understanding,D,D,D,D,D
 5157,20lTg3yUrO4,key information retrieval,A,A,A,A,A
-5158,20lTg3yUrO4,event understanding,D,B,A,B,A
+5158,20lTg3yUrO4,event understanding,D,B,B,A,A
 5161,20lTg3yUrO4,event understanding,A,B,B,B,B
 5162,20lTg3yUrO4,key information retrieval,D,C,C,C,C
 5163,20lTg3yUrO4,event understanding,A,A,A,A,A
@@ -71,7 +71,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 5172,20lTg3yUrO4,event understanding,D,D,D,D,D
 5173,20lTg3yUrO4,event understanding,C,C,C,C,C
 5177,20lTg3yUrO4,event understanding,A,A,A,A,A
-5180,20lTg3yUrO4,event understanding,B,C,B,C,B
+5180,20lTg3yUrO4,event understanding,B,C,C,B,B
 5183,20lTg3yUrO4,entity recognition,C,C,C,C,C
 5185,20lTg3yUrO4,entity recognition,B,B,B,B,B
 5186,20lTg3yUrO4,summarization,C,D,D,D,D
@@ -84,7 +84,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 213,28CIeC8cZks,temporal grounding,D,D,D,D,D
 214,28CIeC8cZks,event understanding,A,A,A,A,A
 218,28CIeC8cZks,entity recognition,D,D,D,D,D
-219,28CIeC8cZks,temporal grounding,A,B,A,B,A
+219,28CIeC8cZks,temporal grounding,A,B,B,A,A
 221,28CIeC8cZks,event understanding,D,D,D,D,A
 223,28CIeC8cZks,event understanding,C,D,D,D,D
 4301,2LH3JCGkEBU,key information retrieval,B,B,B,B,B
@@ -93,16 +93,16 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 4305,2LH3JCGkEBU,event understanding,B,B,B,B,B
 4306,2LH3JCGkEBU,event understanding,D,B,B,B,B
 4307,2LH3JCGkEBU,event understanding,A,D,D,D,D
-4310,2LH3JCGkEBU,event understanding,D,C,B,C,C
+4310,2LH3JCGkEBU,event understanding,D,C,C,B,C
 4312,2LH3JCGkEBU,entity recognition,C,C,C,C,C
-4315,2LH3JCGkEBU,entity recognition,B,B,C,B,C
+4315,2LH3JCGkEBU,entity recognition,B,B,B,C,C
 4319,2LH3JCGkEBU,event understanding,B,A,A,A,B
 4320,2LH3JCGkEBU,event understanding,D,A,A,A,C
 4321,2LH3JCGkEBU,entity recognition,B,D,D,D,D
 4322,2LH3JCGkEBU,entity recognition,C,C,C,C,C
 4323,2LH3JCGkEBU,entity recognition,C,B,B,B,B
 4324,2LH3JCGkEBU,entity recognition,B,B,B,B,B
-4325,2LH3JCGkEBU,event understanding,A,B,B,C,B
+4325,2LH3JCGkEBU,event understanding,A,B,C,B,B
 4329,2LH3JCGkEBU,event understanding,B,B,B,B,B
 503,2sriHX3PbXw,entity recognition,A,A,C,C,A
 506,2sriHX3PbXw,entity recognition,D,D,D,D,D
@@ -116,14 +116,14 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 517,2sriHX3PbXw,entity recognition,A,B,B,B,B
 522,2sriHX3PbXw,entity recognition,A,D,D,D,D
 527,2sriHX3PbXw,entity recognition,B,D,D,D,D
-528,2sriHX3PbXw,event understanding,B,D,B,D,B
+528,2sriHX3PbXw,event understanding,B,D,D,B,B
 529,2sriHX3PbXw,reasoning,A,A,A,A,A
 531,2sriHX3PbXw,key information retrieval,B,B,B,B,B
-532,2sriHX3PbXw,entity recognition,C,B,C,D,D
+532,2sriHX3PbXw,entity recognition,C,B,D,C,D
 3108,2zkJFv-ro4A,entity recognition,B,B,B,B,B
-3113,2zkJFv-ro4A,event understanding,A,D,D,A,A
+3113,2zkJFv-ro4A,event understanding,A,D,A,D,A
 3118,2zkJFv-ro4A,entity recognition,A,C,C,C,D
-3119,2zkJFv-ro4A,entity recognition,C,D,D,C,C
+3119,2zkJFv-ro4A,entity recognition,C,D,C,D,C
 3122,2zkJFv-ro4A,entity recognition,D,D,D,D,D
 3123,2zkJFv-ro4A,entity recognition,C,D,D,D,D
 3124,2zkJFv-ro4A,event understanding,B,A,A,A,A
@@ -132,7 +132,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 3131,2zkJFv-ro4A,entity recognition,B,C,C,C,C
 3132,2zkJFv-ro4A,key information retrieval,A,B,B,B,B
 3371,3_upA09AntU,entity recognition,A,A,A,A,A
-3372,3_upA09AntU,event understanding,B,C,B,C,B
+3372,3_upA09AntU,event understanding,B,C,C,B,B
 3377,3_upA09AntU,key information retrieval,B,B,B,B,C
 3378,3_upA09AntU,temporal grounding,A,C,C,C,A
 3380,3_upA09AntU,entity recognition,C,C,C,C,C
@@ -155,9 +155,9 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 5000,4LA_tH-VSnQ,temporal grounding,D,C,C,C,C
 5002,4LA_tH-VSnQ,reasoning,D,D,D,D,D
 5003,4LA_tH-VSnQ,reasoning,B,B,B,B,B
-5004,4LA_tH-VSnQ,entity recognition,A,A,C,A,A
+5004,4LA_tH-VSnQ,entity recognition,A,A,A,C,A
 5005,4LA_tH-VSnQ,reasoning,A,A,A,A,A
-898,5dZ_lvDgevk,entity recognition,C,B,A,B,B
+898,5dZ_lvDgevk,entity recognition,C,B,B,A,B
 899,5dZ_lvDgevk,event understanding,A,A,A,A,A
 900,5dZ_lvDgevk,key information retrieval,A,A,A,A,C
 901,5dZ_lvDgevk,reasoning,A,B,B,B,B
@@ -196,7 +196,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 551,81SbCR6p3Z0,event understanding,B,D,D,D,D
 552,81SbCR6p3Z0,reasoning,C,B,B,B,B
 553,81SbCR6p3Z0,entity recognition,A,D,D,D,A
-554,81SbCR6p3Z0,entity recognition,C,B,A,B,B
+554,81SbCR6p3Z0,entity recognition,C,B,B,A,B
 555,81SbCR6p3Z0,event understanding,A,A,A,A,B
 556,81SbCR6p3Z0,reasoning,D,D,D,D,D
 560,81SbCR6p3Z0,event understanding,A,A,A,A,A
@@ -204,7 +204,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 1851,8NHmfpkxTSw,entity recognition,C,C,C,C,C
 1853,8NHmfpkxTSw,entity recognition,A,A,A,A,A
 1855,8NHmfpkxTSw,entity recognition,C,B,B,B,B
-1856,8NHmfpkxTSw,entity recognition,C,C,D,C,C
+1856,8NHmfpkxTSw,entity recognition,C,C,C,D,C
 1858,8NHmfpkxTSw,event understanding,D,D,D,D,D
 1859,8NHmfpkxTSw,event understanding,D,B,B,B,B
 1860,8NHmfpkxTSw,entity recognition,B,B,B,B,B
@@ -231,7 +231,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 4330,9-gOCOu_KGU,entity recognition,C,C,C,C,C
 4331,9-gOCOu_KGU,key information retrieval,D,D,D,D,D
 4332,9-gOCOu_KGU,reasoning,C,C,C,C,C
-4333,9-gOCOu_KGU,event understanding,B,A,B,A,A
+4333,9-gOCOu_KGU,event understanding,B,A,A,B,A
 4334,9-gOCOu_KGU,temporal grounding,C,C,C,C,C
 4335,9-gOCOu_KGU,temporal grounding,B,C,C,C,A
 4337,9-gOCOu_KGU,reasoning,A,C,C,C,C
@@ -255,7 +255,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 4771,AeEYQ62t8hA,temporal grounding,C,C,C,C,C
 4777,AeEYQ62t8hA,entity recognition,C,C,C,C,C
 4783,AeEYQ62t8hA,event understanding,D,D,D,D,D
-4784,AeEYQ62t8hA,reasoning,C,B,C,B,B
+4784,AeEYQ62t8hA,reasoning,C,B,B,C,B
 4789,AeEYQ62t8hA,event understanding,C,C,C,C,C
 4791,AeEYQ62t8hA,event understanding,A,A,A,A,A
 4792,AeEYQ62t8hA,event understanding,B,B,B,B,B
@@ -267,14 +267,14 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 4144,Aiem1w_TvaA,key information retrieval,A,A,A,A,C
 4145,Aiem1w_TvaA,event understanding,B,C,C,C,C
 4146,Aiem1w_TvaA,event understanding,C,B,B,B,B
-4148,Aiem1w_TvaA,event understanding,C,A,C,A,A
+4148,Aiem1w_TvaA,event understanding,C,A,A,C,A
 4151,Aiem1w_TvaA,event understanding,A,C,C,C,C
 4152,Aiem1w_TvaA,reasoning,B,C,C,C,D
 4153,Aiem1w_TvaA,entity recognition,B,B,B,B,C
 4155,Aiem1w_TvaA,key information retrieval,D,D,D,D,D
 4158,Aiem1w_TvaA,summarization,B,B,B,B,B
 4160,Aiem1w_TvaA,summarization,B,B,B,B,B
-4161,Aiem1w_TvaA,reasoning,C,A,D,A,D
+4161,Aiem1w_TvaA,reasoning,C,A,A,D,D
 4162,Aiem1w_TvaA,reasoning,C,A,A,A,C
 4166,Aiem1w_TvaA,key information retrieval,D,D,D,D,D
 4450,CgvJqGxzRfE,event understanding,D,D,D,D,D
@@ -288,9 +288,9 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 4463,CgvJqGxzRfE,entity recognition,A,C,C,C,A
 4467,CgvJqGxzRfE,entity recognition,A,A,A,A,B
 4469,CgvJqGxzRfE,entity recognition,C,B,B,B,B
-4470,CgvJqGxzRfE,entity recognition,C,B,B,A,D
+4470,CgvJqGxzRfE,entity recognition,C,B,A,B,D
 4471,CgvJqGxzRfE,entity recognition,C,A,A,A,A
-4472,CgvJqGxzRfE,key information retrieval,D,B,D,C,D
+4472,CgvJqGxzRfE,key information retrieval,D,B,C,D,D
 4473,CgvJqGxzRfE,entity recognition,B,B,B,B,B
 4476,CgvJqGxzRfE,event understanding,B,B,B,B,B
 4477,CgvJqGxzRfE,entity recognition,D,D,D,D,D
@@ -299,18 +299,18 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 56,Cm73ma6Ibcs,event understanding,B,B,B,B,B
 61,Cm73ma6Ibcs,summarization,A,A,A,A,A
 62,Cm73ma6Ibcs,event understanding,B,B,B,B,B
-63,Cm73ma6Ibcs,entity recognition,D,D,D,A,D
+63,Cm73ma6Ibcs,entity recognition,D,D,A,D,D
 65,Cm73ma6Ibcs,reasoning,A,D,D,D,B
-67,Cm73ma6Ibcs,entity recognition,C,C,A,C,A
+67,Cm73ma6Ibcs,entity recognition,C,C,C,A,A
 68,Cm73ma6Ibcs,event understanding,D,D,D,D,D
-71,Cm73ma6Ibcs,event understanding,D,D,C,D,A
+71,Cm73ma6Ibcs,event understanding,D,D,D,C,A
 72,Cm73ma6Ibcs,event understanding,C,A,A,A,A
 73,Cm73ma6Ibcs,reasoning,A,C,C,C,C
-75,Cm73ma6Ibcs,entity recognition,A,B,A,B,A
+75,Cm73ma6Ibcs,entity recognition,A,B,B,A,A
 78,Cm73ma6Ibcs,reasoning,D,D,D,D,D
 79,Cm73ma6Ibcs,event understanding,D,D,D,D,D
 80,Cm73ma6Ibcs,event understanding,B,B,B,B,B
-82,Cm73ma6Ibcs,event understanding,A,A,B,A,B
+82,Cm73ma6Ibcs,event understanding,A,A,A,B,B
 83,Cm73ma6Ibcs,entity recognition,D,C,C,C,C
 84,Cm73ma6Ibcs,event understanding,D,C,C,C,C
 1089,EpMLAQbSYAw,reasoning,A,B,B,B,B
@@ -329,10 +329,10 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 4490,EwskdNETNx8,entity recognition,D,D,D,D,D
 4491,EwskdNETNx8,entity recognition,D,C,C,C,C
 4492,EwskdNETNx8,entity recognition,B,B,B,B,B
-4495,EwskdNETNx8,entity recognition,A,D,C,D,D
+4495,EwskdNETNx8,entity recognition,A,D,D,C,D
 4496,EwskdNETNx8,event understanding,D,A,A,A,A
 4497,EwskdNETNx8,reasoning,C,C,C,C,C
-4498,EwskdNETNx8,event understanding,C,C,A,C,A
+4498,EwskdNETNx8,event understanding,C,C,C,A,A
 4500,EwskdNETNx8,key information retrieval,B,A,A,A,A
 4502,EwskdNETNx8,key information retrieval,A,A,A,A,C
 4503,EwskdNETNx8,key information retrieval,A,C,C,C,A
@@ -340,8 +340,8 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 4506,EwskdNETNx8,summarization,C,D,C,C,D
 2093,FaV0tIaWWEg,event understanding,C,C,C,C,C
 2096,FaV0tIaWWEg,key information retrieval,B,B,B,B,B
-2097,FaV0tIaWWEg,entity recognition,C,A,C,A,C
-2098,FaV0tIaWWEg,event understanding,A,C,D,C,A
+2097,FaV0tIaWWEg,entity recognition,C,A,A,C,C
+2098,FaV0tIaWWEg,event understanding,A,C,C,D,A
 2099,FaV0tIaWWEg,entity recognition,C,C,C,C,C
 2112,FaV0tIaWWEg,entity recognition,B,A,A,A,A
 2113,FaV0tIaWWEg,key information retrieval,B,B,B,B,B
@@ -353,7 +353,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 2122,FaV0tIaWWEg,temporal grounding,B,A,A,A,A
 977,GcRKREorGSc,entity recognition,D,D,D,D,A
 978,GcRKREorGSc,entity recognition,D,B,D,D,B
-979,GcRKREorGSc,reasoning,A,C,B,C,B
+979,GcRKREorGSc,reasoning,A,C,C,B,B
 983,GcRKREorGSc,entity recognition,D,A,A,A,A
 984,GcRKREorGSc,entity recognition,C,C,C,C,C
 985,GcRKREorGSc,entity recognition,C,C,C,C,C
@@ -362,7 +362,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 992,GcRKREorGSc,event understanding,A,D,D,D,D
 993,GcRKREorGSc,event understanding,D,D,C,C,D
 995,GcRKREorGSc,event understanding,C,C,C,C,A
-996,GcRKREorGSc,event understanding,C,A,C,A,A
+996,GcRKREorGSc,event understanding,C,A,A,C,A
 998,GcRKREorGSc,event understanding,A,C,C,C,C
 999,GcRKREorGSc,event understanding,C,C,C,C,A
 1000,GcRKREorGSc,event understanding,D,D,D,D,B
@@ -375,7 +375,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 3927,Hf-n1yfd8II,entity recognition,A,A,A,A,A
 3928,Hf-n1yfd8II,reasoning,B,A,A,A,A
 3929,Hf-n1yfd8II,key information retrieval,C,C,C,C,C
-3930,Hf-n1yfd8II,key information retrieval,D,A,C,A,C
+3930,Hf-n1yfd8II,key information retrieval,D,A,A,C,C
 3931,Hf-n1yfd8II,entity recognition,A,B,B,B,B
 3932,Hf-n1yfd8II,key information retrieval,C,C,C,C,C
 3934,Hf-n1yfd8II,temporal grounding,A,C,C,C,C
@@ -393,7 +393,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 403,HfEVEGf1A8Q,event understanding,D,C,C,C,C
 407,HfEVEGf1A8Q,reasoning,B,D,D,D,D
 410,HfEVEGf1A8Q,reasoning,B,B,B,B,B
-412,HfEVEGf1A8Q,event understanding,D,A,B,A,A
+412,HfEVEGf1A8Q,event understanding,D,A,A,B,A
 414,HfEVEGf1A8Q,summarization,D,C,C,C,C
 416,HfEVEGf1A8Q,entity recognition,A,A,A,A,A
 417,HfEVEGf1A8Q,entity recognition,D,D,D,D,D
@@ -411,11 +411,11 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 2958,JPPMz8fEml0,key information retrieval,D,D,D,D,D
 2963,JPPMz8fEml0,key information retrieval,D,D,D,D,D
 2965,JPPMz8fEml0,key information retrieval,B,B,B,B,B
-2967,JPPMz8fEml0,reasoning,C,A,C,A,A
+2967,JPPMz8fEml0,reasoning,C,A,A,C,A
 2972,JPPMz8fEml0,event understanding,A,D,D,D,D
 2975,JPPMz8fEml0,reasoning,B,B,B,B,B
 2976,JPPMz8fEml0,reasoning,C,A,A,A,A
-2977,JPPMz8fEml0,key information retrieval,D,D,C,D,C
+2977,JPPMz8fEml0,key information retrieval,D,D,D,C,C
 2981,JPPMz8fEml0,reasoning,D,A,D,D,A
 2982,JPPMz8fEml0,entity recognition,B,C,C,C,D
 2983,JPPMz8fEml0,event understanding,C,D,D,D,D
@@ -432,7 +432,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 5138,JTa_Ue2MSwc,key information retrieval,A,A,A,A,A
 5139,JTa_Ue2MSwc,event understanding,B,B,B,B,B
 5140,JTa_Ue2MSwc,key information retrieval,A,A,A,A,A
-5142,JTa_Ue2MSwc,event understanding,A,B,A,B,B
+5142,JTa_Ue2MSwc,event understanding,A,B,B,A,B
 5143,JTa_Ue2MSwc,entity recognition,A,B,B,B,A
 5145,JTa_Ue2MSwc,key information retrieval,B,B,B,B,B
 5146,JTa_Ue2MSwc,event understanding,B,B,B,B,B
@@ -444,7 +444,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 5153,JTa_Ue2MSwc,event understanding,B,B,B,B,B
 5154,JTa_Ue2MSwc,entity recognition,D,B,D,D,D
 5155,JTa_Ue2MSwc,event understanding,A,A,A,A,A
-4003,JlrzSvCsIjE,summarization,D,D,B,D,A
+4003,JlrzSvCsIjE,summarization,D,D,D,B,A
 4004,JlrzSvCsIjE,event understanding,C,C,C,C,C
 4005,JlrzSvCsIjE,summarization,D,A,A,A,A
 4007,JlrzSvCsIjE,key information retrieval,D,B,B,B,B
@@ -455,7 +455,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 4015,JlrzSvCsIjE,summarization,A,C,C,C,C
 4021,JlrzSvCsIjE,reasoning,A,B,B,B,B
 4023,JlrzSvCsIjE,reasoning,A,A,A,A,A
-4024,JlrzSvCsIjE,summarization,A,A,B,A,A
+4024,JlrzSvCsIjE,summarization,A,A,A,B,A
 4025,JlrzSvCsIjE,reasoning,C,C,C,C,C
 4026,JlrzSvCsIjE,summarization,D,B,B,B,B
 4027,JlrzSvCsIjE,summarization,B,C,C,C,C
@@ -464,7 +464,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 4167,KLIa2UaE2KE,summarization,D,B,B,B,B
 4169,KLIa2UaE2KE,key information retrieval,A,A,A,A,A
 4172,KLIa2UaE2KE,entity recognition,C,C,C,C,C
-4174,KLIa2UaE2KE,event understanding,B,B,D,B,B
+4174,KLIa2UaE2KE,event understanding,B,B,B,D,B
 4177,KLIa2UaE2KE,entity recognition,C,C,C,C,C
 4178,KLIa2UaE2KE,key information retrieval,C,D,D,D,D
 4182,KLIa2UaE2KE,key information retrieval,C,B,B,B,B
@@ -480,11 +480,11 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 2596,KbahC-QCKU8,event understanding,B,D,D,D,D
 2597,KbahC-QCKU8,temporal grounding,D,D,D,D,A
 2598,KbahC-QCKU8,entity recognition,C,C,C,C,A
-2599,KbahC-QCKU8,summarization,C,B,C,B,C
+2599,KbahC-QCKU8,summarization,C,B,B,C,C
 2600,KbahC-QCKU8,event understanding,D,A,A,A,A
 2601,KbahC-QCKU8,reasoning,A,B,B,B,B
-2604,KbahC-QCKU8,event understanding,C,D,C,D,D
-2605,KbahC-QCKU8,event understanding,D,B,B,D,D
+2604,KbahC-QCKU8,event understanding,C,D,D,C,D
+2605,KbahC-QCKU8,event understanding,D,B,D,B,D
 2606,KbahC-QCKU8,event understanding,A,D,D,D,C
 2607,KbahC-QCKU8,entity recognition,D,D,D,D,D
 2608,KbahC-QCKU8,entity recognition,B,D,D,D,B
@@ -499,7 +499,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 1187,KktLi3UifPY,event understanding,D,D,D,D,D
 1188,KktLi3UifPY,key information retrieval,D,C,C,C,B
 1192,KktLi3UifPY,reasoning,A,A,A,A,A
-1193,KktLi3UifPY,event understanding,B,D,C,D,B
+1193,KktLi3UifPY,event understanding,B,D,D,C,B
 1194,KktLi3UifPY,key information retrieval,B,B,B,B,B
 3221,LLSJrEgOOtw,event understanding,B,B,B,B,B
 3222,LLSJrEgOOtw,entity recognition,D,D,D,D,D
@@ -517,13 +517,13 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 2819,Mcggugol2ts,event understanding,B,B,B,B,B
 2821,Mcggugol2ts,event understanding,D,D,D,D,D
 2822,Mcggugol2ts,entity recognition,D,B,B,B,B
-2823,Mcggugol2ts,event understanding,B,C,B,C,C
+2823,Mcggugol2ts,event understanding,B,C,C,B,C
 2824,Mcggugol2ts,key information retrieval,D,D,D,D,D
 2825,Mcggugol2ts,key information retrieval,C,D,D,D,D
 2826,Mcggugol2ts,summarization,C,B,B,B,B
 2827,Mcggugol2ts,entity recognition,D,D,D,D,C
 2828,Mcggugol2ts,entity recognition,D,D,D,D,D
-2829,Mcggugol2ts,entity recognition,A,D,C,D,D
+2829,Mcggugol2ts,entity recognition,A,D,D,C,D
 2832,Mcggugol2ts,key information retrieval,A,B,B,B,A
 2833,Mcggugol2ts,key information retrieval,C,D,D,D,D
 2834,Mcggugol2ts,reasoning,C,B,B,B,B
@@ -531,7 +531,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 4831,NzCO0G8AGLU,reasoning,C,D,D,D,A
 4833,NzCO0G8AGLU,event understanding,B,B,B,B,B
 4834,NzCO0G8AGLU,event understanding,A,B,B,B,B
-4838,NzCO0G8AGLU,temporal grounding,A,C,A,C,A
+4838,NzCO0G8AGLU,temporal grounding,A,C,C,A,A
 4840,NzCO0G8AGLU,reasoning,D,D,D,D,D
 4841,NzCO0G8AGLU,entity recognition,B,B,B,B,B
 4845,NzCO0G8AGLU,entity recognition,C,C,C,C,C
@@ -557,7 +557,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 3363,O14bbpvy2x0,event understanding,C,C,C,C,C
 3364,O14bbpvy2x0,reasoning,C,B,B,B,B
 3367,O14bbpvy2x0,reasoning,D,D,D,D,D
-3368,O14bbpvy2x0,summarization,B,C,B,C,C
+3368,O14bbpvy2x0,summarization,B,C,C,B,C
 3369,O14bbpvy2x0,temporal grounding,C,C,C,C,C
 3370,O14bbpvy2x0,event understanding,B,A,A,A,A
 2479,QB7FoIpx8os,entity recognition,B,B,B,B,B
@@ -571,32 +571,32 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 2491,QB7FoIpx8os,entity recognition,B,B,B,B,B
 2492,QB7FoIpx8os,entity recognition,A,B,D,D,D
 2493,QB7FoIpx8os,entity recognition,D,D,D,D,D
-2494,QB7FoIpx8os,entity recognition,C,C,D,C,B
+2494,QB7FoIpx8os,entity recognition,C,C,C,D,B
 2495,QB7FoIpx8os,event understanding,A,A,A,A,A
 2496,QB7FoIpx8os,entity recognition,A,D,D,D,D
 2498,QB7FoIpx8os,event understanding,A,B,B,B,B
 2501,QB7FoIpx8os,event understanding,D,D,D,D,D
 2502,QB7FoIpx8os,entity recognition,B,B,B,B,D
 2453,QWXlvx1GoTY,entity recognition,A,C,C,C,C
-2454,QWXlvx1GoTY,temporal grounding,C,D,C,D,C
+2454,QWXlvx1GoTY,temporal grounding,C,D,D,C,C
 2455,QWXlvx1GoTY,entity recognition,D,B,B,B,D
 2456,QWXlvx1GoTY,entity recognition,C,C,C,C,C
-2457,QWXlvx1GoTY,entity recognition,D,C,D,C,D
-2459,QWXlvx1GoTY,event understanding,D,B,C,B,C
+2457,QWXlvx1GoTY,entity recognition,D,C,C,D,D
+2459,QWXlvx1GoTY,event understanding,D,B,B,C,C
 2463,QWXlvx1GoTY,event understanding,B,B,B,B,B
 2465,QWXlvx1GoTY,event understanding,D,D,D,D,D
 2466,QWXlvx1GoTY,temporal grounding,C,C,C,C,C
 2468,QWXlvx1GoTY,entity recognition,D,C,C,C,C
 2469,QWXlvx1GoTY,entity recognition,D,D,D,D,D
 2473,QWXlvx1GoTY,entity recognition,B,D,D,D,D
-2474,QWXlvx1GoTY,event understanding,D,D,A,D,A
+2474,QWXlvx1GoTY,event understanding,D,D,D,A,A
 2475,QWXlvx1GoTY,key information retrieval,C,C,C,C,C
 2476,QWXlvx1GoTY,entity recognition,A,B,B,B,B
 2477,QWXlvx1GoTY,event understanding,A,B,B,B,B
-620,QgWRyDV9Ozs,entity recognition,D,B,D,B,D
+620,QgWRyDV9Ozs,entity recognition,D,B,B,D,D
 623,QgWRyDV9Ozs,entity recognition,A,B,B,B,B
 625,QgWRyDV9Ozs,event understanding,C,A,A,A,B
-626,QgWRyDV9Ozs,event understanding,C,D,C,D,D
+626,QgWRyDV9Ozs,event understanding,C,D,D,C,D
 627,QgWRyDV9Ozs,entity recognition,A,C,C,C,C
 628,QgWRyDV9Ozs,reasoning,D,C,C,C,C
 629,QgWRyDV9Ozs,entity recognition,D,D,D,D,D
@@ -612,13 +612,13 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 2899,RCAqKnvu_P0,key information retrieval,C,C,C,C,C
 2900,RCAqKnvu_P0,reasoning,A,A,A,A,A
 2901,RCAqKnvu_P0,temporal grounding,C,C,C,C,C
-2904,RCAqKnvu_P0,key information retrieval,D,B,C,B,A
+2904,RCAqKnvu_P0,key information retrieval,D,B,B,C,A
 2906,RCAqKnvu_P0,key information retrieval,B,B,B,B,B
 2908,RCAqKnvu_P0,entity recognition,C,A,A,A,C
-2909,RCAqKnvu_P0,entity recognition,B,D,B,D,B
+2909,RCAqKnvu_P0,entity recognition,B,D,D,B,B
 2912,RCAqKnvu_P0,reasoning,A,A,A,A,A
 2913,RCAqKnvu_P0,event understanding,D,B,B,B,B
-2914,RCAqKnvu_P0,event understanding,B,D,B,D,D
+2914,RCAqKnvu_P0,event understanding,B,D,D,B,D
 2915,RCAqKnvu_P0,event understanding,C,C,C,C,A
 2917,RCAqKnvu_P0,event understanding,B,B,B,B,B
 2919,RCAqKnvu_P0,event understanding,D,D,D,D,D
@@ -626,7 +626,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 2783,RbpKkvlHYTw,key information retrieval,A,A,A,A,A
 2786,RbpKkvlHYTw,entity recognition,B,C,C,C,C
 2787,RbpKkvlHYTw,event understanding,B,D,D,D,D
-2788,RbpKkvlHYTw,entity recognition,D,C,D,C,D
+2788,RbpKkvlHYTw,entity recognition,D,C,C,D,D
 2790,RbpKkvlHYTw,entity recognition,C,C,C,C,D
 2795,RbpKkvlHYTw,event understanding,A,C,D,D,D
 2804,RbpKkvlHYTw,key information retrieval,D,D,D,D,D
@@ -636,12 +636,12 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 2809,RbpKkvlHYTw,key information retrieval,B,B,B,B,B
 2810,RbpKkvlHYTw,key information retrieval,A,D,D,D,A
 2812,RbpKkvlHYTw,event understanding,A,A,A,A,A
-757,RjDrZkBwzho,entity recognition,D,C,D,C,C
+757,RjDrZkBwzho,entity recognition,D,C,C,D,C
 758,RjDrZkBwzho,event understanding,B,C,C,C,C
 760,RjDrZkBwzho,reasoning,A,A,A,A,A
 764,RjDrZkBwzho,temporal grounding,A,C,B,B,B
 766,RjDrZkBwzho,event understanding,B,D,D,D,D
-767,RjDrZkBwzho,entity recognition,C,D,B,D,D
+767,RjDrZkBwzho,entity recognition,C,D,D,B,D
 769,RjDrZkBwzho,entity recognition,B,C,C,C,C
 771,RjDrZkBwzho,event understanding,D,A,A,A,A
 772,RjDrZkBwzho,entity recognition,B,B,B,B,A
@@ -650,7 +650,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 779,RjDrZkBwzho,event understanding,C,C,C,C,B
 780,RjDrZkBwzho,temporal grounding,A,A,A,A,A
 783,RjDrZkBwzho,event understanding,B,B,B,B,B
-784,RjDrZkBwzho,entity recognition,C,A,C,A,C
+784,RjDrZkBwzho,entity recognition,C,A,A,C,C
 594,S8vPx-u9p_A,event understanding,B,B,B,B,B
 595,S8vPx-u9p_A,entity recognition,D,D,D,D,D
 596,S8vPx-u9p_A,entity recognition,B,A,A,A,A
@@ -678,27 +678,27 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 490,SRq0weUKskM,event understanding,C,A,A,A,A
 491,SRq0weUKskM,event understanding,D,C,C,C,C
 493,SRq0weUKskM,entity recognition,D,D,D,D,D
-494,SRq0weUKskM,event understanding,D,A,D,A,A
+494,SRq0weUKskM,event understanding,D,A,A,D,A
 498,SRq0weUKskM,entity recognition,D,C,C,C,C
 499,SRq0weUKskM,entity recognition,C,C,C,C,C
 3773,T1yhBv1ytzw,event understanding,A,A,A,A,A
 3774,T1yhBv1ytzw,event understanding,A,C,C,C,C
-3777,T1yhBv1ytzw,temporal grounding,D,B,D,B,C
-3779,T1yhBv1ytzw,entity recognition,A,B,A,B,D
-3782,T1yhBv1ytzw,event understanding,A,C,C,B,B
-3783,T1yhBv1ytzw,entity recognition,D,D,C,D,D
+3777,T1yhBv1ytzw,temporal grounding,D,B,B,D,C
+3779,T1yhBv1ytzw,entity recognition,A,B,B,A,D
+3782,T1yhBv1ytzw,event understanding,A,C,B,C,B
+3783,T1yhBv1ytzw,entity recognition,D,D,D,C,D
 3785,T1yhBv1ytzw,entity recognition,C,C,C,C,C
 3786,T1yhBv1ytzw,entity recognition,C,C,C,C,C
 3787,T1yhBv1ytzw,entity recognition,A,C,C,C,C
-3789,T1yhBv1ytzw,event understanding,C,D,C,D,D
+3789,T1yhBv1ytzw,event understanding,C,D,D,C,D
 3790,T1yhBv1ytzw,key information retrieval,B,B,B,B,B
 3791,T1yhBv1ytzw,key information retrieval,C,C,C,C,C
 3792,T1yhBv1ytzw,entity recognition,B,D,D,D,D
 3793,T1yhBv1ytzw,reasoning,D,C,C,C,C
-3794,T1yhBv1ytzw,entity recognition,C,B,B,D,D
-3796,T1yhBv1ytzw,temporal grounding,D,D,C,D,C
+3794,T1yhBv1ytzw,entity recognition,C,B,D,B,D
+3796,T1yhBv1ytzw,temporal grounding,D,D,D,C,C
 3798,T1yhBv1ytzw,temporal grounding,A,C,C,C,C
-3799,T1yhBv1ytzw,event understanding,B,D,A,C,A
+3799,T1yhBv1ytzw,event understanding,B,D,C,A,A
 3801,T1yhBv1ytzw,event understanding,A,A,A,A,A
 3802,T1yhBv1ytzw,event understanding,A,A,A,A,A
 250,TJR1oYDDTwg,key information retrieval,B,B,B,B,B
@@ -710,7 +710,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 257,TJR1oYDDTwg,entity recognition,A,D,D,D,D
 258,TJR1oYDDTwg,entity recognition,A,A,A,A,A
 259,TJR1oYDDTwg,entity recognition,D,D,D,D,D
-264,TJR1oYDDTwg,event understanding,D,A,B,A,A
+264,TJR1oYDDTwg,event understanding,D,A,A,B,A
 266,TJR1oYDDTwg,entity recognition,B,C,C,C,C
 267,TJR1oYDDTwg,entity recognition,B,D,D,D,D
 268,TJR1oYDDTwg,event understanding,C,C,C,C,B
@@ -719,7 +719,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 277,TJR1oYDDTwg,event understanding,D,D,D,D,B
 278,TJR1oYDDTwg,reasoning,B,B,B,B,B
 279,TJR1oYDDTwg,entity recognition,D,D,D,D,D
-1416,TZ0j6kr4ZJ0,event understanding,B,B,C,B,C
+1416,TZ0j6kr4ZJ0,event understanding,B,B,B,C,C
 1417,TZ0j6kr4ZJ0,reasoning,A,A,A,A,A
 1418,TZ0j6kr4ZJ0,reasoning,A,A,A,A,A
 1419,TZ0j6kr4ZJ0,entity recognition,A,A,A,A,A
@@ -728,7 +728,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 1426,TZ0j6kr4ZJ0,event understanding,A,A,A,A,A
 1428,TZ0j6kr4ZJ0,reasoning,B,B,B,B,B
 1429,TZ0j6kr4ZJ0,entity recognition,C,C,C,C,C
-1430,TZ0j6kr4ZJ0,key information retrieval,D,B,B,A,A
+1430,TZ0j6kr4ZJ0,key information retrieval,D,B,A,B,A
 1432,TZ0j6kr4ZJ0,event understanding,C,C,C,C,C
 1433,TZ0j6kr4ZJ0,entity recognition,A,A,A,A,A
 1434,TZ0j6kr4ZJ0,event understanding,C,C,C,C,C
@@ -738,15 +738,15 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 843,TiQBTesZUJQ,reasoning,B,B,B,B,B
 847,TiQBTesZUJQ,event understanding,D,C,C,C,D
 848,TiQBTesZUJQ,event understanding,C,C,C,C,D
-850,TiQBTesZUJQ,entity recognition,A,C,C,A,A
+850,TiQBTesZUJQ,entity recognition,A,C,A,C,A
 851,TiQBTesZUJQ,event understanding,C,C,C,C,C
 854,TiQBTesZUJQ,entity recognition,C,C,C,C,C
 855,TiQBTesZUJQ,summarization,C,B,B,B,B
 856,TiQBTesZUJQ,entity recognition,D,D,D,D,D
-857,TiQBTesZUJQ,entity recognition,D,C,D,C,D
+857,TiQBTesZUJQ,entity recognition,D,C,C,D,D
 858,TiQBTesZUJQ,event understanding,A,D,D,D,D
 859,TiQBTesZUJQ,entity recognition,B,A,A,A,A
-860,TiQBTesZUJQ,entity recognition,D,C,A,C,C
+860,TiQBTesZUJQ,entity recognition,D,C,C,A,C
 869,TiQBTesZUJQ,reasoning,D,D,D,D,D
 2723,USfvmoalqsw,key information retrieval,A,A,A,A,A
 2725,USfvmoalqsw,summarization,B,A,A,A,A
@@ -756,8 +756,8 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 2732,USfvmoalqsw,summarization,C,A,A,A,A
 2733,USfvmoalqsw,entity recognition,C,D,D,D,D
 2736,USfvmoalqsw,event understanding,C,A,A,A,A
-2739,USfvmoalqsw,summarization,B,B,A,B,A
-2741,USfvmoalqsw,entity recognition,B,B,B,C,B
+2739,USfvmoalqsw,summarization,B,B,B,A,A
+2741,USfvmoalqsw,entity recognition,B,B,C,B,B
 2746,USfvmoalqsw,event understanding,A,B,B,B,A
 2747,USfvmoalqsw,reasoning,C,C,C,C,C
 2750,USfvmoalqsw,event understanding,A,B,B,B,B
@@ -776,23 +776,23 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 3313,Va_9Q6ekm60,event understanding,B,A,A,A,A
 3314,Va_9Q6ekm60,event understanding,D,A,A,A,B
 3317,Va_9Q6ekm60,event understanding,B,B,B,B,B
-3318,Va_9Q6ekm60,event understanding,A,B,A,B,B
-3320,Va_9Q6ekm60,entity recognition,A,D,B,D,B
+3318,Va_9Q6ekm60,event understanding,A,B,B,A,B
+3320,Va_9Q6ekm60,entity recognition,A,D,D,B,B
 3321,Va_9Q6ekm60,event understanding,D,D,D,D,A
 3322,Va_9Q6ekm60,reasoning,C,D,D,D,C
-3323,Va_9Q6ekm60,entity recognition,A,B,C,B,B
+3323,Va_9Q6ekm60,entity recognition,A,B,B,C,B
 3325,Va_9Q6ekm60,entity recognition,A,D,D,D,D
 3326,Va_9Q6ekm60,entity recognition,B,B,B,B,A
 3329,Va_9Q6ekm60,summarization,A,C,C,C,A
 3330,Va_9Q6ekm60,entity recognition,B,B,B,B,B
 3331,Va_9Q6ekm60,entity recognition,A,A,A,A,A
-3332,Va_9Q6ekm60,entity recognition,B,C,A,C,A
+3332,Va_9Q6ekm60,entity recognition,B,C,C,A,A
 5038,Vk_Af0htZGU,event understanding,D,D,D,D,B
 5044,Vk_Af0htZGU,event understanding,D,C,C,C,C
 5048,Vk_Af0htZGU,event understanding,B,B,B,B,B
 5049,Vk_Af0htZGU,entity recognition,C,B,B,B,B
 5050,Vk_Af0htZGU,reasoning,B,C,C,C,C
-5052,Vk_Af0htZGU,reasoning,D,D,A,D,D
+5052,Vk_Af0htZGU,reasoning,D,D,D,A,D
 5054,Vk_Af0htZGU,event understanding,B,B,B,B,B
 5058,Vk_Af0htZGU,reasoning,B,B,B,B,B
 5061,Vk_Af0htZGU,entity recognition,B,B,B,B,B
@@ -808,20 +808,20 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 4965,W-BnDvXXfOs,entity recognition,B,D,D,D,D
 4966,W-BnDvXXfOs,entity recognition,C,D,D,D,D
 4968,W-BnDvXXfOs,key information retrieval,D,C,C,C,C
-4969,W-BnDvXXfOs,event understanding,B,C,C,B,B
+4969,W-BnDvXXfOs,event understanding,B,C,B,C,B
 4971,W-BnDvXXfOs,event understanding,B,B,B,B,B
 4972,W-BnDvXXfOs,key information retrieval,A,C,C,C,C
 4975,W-BnDvXXfOs,temporal grounding,C,C,C,C,C
 4976,W-BnDvXXfOs,entity recognition,D,D,D,D,D
-4977,W-BnDvXXfOs,entity recognition,A,C,B,C,B
+4977,W-BnDvXXfOs,entity recognition,A,C,C,B,B
 4978,W-BnDvXXfOs,key information retrieval,A,C,C,C,C
 4980,W-BnDvXXfOs,event understanding,B,B,B,B,B
-786,XNtNNplAwiI,reasoning,B,B,C,B,B
+786,XNtNNplAwiI,reasoning,B,B,B,C,B
 795,XNtNNplAwiI,event understanding,A,A,A,A,A
 796,XNtNNplAwiI,temporal grounding,C,B,B,B,B
 797,XNtNNplAwiI,event understanding,D,B,B,B,D
 799,XNtNNplAwiI,event understanding,D,D,D,D,B
-800,XNtNNplAwiI,event understanding,C,C,A,C,C
+800,XNtNNplAwiI,event understanding,C,C,C,A,C
 801,XNtNNplAwiI,event understanding,D,D,D,D,D
 802,XNtNNplAwiI,entity recognition,D,C,C,C,B
 803,XNtNNplAwiI,entity recognition,A,D,D,D,B
@@ -845,18 +845,18 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 3966,Xjf5N9S3jAA,entity recognition,C,C,C,C,C
 3968,Xjf5N9S3jAA,entity recognition,D,D,D,D,B
 3970,Xjf5N9S3jAA,event understanding,B,D,D,D,D
-3974,Xjf5N9S3jAA,event understanding,A,C,A,C,C
+3974,Xjf5N9S3jAA,event understanding,A,C,C,A,C
 1878,YlQugR7KSKg,entity recognition,A,B,B,B,B
 1885,YlQugR7KSKg,event understanding,A,A,A,A,A
 1886,YlQugR7KSKg,entity recognition,C,C,C,C,C
 1890,YlQugR7KSKg,temporal grounding,D,A,A,A,A
 1896,YlQugR7KSKg,entity recognition,B,D,D,D,D
 1897,YlQugR7KSKg,event understanding,C,C,C,C,C
-1898,YlQugR7KSKg,entity recognition,D,D,B,D,B
-1899,YlQugR7KSKg,reasoning,B,A,C,A,A
+1898,YlQugR7KSKg,entity recognition,D,D,D,B,B
+1899,YlQugR7KSKg,reasoning,B,A,A,C,A
 1900,YlQugR7KSKg,entity recognition,D,B,B,B,B
 1903,YlQugR7KSKg,entity recognition,C,D,D,D,D
-1904,YlQugR7KSKg,entity recognition,C,C,A,C,A
+1904,YlQugR7KSKg,entity recognition,C,C,C,A,A
 1907,YlQugR7KSKg,entity recognition,B,D,D,D,D
 1112,Z4HGQL_McDQ,entity recognition,D,D,D,D,D
 1113,Z4HGQL_McDQ,key information retrieval,A,A,A,A,A
@@ -871,13 +871,13 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 1126,Z4HGQL_McDQ,event understanding,D,D,D,D,D
 1128,Z4HGQL_McDQ,entity recognition,C,D,D,D,D
 1129,Z4HGQL_McDQ,event understanding,C,C,C,C,C
-1130,Z4HGQL_McDQ,event understanding,D,A,D,A,A
+1130,Z4HGQL_McDQ,event understanding,D,A,A,D,A
 1132,Z4HGQL_McDQ,key information retrieval,B,B,B,B,B
 1133,Z4HGQL_McDQ,entity recognition,A,A,A,A,A
 1134,Z4HGQL_McDQ,entity recognition,A,A,A,A,A
 1135,Z4HGQL_McDQ,entity recognition,D,D,D,D,D
 1136,Z4HGQL_McDQ,summarization,D,D,D,D,D
-1137,Z4HGQL_McDQ,entity recognition,A,D,A,D,A
+1137,Z4HGQL_McDQ,entity recognition,A,D,D,A,A
 4192,Z86xysw5Ncc,event understanding,A,A,A,A,A
 4193,Z86xysw5Ncc,key information retrieval,C,C,C,C,C
 4195,Z86xysw5Ncc,key information retrieval,C,A,A,A,A
@@ -887,14 +887,14 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 4200,Z86xysw5Ncc,event understanding,C,C,C,C,C
 4201,Z86xysw5Ncc,event understanding,C,C,C,C,A
 4202,Z86xysw5Ncc,key information retrieval,A,A,A,A,A
-4203,Z86xysw5Ncc,key information retrieval,B,B,C,B,B
+4203,Z86xysw5Ncc,key information retrieval,B,B,B,C,B
 4207,Z86xysw5Ncc,key information retrieval,D,D,D,D,D
 4209,Z86xysw5Ncc,event understanding,B,A,A,A,A
 4212,Z86xysw5Ncc,event understanding,C,C,C,C,C
-4213,Z86xysw5Ncc,event understanding,D,B,B,A,A
+4213,Z86xysw5Ncc,event understanding,D,B,A,B,A
 4215,Z86xysw5Ncc,event understanding,D,D,D,D,B
 4216,Z86xysw5Ncc,event understanding,C,C,C,C,C
-4221,Z86xysw5Ncc,event understanding,B,B,D,B,B
+4221,Z86xysw5Ncc,event understanding,B,B,B,D,B
 26,Za2Z_JRxCuk,key information retrieval,B,B,B,B,B
 28,Za2Z_JRxCuk,reasoning,B,A,A,A,A
 35,Za2Z_JRxCuk,event understanding,B,B,B,B,C
@@ -902,7 +902,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 37,Za2Z_JRxCuk,event understanding,C,A,A,A,A
 38,Za2Z_JRxCuk,entity recognition,B,D,D,D,D
 41,Za2Z_JRxCuk,event understanding,B,B,B,B,B
-42,Za2Z_JRxCuk,temporal grounding,C,A,D,A,A
+42,Za2Z_JRxCuk,temporal grounding,C,A,A,D,A
 43,Za2Z_JRxCuk,event understanding,A,D,D,D,D
 44,Za2Z_JRxCuk,entity recognition,B,B,B,B,B
 45,Za2Z_JRxCuk,entity recognition,A,A,A,A,A
@@ -914,7 +914,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 54,Za2Z_JRxCuk,event understanding,A,C,C,C,D
 2869,_T2Avd3tFHc,event understanding,D,D,D,D,D
 2871,_T2Avd3tFHc,event understanding,C,D,D,D,C
-2872,_T2Avd3tFHc,summarization,D,A,D,A,A
+2872,_T2Avd3tFHc,summarization,D,A,A,D,A
 2873,_T2Avd3tFHc,entity recognition,A,A,A,A,A
 2876,_T2Avd3tFHc,event understanding,B,C,C,C,C
 2877,_T2Avd3tFHc,entity recognition,D,D,D,D,C
@@ -935,19 +935,19 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 657,_zrgbA3FMVE,event understanding,B,B,B,B,B
 658,_zrgbA3FMVE,event understanding,D,C,C,C,B
 659,_zrgbA3FMVE,key information retrieval,A,A,A,A,A
-660,_zrgbA3FMVE,entity recognition,D,C,C,B,A
+660,_zrgbA3FMVE,entity recognition,D,C,B,C,A
 661,_zrgbA3FMVE,event understanding,D,D,D,D,D
 663,_zrgbA3FMVE,event understanding,D,C,C,C,A
-664,_zrgbA3FMVE,event understanding,D,A,B,A,A
+664,_zrgbA3FMVE,event understanding,D,A,A,B,A
 665,_zrgbA3FMVE,key information retrieval,D,B,B,B,D
 666,_zrgbA3FMVE,event understanding,D,D,D,D,D
 667,_zrgbA3FMVE,event understanding,C,A,A,A,A
 668,_zrgbA3FMVE,entity recognition,D,D,D,D,D
-670,_zrgbA3FMVE,event understanding,C,B,C,B,B
+670,_zrgbA3FMVE,event understanding,C,B,B,C,B
 671,_zrgbA3FMVE,temporal grounding,B,C,C,C,B
 673,_zrgbA3FMVE,entity recognition,B,B,B,B,B
 674,_zrgbA3FMVE,entity recognition,A,D,D,D,D
-1225,aJI8XTa_DII,entity recognition,B,B,C,B,B
+1225,aJI8XTa_DII,entity recognition,B,B,B,C,B
 1227,aJI8XTa_DII,entity recognition,A,D,D,D,D
 1229,aJI8XTa_DII,entity recognition,C,C,C,C,C
 1231,aJI8XTa_DII,event understanding,D,D,D,D,D
@@ -956,9 +956,9 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 1234,aJI8XTa_DII,entity recognition,C,B,B,B,B
 1235,aJI8XTa_DII,entity recognition,C,A,A,A,A
 1237,aJI8XTa_DII,entity recognition,D,B,B,B,B
-1240,aJI8XTa_DII,entity recognition,D,D,B,D,D
+1240,aJI8XTa_DII,entity recognition,D,D,D,B,D
 1241,aJI8XTa_DII,entity recognition,D,D,D,D,D
-1243,aJI8XTa_DII,event understanding,D,D,B,D,B
+1243,aJI8XTa_DII,event understanding,D,D,D,B,B
 1246,aJI8XTa_DII,event understanding,D,D,D,D,D
 1247,aJI8XTa_DII,key information retrieval,C,C,C,C,A
 1248,aJI8XTa_DII,event understanding,C,C,C,C,C
@@ -977,11 +977,11 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 4042,cXDT44zT8JY,event understanding,A,C,C,C,C
 4043,cXDT44zT8JY,temporal grounding,C,B,A,A,A
 4050,cXDT44zT8JY,event understanding,D,B,B,B,B
-4052,cXDT44zT8JY,event understanding,A,D,A,D,D
+4052,cXDT44zT8JY,event understanding,A,D,D,A,D
 4054,cXDT44zT8JY,entity recognition,C,C,C,C,C
 4055,cXDT44zT8JY,reasoning,A,B,B,B,B
 4056,cXDT44zT8JY,entity recognition,B,B,B,B,B
-2753,evYm0cELO3I,entity recognition,A,B,A,B,A
+2753,evYm0cELO3I,entity recognition,A,B,B,A,A
 2754,evYm0cELO3I,entity recognition,C,C,C,C,C
 2756,evYm0cELO3I,event understanding,D,C,C,C,C
 2757,evYm0cELO3I,event understanding,D,A,A,A,A
@@ -999,8 +999,8 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 2776,evYm0cELO3I,temporal grounding,C,A,A,A,A
 2778,evYm0cELO3I,entity recognition,A,A,A,A,A
 2779,evYm0cELO3I,temporal grounding,A,B,B,B,B
-2780,evYm0cELO3I,key information retrieval,D,C,D,C,D
-2781,evYm0cELO3I,entity recognition,A,C,B,C,B
+2780,evYm0cELO3I,key information retrieval,D,C,C,D,D
+2781,evYm0cELO3I,entity recognition,A,C,C,B,B
 2064,f8DKD78BrQA,event understanding,A,A,A,A,A
 2065,f8DKD78BrQA,key information retrieval,C,C,C,C,C
 2067,f8DKD78BrQA,entity recognition,C,C,C,C,C
@@ -1021,7 +1021,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 344,gXnhqF0TqqI,reasoning,A,B,B,B,B
 346,gXnhqF0TqqI,entity recognition,B,B,B,B,B
 349,gXnhqF0TqqI,event understanding,D,D,D,D,D
-353,gXnhqF0TqqI,event understanding,B,C,C,A,A
+353,gXnhqF0TqqI,event understanding,B,C,A,C,A
 354,gXnhqF0TqqI,event understanding,D,D,D,D,D
 357,gXnhqF0TqqI,event understanding,A,B,B,B,A
 359,gXnhqF0TqqI,event understanding,D,D,D,D,D
@@ -1039,7 +1039,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 3449,gbDR39yIs3Y,key information retrieval,D,D,D,D,D
 3451,gbDR39yIs3Y,reasoning,C,C,C,C,A
 3453,gbDR39yIs3Y,event understanding,D,D,D,D,D
-3454,gbDR39yIs3Y,event understanding,D,D,C,D,D
+3454,gbDR39yIs3Y,event understanding,D,D,D,C,D
 3455,gbDR39yIs3Y,key information retrieval,A,C,C,C,C
 3457,gbDR39yIs3Y,key information retrieval,C,D,D,D,C
 3459,gbDR39yIs3Y,event understanding,A,A,A,A,A
@@ -1049,13 +1049,13 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 2647,hROKtPqktO8,key information retrieval,D,D,D,D,D
 2651,hROKtPqktO8,entity recognition,D,D,D,D,D
 2652,hROKtPqktO8,event understanding,D,C,C,C,B
-2654,hROKtPqktO8,key information retrieval,A,B,A,B,A
+2654,hROKtPqktO8,key information retrieval,A,B,B,A,A
 2657,hROKtPqktO8,reasoning,B,C,C,C,C
 2658,hROKtPqktO8,summarization,C,C,C,C,C
 4222,hjoDzK0siaM,key information retrieval,A,A,A,A,A
 4223,hjoDzK0siaM,key information retrieval,B,B,B,B,B
-4226,hjoDzK0siaM,event understanding,B,B,D,B,C
-4227,hjoDzK0siaM,entity recognition,A,B,C,B,B
+4226,hjoDzK0siaM,event understanding,B,B,B,D,C
+4227,hjoDzK0siaM,entity recognition,A,B,B,C,B
 4234,hjoDzK0siaM,event understanding,D,C,C,C,C
 4238,hjoDzK0siaM,event understanding,B,B,B,B,B
 4239,hjoDzK0siaM,entity recognition,B,B,B,B,B
@@ -1092,13 +1092,13 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 2293,idZkam9zqAs,key information retrieval,D,D,D,D,D
 2294,idZkam9zqAs,entity recognition,D,C,C,C,C
 2296,idZkam9zqAs,key information retrieval,A,A,A,A,A
-2297,idZkam9zqAs,key information retrieval,D,A,B,A,D
+2297,idZkam9zqAs,key information retrieval,D,A,A,B,D
 2301,idZkam9zqAs,entity recognition,A,D,D,D,D
 2303,idZkam9zqAs,entity recognition,D,B,B,B,B
 1581,ihfjEFGdZdc,key information retrieval,D,D,D,D,D
 1583,ihfjEFGdZdc,entity recognition,D,D,D,D,D
 1584,ihfjEFGdZdc,event understanding,D,B,B,B,B
-1586,ihfjEFGdZdc,temporal grounding,D,B,D,B,B
+1586,ihfjEFGdZdc,temporal grounding,D,B,B,D,B
 1588,ihfjEFGdZdc,event understanding,A,B,B,B,B
 1589,ihfjEFGdZdc,entity recognition,A,C,C,C,C
 1591,ihfjEFGdZdc,entity recognition,D,D,D,D,D
@@ -1126,13 +1126,13 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 3480,jp2M1hIEtsk,entity recognition,B,C,C,C,C
 3481,jp2M1hIEtsk,key information retrieval,D,A,A,A,A
 3483,jp2M1hIEtsk,event understanding,A,A,A,A,C
-3485,jp2M1hIEtsk,key information retrieval,C,D,D,A,A
+3485,jp2M1hIEtsk,key information retrieval,C,D,A,D,A
 3486,jp2M1hIEtsk,entity recognition,B,D,D,D,D
 3488,jp2M1hIEtsk,event understanding,D,D,D,D,D
 3490,jp2M1hIEtsk,event understanding,A,A,A,A,A
 4707,k2FIFQIYBvA,entity recognition,B,B,B,B,B
 4708,k2FIFQIYBvA,entity recognition,D,D,D,D,D
-4714,k2FIFQIYBvA,entity recognition,D,B,A,B,D
+4714,k2FIFQIYBvA,entity recognition,D,B,B,A,D
 4717,k2FIFQIYBvA,event understanding,A,D,D,D,D
 4719,k2FIFQIYBvA,entity recognition,B,D,D,D,D
 4721,k2FIFQIYBvA,entity recognition,D,D,D,D,D
@@ -1152,14 +1152,14 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 1915,lDlA7cfNk8A,entity recognition,A,A,A,A,A
 1917,lDlA7cfNk8A,entity recognition,C,C,C,C,D
 1921,lDlA7cfNk8A,event understanding,D,B,B,B,B
-1922,lDlA7cfNk8A,event understanding,A,A,D,A,D
+1922,lDlA7cfNk8A,event understanding,A,A,A,D,D
 1923,lDlA7cfNk8A,event understanding,D,C,D,D,C
 1926,lDlA7cfNk8A,key information retrieval,D,D,D,D,D
 1928,lDlA7cfNk8A,entity recognition,B,B,B,B,B
 1929,lDlA7cfNk8A,key information retrieval,D,D,D,D,D
 1932,lDlA7cfNk8A,entity recognition,B,B,B,B,B
 1934,lDlA7cfNk8A,entity recognition,C,C,C,C,C
-1937,lDlA7cfNk8A,entity recognition,B,A,B,A,B
+1937,lDlA7cfNk8A,entity recognition,B,A,A,B,B
 5253,moALQl818ZY,entity recognition,B,A,A,A,A
 5254,moALQl818ZY,event understanding,C,D,D,D,C
 5256,moALQl818ZY,entity recognition,D,A,A,A,B
@@ -1192,7 +1192,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 2413,o-gLbgpzCc8,event understanding,C,B,B,B,B
 2414,o-gLbgpzCc8,entity recognition,B,D,D,D,D
 2417,o-gLbgpzCc8,event understanding,D,D,D,D,D
-3523,oZEVgDXJwCc,temporal grounding,C,D,C,D,C
+3523,oZEVgDXJwCc,temporal grounding,C,D,D,C,C
 3524,oZEVgDXJwCc,temporal grounding,A,B,B,B,B
 3525,oZEVgDXJwCc,event understanding,D,D,D,D,D
 3528,oZEVgDXJwCc,entity recognition,B,B,D,D,B
@@ -1210,7 +1210,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 727,pXD3txG2bVQ,event understanding,D,D,D,D,D
 728,pXD3txG2bVQ,event understanding,D,D,D,D,D
 729,pXD3txG2bVQ,event understanding,A,B,B,B,B
-730,pXD3txG2bVQ,event understanding,B,B,C,B,C
+730,pXD3txG2bVQ,event understanding,B,B,B,C,C
 734,pXD3txG2bVQ,event understanding,D,D,D,D,D
 735,pXD3txG2bVQ,event understanding,B,B,B,B,A
 736,pXD3txG2bVQ,event understanding,A,C,C,C,C
@@ -1235,7 +1235,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 5116,pe_LddfHAUU,key information retrieval,C,C,C,C,C
 5117,pe_LddfHAUU,entity recognition,A,A,A,A,B
 5118,pe_LddfHAUU,key information retrieval,A,A,A,A,A
-5120,pe_LddfHAUU,entity recognition,B,D,B,D,B
+5120,pe_LddfHAUU,entity recognition,B,D,D,B,B
 5122,pe_LddfHAUU,entity recognition,B,C,C,C,C
 5123,pe_LddfHAUU,event understanding,C,C,C,C,D
 5124,pe_LddfHAUU,key information retrieval,B,C,C,C,B
@@ -1255,7 +1255,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 133,q01CUy_gwdU,summarization,B,A,A,A,A
 134,q01CUy_gwdU,event understanding,A,C,C,C,C
 135,q01CUy_gwdU,temporal grounding,A,C,C,C,C
-136,q01CUy_gwdU,event understanding,C,C,B,C,C
+136,q01CUy_gwdU,event understanding,C,C,C,B,C
 137,q01CUy_gwdU,event understanding,C,C,C,C,C
 2,qAIRFyR6NyQ,entity recognition,C,C,C,C,C
 8,qAIRFyR6NyQ,entity recognition,B,B,B,B,C
@@ -1270,10 +1270,10 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 22,qAIRFyR6NyQ,event understanding,C,C,C,C,D
 23,qAIRFyR6NyQ,event understanding,A,C,C,C,A
 25,qAIRFyR6NyQ,event understanding,D,C,C,C,C
-281,qYMnM5blZIE,event understanding,C,B,C,B,B
+281,qYMnM5blZIE,event understanding,C,B,B,C,B
 282,qYMnM5blZIE,entity recognition,C,D,D,D,D
-284,qYMnM5blZIE,event understanding,A,C,A,C,C
-285,qYMnM5blZIE,key information retrieval,A,C,D,C,C
+284,qYMnM5blZIE,event understanding,A,C,C,A,C
+285,qYMnM5blZIE,key information retrieval,A,C,C,D,C
 286,qYMnM5blZIE,entity recognition,B,B,B,B,B
 287,qYMnM5blZIE,event understanding,B,D,D,D,D
 288,qYMnM5blZIE,entity recognition,D,D,D,D,D
@@ -1281,7 +1281,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 294,qYMnM5blZIE,summarization,C,B,B,B,B
 296,qYMnM5blZIE,reasoning,D,A,A,A,A
 297,qYMnM5blZIE,event understanding,D,A,A,A,A
-301,qYMnM5blZIE,event understanding,C,A,C,A,A
+301,qYMnM5blZIE,event understanding,C,A,A,C,A
 302,qYMnM5blZIE,event understanding,D,D,D,D,D
 303,qYMnM5blZIE,entity recognition,C,D,D,D,D
 304,qYMnM5blZIE,event understanding,D,C,C,C,D
@@ -1305,7 +1305,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 2154,rk24OUu_kJQ,entity recognition,C,D,D,D,B
 2156,rk24OUu_kJQ,entity recognition,B,C,C,C,C
 2157,rk24OUu_kJQ,entity recognition,B,C,C,C,B
-2160,rk24OUu_kJQ,event understanding,B,B,D,B,D
+2160,rk24OUu_kJQ,event understanding,B,B,B,D,D
 2162,rk24OUu_kJQ,entity recognition,A,A,A,A,A
 2164,rk24OUu_kJQ,entity recognition,A,A,A,A,A
 2166,rk24OUu_kJQ,event understanding,C,D,D,D,D
@@ -1315,7 +1315,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 2176,rk24OUu_kJQ,entity recognition,B,B,B,B,B
 2178,rk24OUu_kJQ,temporal grounding,A,B,B,B,B
 2179,rk24OUu_kJQ,entity recognition,D,D,D,D,D
-2181,rk24OUu_kJQ,event understanding,B,A,C,A,A
+2181,rk24OUu_kJQ,event understanding,B,A,A,C,A
 4107,rp4NKWb7dXk,event understanding,C,C,C,C,C
 4108,rp4NKWb7dXk,event understanding,A,A,A,A,A
 4109,rp4NKWb7dXk,event understanding,C,C,C,C,C
@@ -1323,18 +1323,18 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 4114,rp4NKWb7dXk,event understanding,C,C,C,C,C
 4118,rp4NKWb7dXk,entity recognition,B,B,B,B,B
 4119,rp4NKWb7dXk,event understanding,C,B,B,B,B
-4120,rp4NKWb7dXk,key information retrieval,A,D,A,D,A
+4120,rp4NKWb7dXk,key information retrieval,A,D,D,A,A
 4121,rp4NKWb7dXk,event understanding,B,B,B,B,B
 4125,rp4NKWb7dXk,key information retrieval,C,C,C,C,C
 4126,rp4NKWb7dXk,key information retrieval,D,D,D,D,D
 4128,rp4NKWb7dXk,entity recognition,D,D,D,D,A
 4129,rp4NKWb7dXk,entity recognition,C,C,C,C,D
-4130,rp4NKWb7dXk,event understanding,A,C,D,C,C
+4130,rp4NKWb7dXk,event understanding,A,C,C,D,C
 4131,rp4NKWb7dXk,key information retrieval,A,A,A,A,A
 4132,rp4NKWb7dXk,entity recognition,C,C,C,C,C
 4133,rp4NKWb7dXk,event understanding,A,C,C,C,C
 4134,rp4NKWb7dXk,key information retrieval,A,A,A,A,A
-4135,rp4NKWb7dXk,event understanding,C,B,D,B,D
+4135,rp4NKWb7dXk,event understanding,C,B,B,D,D
 4739,sk00epALZps,event understanding,B,B,B,B,B
 4741,sk00epALZps,key information retrieval,A,A,A,A,A
 4742,sk00epALZps,key information retrieval,D,D,D,D,D
@@ -1342,9 +1342,9 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 4745,sk00epALZps,entity recognition,B,B,B,B,B
 4747,sk00epALZps,reasoning,B,B,B,B,B
 4748,sk00epALZps,entity recognition,A,A,A,A,A
-4750,sk00epALZps,entity recognition,A,D,A,D,A
+4750,sk00epALZps,entity recognition,A,D,D,A,A
 4751,sk00epALZps,entity recognition,D,D,D,D,D
-4753,sk00epALZps,entity recognition,A,A,B,A,A
+4753,sk00epALZps,entity recognition,A,A,A,B,A
 4754,sk00epALZps,entity recognition,C,C,C,C,C
 4757,sk00epALZps,entity recognition,A,A,A,A,A
 4759,sk00epALZps,entity recognition,B,B,B,B,B
@@ -1362,16 +1362,16 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 1670,t-RtDI2RWQs,entity recognition,B,B,B,B,D
 1671,t-RtDI2RWQs,key information retrieval,A,B,B,B,C
 1673,t-RtDI2RWQs,event understanding,D,D,D,D,D
-1676,t-RtDI2RWQs,entity recognition,C,C,D,C,C
+1676,t-RtDI2RWQs,entity recognition,C,C,C,D,C
 1678,t-RtDI2RWQs,key information retrieval,C,C,C,C,C
 1679,t-RtDI2RWQs,event understanding,D,D,D,D,D
 1680,t-RtDI2RWQs,summarization,B,B,B,B,B
 1681,t-RtDI2RWQs,entity recognition,A,A,A,A,A
-1682,t-RtDI2RWQs,temporal grounding,D,D,A,D,D
+1682,t-RtDI2RWQs,temporal grounding,D,D,D,A,D
 1685,t-RtDI2RWQs,event understanding,C,A,A,A,A
 1687,t-RtDI2RWQs,reasoning,A,A,A,A,A
 1689,t-RtDI2RWQs,temporal grounding,C,B,B,B,A
-1690,t-RtDI2RWQs,entity recognition,A,C,D,C,C
+1690,t-RtDI2RWQs,entity recognition,A,C,C,D,C
 1691,t-RtDI2RWQs,reasoning,D,C,C,C,C
 1692,t-RtDI2RWQs,entity recognition,A,C,C,C,C
 1696,t-RtDI2RWQs,event understanding,B,B,B,B,B
@@ -1388,7 +1388,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 2677,tH_5YbklevQ,event understanding,D,D,D,D,C
 2678,tH_5YbklevQ,event understanding,D,D,D,D,D
 2680,tH_5YbklevQ,entity recognition,A,A,A,A,A
-2682,tH_5YbklevQ,event understanding,A,D,D,B,B
+2682,tH_5YbklevQ,event understanding,A,D,B,D,B
 2683,tH_5YbklevQ,entity recognition,C,D,D,D,D
 2684,tH_5YbklevQ,event understanding,B,B,B,B,B
 2685,tH_5YbklevQ,event understanding,C,C,C,C,C
@@ -1399,7 +1399,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 3978,tKIFQI9cH2c,event understanding,C,C,C,C,A
 3979,tKIFQI9cH2c,summarization,C,A,A,A,A
 3982,tKIFQI9cH2c,event understanding,D,A,A,A,C
-3984,tKIFQI9cH2c,event understanding,A,D,B,D,D
+3984,tKIFQI9cH2c,event understanding,A,D,D,B,D
 3986,tKIFQI9cH2c,reasoning,B,B,B,B,B
 3988,tKIFQI9cH2c,event understanding,D,B,B,B,B
 3989,tKIFQI9cH2c,summarization,B,A,A,A,A
@@ -1420,20 +1420,20 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 3166,uusf1qG_uZ4,entity recognition,D,D,D,D,D
 3167,uusf1qG_uZ4,reasoning,A,B,B,B,A
 3168,uusf1qG_uZ4,event understanding,A,C,C,C,C
-3171,uusf1qG_uZ4,event understanding,A,D,A,D,D
+3171,uusf1qG_uZ4,event understanding,A,D,D,A,D
 3173,uusf1qG_uZ4,reasoning,B,B,B,B,B
-3174,uusf1qG_uZ4,entity recognition,B,D,C,D,C
+3174,uusf1qG_uZ4,entity recognition,B,D,D,C,C
 3176,uusf1qG_uZ4,entity recognition,A,B,B,B,A
 3177,uusf1qG_uZ4,reasoning,C,C,C,C,C
 3178,uusf1qG_uZ4,entity recognition,C,D,D,D,D
-3180,uusf1qG_uZ4,key information retrieval,B,C,B,C,C
+3180,uusf1qG_uZ4,key information retrieval,B,C,C,B,C
 3181,uusf1qG_uZ4,reasoning,A,A,A,A,A
-3182,uusf1qG_uZ4,entity recognition,C,D,B,D,B
+3182,uusf1qG_uZ4,entity recognition,C,D,D,B,B
 3183,uusf1qG_uZ4,key information retrieval,B,B,B,B,B
-3184,uusf1qG_uZ4,temporal grounding,A,B,A,B,A
+3184,uusf1qG_uZ4,temporal grounding,A,B,B,A,A
 3186,uusf1qG_uZ4,entity recognition,D,C,C,C,C
 3187,uusf1qG_uZ4,event understanding,A,D,D,D,D
-3188,uusf1qG_uZ4,entity recognition,C,C,B,D,D
+3188,uusf1qG_uZ4,entity recognition,C,C,D,B,D
 3189,uusf1qG_uZ4,entity recognition,A,B,B,B,B
 5064,vHlSoxg8WHo,temporal grounding,D,D,D,D,D
 5067,vHlSoxg8WHo,entity recognition,C,C,C,C,C
@@ -1441,11 +1441,11 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 5069,vHlSoxg8WHo,event understanding,C,C,C,C,C
 5070,vHlSoxg8WHo,reasoning,B,B,B,B,B
 5071,vHlSoxg8WHo,event understanding,C,B,B,B,C
-5073,vHlSoxg8WHo,event understanding,C,D,C,D,C
+5073,vHlSoxg8WHo,event understanding,C,D,D,C,C
 5075,vHlSoxg8WHo,temporal grounding,B,B,B,B,B
 5078,vHlSoxg8WHo,reasoning,A,B,B,B,D
 5080,vHlSoxg8WHo,event understanding,B,C,C,C,C
-5083,vHlSoxg8WHo,event understanding,B,C,B,C,B
+5083,vHlSoxg8WHo,event understanding,B,C,C,B,B
 5085,vHlSoxg8WHo,event understanding,C,A,A,A,A
 5086,vHlSoxg8WHo,key information retrieval,A,A,A,A,A
 5087,vHlSoxg8WHo,entity recognition,A,A,A,A,A
@@ -1456,29 +1456,29 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 5094,vHlSoxg8WHo,summarization,C,C,C,C,C
 4678,vZV2WCKMsKs,event understanding,A,D,D,D,D
 4680,vZV2WCKMsKs,key information retrieval,A,B,B,B,A
-4682,vZV2WCKMsKs,entity recognition,B,C,A,C,D
+4682,vZV2WCKMsKs,entity recognition,B,C,C,A,D
 4683,vZV2WCKMsKs,entity recognition,A,A,A,A,A
 4684,vZV2WCKMsKs,reasoning,D,A,A,A,A
 4686,vZV2WCKMsKs,event understanding,B,D,D,D,D
 4689,vZV2WCKMsKs,key information retrieval,B,B,B,B,B
 4691,vZV2WCKMsKs,entity recognition,C,C,C,C,C
-4692,vZV2WCKMsKs,key information retrieval,A,A,A,C,A
+4692,vZV2WCKMsKs,key information retrieval,A,A,C,A,A
 4693,vZV2WCKMsKs,entity recognition,B,B,B,B,B
 4694,vZV2WCKMsKs,event understanding,A,C,C,C,B
 4697,vZV2WCKMsKs,event understanding,A,B,B,B,B
 4698,vZV2WCKMsKs,event understanding,C,C,C,C,D
-4699,vZV2WCKMsKs,reasoning,D,B,A,B,B
+4699,vZV2WCKMsKs,reasoning,D,B,B,A,B
 4702,vZV2WCKMsKs,event understanding,A,A,A,A,A
 4703,vZV2WCKMsKs,entity recognition,B,B,B,B,B
 4704,vZV2WCKMsKs,event understanding,B,B,B,B,A
 4705,vZV2WCKMsKs,key information retrieval,B,B,B,B,D
-4706,vZV2WCKMsKs,entity recognition,D,D,C,D,D
+4706,vZV2WCKMsKs,entity recognition,D,D,D,C,D
 1611,vaL_vSdZKZo,entity recognition,C,C,C,C,C
 1612,vaL_vSdZKZo,event understanding,D,B,B,B,B
 1617,vaL_vSdZKZo,entity recognition,D,A,A,A,A
 1619,vaL_vSdZKZo,entity recognition,A,B,B,B,B
 1620,vaL_vSdZKZo,entity recognition,D,B,B,B,C
-1621,vaL_vSdZKZo,key information retrieval,A,A,C,A,C
+1621,vaL_vSdZKZo,key information retrieval,A,A,A,C,C
 1622,vaL_vSdZKZo,entity recognition,C,C,C,C,C
 1624,vaL_vSdZKZo,key information retrieval,B,A,A,A,A
 1625,vaL_vSdZKZo,entity recognition,B,D,D,D,D
@@ -1489,7 +1489,7 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 1630,vaL_vSdZKZo,entity recognition,A,A,A,A,A
 1631,vaL_vSdZKZo,entity recognition,A,C,C,C,C
 1632,vaL_vSdZKZo,key information retrieval,A,A,A,A,C
-1634,vaL_vSdZKZo,reasoning,C,A,D,A,D
+1634,vaL_vSdZKZo,reasoning,C,A,A,D,D
 1636,vaL_vSdZKZo,event understanding,D,D,D,D,D
 1316,wNCPgIVz15c,event understanding,B,B,B,B,B
 1319,wNCPgIVz15c,entity recognition,B,B,B,B,B
@@ -1497,30 +1497,30 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 1322,wNCPgIVz15c,entity recognition,B,C,C,C,C
 1323,wNCPgIVz15c,entity recognition,D,D,D,D,D
 1324,wNCPgIVz15c,entity recognition,A,D,D,D,D
-1326,wNCPgIVz15c,entity recognition,C,D,D,A,D
+1326,wNCPgIVz15c,entity recognition,C,D,A,D,D
 1330,wNCPgIVz15c,event understanding,B,B,B,B,B
 1333,wNCPgIVz15c,entity recognition,C,D,D,D,D
 1334,wNCPgIVz15c,event understanding,A,A,A,A,A
 1335,wNCPgIVz15c,event understanding,A,D,D,D,D
 1337,wNCPgIVz15c,reasoning,D,D,D,D,D
 1338,wNCPgIVz15c,event understanding,D,D,D,D,D
-1339,wNCPgIVz15c,entity recognition,A,D,A,D,D
+1339,wNCPgIVz15c,entity recognition,A,D,D,A,D
 3078,wgBlACG927Y,key information retrieval,D,D,D,D,D
 3080,wgBlACG927Y,entity recognition,A,A,A,A,A
 3082,wgBlACG927Y,summarization,D,C,C,C,C
 3084,wgBlACG927Y,entity recognition,B,B,B,B,B
 3087,wgBlACG927Y,entity recognition,C,B,B,B,B
 3088,wgBlACG927Y,event understanding,B,A,D,D,D
-3089,wgBlACG927Y,event understanding,B,C,C,D,C
+3089,wgBlACG927Y,event understanding,B,C,D,C,C
 3092,wgBlACG927Y,entity recognition,C,D,D,D,C
 3093,wgBlACG927Y,event understanding,B,B,B,B,B
 3094,wgBlACG927Y,entity recognition,B,B,B,B,B
 3097,wgBlACG927Y,reasoning,D,D,D,D,D
-3098,wgBlACG927Y,entity recognition,B,A,B,A,B
+3098,wgBlACG927Y,entity recognition,B,A,A,B,B
 3102,wgBlACG927Y,entity recognition,B,D,D,D,D
 3103,wgBlACG927Y,event understanding,A,A,A,A,A
 3105,wgBlACG927Y,key information retrieval,D,C,C,C,C
-2362,xECIRjlxM3U,event understanding,B,B,B,A,A
+2362,xECIRjlxM3U,event understanding,B,B,A,B,A
 2367,xECIRjlxM3U,temporal grounding,A,A,A,A,A
 2370,xECIRjlxM3U,entity recognition,B,B,B,B,B
 2371,xECIRjlxM3U,event understanding,B,C,B,B,B
@@ -1533,13 +1533,13 @@ id,video,task,gt,B0@o0,B1@o0,B2@o0,S1@o0
 2380,xECIRjlxM3U,event understanding,A,B,A,A,A
 2381,xECIRjlxM3U,key information retrieval,A,A,A,A,A
 2383,xECIRjlxM3U,temporal grounding,A,D,D,D,D
-2385,xECIRjlxM3U,event understanding,D,C,D,C,C
+2385,xECIRjlxM3U,event understanding,D,C,C,D,C
 2386,xECIRjlxM3U,entity recognition,D,C,C,C,C
 2387,xECIRjlxM3U,event understanding,C,C,C,C,C
 2390,xECIRjlxM3U,event understanding,C,C,C,C,C
 2391,xECIRjlxM3U,event understanding,C,C,C,C,C
 1055,xi6r3hZe5Tg,event understanding,C,C,C,C,C
-1069,xi6r3hZe5Tg,entity recognition,B,D,D,B,D
+1069,xi6r3hZe5Tg,entity recognition,B,D,B,D,D
 1070,xi6r3hZe5Tg,entity recognition,B,B,B,B,B
 1071,xi6r3hZe5Tg,reasoning,D,D,D,D,C
 1076,xi6r3hZe5Tg,entity recognition,A,D,D,D,D
