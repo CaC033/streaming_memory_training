@@ -30,6 +30,7 @@ their own time in the stream.
 | `r158/answers_lvb.csv` | 2B | LVBench | Tab. ablation (bottom block) | M=4096, M=4096, shared across layers, M=2048, M=2048, shared across layers |
 | `r159/answers_lvb.csv` | 2B | LVBench | Tab. ablation (bottom block) | M=4096, late share unused |
 | `r70/answers_v.csv` | 9B | LVBench | Tab. 9b_budget | Even split, First four, 1x, First four, 2x (original option order only) |
+| `r145/answers_single_segment_lvb.csv` | 2B | LVBench development subset, 314 q / 20 videos | § segments, "The content is readable in isolation" (39.2 / 25.8 / 27.4%) | This video's evidence segment, Other video's segment, Question only |
 
 Each ablation file also has an `Ours (store)` column (and most a `No video` column): the same method run again in that job, so the ablation
 row can be compared on the same GPU. These reruns score 44.4-44.6% because of GPU numeric noise; the paper's 44.6% is `r150`. Where a
@@ -67,6 +68,9 @@ LVBench Full KV for 0.8B / 2B / 4B (Tab. size) was run on another cluster and is
 | No video | Question only, no video in memory |
 | M=4096 / M=2048 | Ours at half / quarter budget |
 | late share unused | Layers 3/7/11 at 1x, the late layers' share not moved there |
+| This video's evidence segment (r145) | Single-segment read: no stream, only the question's evidence segments are written (stage-1 projector + stage-2 LoRA) and the question reads only them |
+| Other video's segment (r145) | Same read with as many consecutive segments of another video (`other_video` column) |
+| Question only (r145) | Same prompt with no segments |
 | Even split / First four, 1x / First four, 2x (9B) | Long-term entries in all eight full-attention layers / only the first four at the same per-layer size (0.56 of the bytes) / only the first four at 2x (same bytes) |
 
 Scripts: `experiments/ovo_bench/m<NNN>.py`; reports: `experiments/ovo_bench/reports/<NNN>_*.md`; analysis outputs: `rNNN/an*_out.md`.
