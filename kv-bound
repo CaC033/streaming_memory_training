@@ -1,0 +1,67 @@
+可以。把你说的“最相关的 windows”定义为**足以完成当前任务的最小历史窗口集合**，上下界就可以写成
+
+\[
+\boxed{
+\underbrace{\kappa\,C_t^{*}(q_t,\varepsilon)}_{\text{下界：当前任务所需的最小窗口集合}}
+\;\le\;
+\underbrace{M_{\mathrm{KV}}(t)}_{\text{实际 KV 占用}}
+\;\le\;
+\underbrace{\kappa\,N_t}_{\text{上界：完整已看视频}}
+}
+\]
+
+这里 \(N_t\) 是截至时刻 \(t\) 已看视频的 token 数，\(q_t\) 是当前查询，\(\varepsilon\) 是允许的误差，\(\kappa\) 是每个 token 的 KV 字节数。这个区间适用于**满足误差要求、通过选择历史 token 来保留 KV** 的方案。
+
+**上界**直接来自完整历史。若已看视频时长为 \(T_t\)，平均每秒产生 \(\rho\) 个视觉 token，则
+
+\[
+N_t\approx \rho T_t,
+\qquad
+\boxed{M_{\mathrm{KV}}^{\max}(t)=\kappa N_t\approx\kappa\rho T_t}
+\]
+
+**下界**由最小充分窗口集合决定。设候选历史窗口为 \(W_1,\ldots,W_m\)，选择其中一组 \(J\)，保留的 token 集合为 \(U(J)=\bigcup_{j\in J}W_j\)。那么
+
+\[
+\boxed{
+C_t^{*}(q_t,\varepsilon)
+=
+\min_{J\subseteq\{1,\ldots,m\}}
+\left|\bigcup_{j\in J}W_j\right|
+\quad
+\text{s.t.}\quad
+\Delta\!\left(q_t,U(J)\right)\le\varepsilon
+}
+\]
+
+其中 \(\Delta\) 衡量仅使用这些窗口时，相对完整历史的任务误差，例如回答分布的差异。窗口重叠的 token 按并集去重。
+
+如果每个窗口包含 \(w\) 个 token、窗口之间不重叠，当前任务最少需要 \(k_t^*\) 个窗口，就简化为
+
+\[
+\boxed{
+\kappa\,w\,k_t^*(q_t,\varepsilon)
+\;\le\;
+M_{\mathrm{KV}}(t)
+\;\le\;
+\kappa\,\rho T_t
+}
+\]
+
+你强调的“和当下最相关”也可以直接用**注意力覆盖率**定义。令 \(a_{t,i}\) 为当前查询对历史 token \(i\) 的归一化注意力，窗口得分为 \(s_j=\sum_{i\in W_j}a_{t,i}\)。将窗口按得分降序排列后，覆盖至少 \(1-\delta\) 注意力所需的最少窗口数是
+
+\[
+\boxed{
+k_t^{\mathrm{att}}(\delta)
+=
+\min\left\{
+k:\sum_{j=1}^{k}s_{(j)}\ge1-\delta
+\right\}
+}
+\]
+
+于是 \(\kappa w k_t^{\mathrm{att}}(\delta)\) 就是**满足该注意力覆盖要求的 KV 下界**。它提供了可计算的相关性标准，任务精度则由前面的 \(\Delta\le\varepsilon\) 约束描述。
+
+若各层共用同一组保留 token，且配置一致，则 \(\kappa=2bLH_{\mathrm{KV}}d_h\)，分别对应 K/V 两份、每元素字节数、全注意力层数、KV 头数和头维度。
+
+对 Later-Use Memory 的“先看视频、后给问题”设定，这里的最小充分窗口集合是**已知问题后的理想下界**。在线阶段利用后续帧的注意力估计哪些历史内容值得留下，而最终需要哪些窗口仍取决于之后的问题。
