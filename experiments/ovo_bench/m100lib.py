@@ -7,7 +7,25 @@ the base stream of the same FACL (sum over layers of P + recent + min(f * base, 
 import os
 from m90lib import *
 import m90lib
+from memory_opt import SinglePassLSEController, compute_lse_reconstructed_scores
 NL = len(FULL); HID = model.config.text_config.hidden_size
+LSE_CTRL = SinglePassLSEController(FULL)
+m90lib.ALL_ATTENTION_FUNCTIONS[model.config._attn_implementation] = LSE_CTRL.wrap(m90lib.ALL_ATTENTION_FUNCTIONS[model.config._attn_implementation])
+def singlepass_lse_mode(enabled=True): return LSE_CTRL.context(enabled)
+def queries_with_idx(H, li, pos_ids, n=128):
+    """Sample up to n chunk tokens identically to memc3.queries and return (q, sel)."""
+    attn = lm.layers[li].self_attn; h = H[li]; L = h.shape[0]; sel = torch.randperm(L, device=DEV)[:n]
+    q, _ = torch.chunk(attn.q_proj(h[sel]).view(len(sel), -1, attn.head_dim * 2), 2, dim=-1)
+    q = attn.q_norm(q).transpose(0, 1)[None]
+    cos, sin = lm.rotary_emb(h[None, sel], pos_ids[:, :, sel]); q, _ = apply_rotary_pos_emb(q, q, cos, sin)
+    return q, sel
+def queries_all(H, li, pos_ids):
+    """Post-q_norm, post-RoPE queries for all tokens in sequential order (used for question probe)."""
+    attn = lm.layers[li].self_attn; h = H[li]; L = h.shape[0]
+    q, _ = torch.chunk(attn.q_proj(h).view(L, -1, attn.head_dim * 2), 2, dim=-1)
+    q = attn.q_norm(q).transpose(0, 1)[None]
+    cos, sin = lm.rotary_emb(h[None], pos_ids); q, _ = apply_rotary_pos_emb(q, q, cos, sin)
+    return q
 _f = os.environ.get('M100_FAC', '')
 FACL = [int(x) for x in _f.split(':')] if _f else [2] * (NL // 2) + [0] * (NL - NL // 2)
 assert len(FACL) == NL, (FACL, NL)
@@ -21,7 +39,9 @@ def stream100(S, seed, VCc, nsched, nsec, hook=None, track=None, facl=None):
     st = dict(over_base_max=-10 ** 9, n_evict=0); vc = {f: 0 for f in set(FACL_) if f > 0}
     for k in range(nC):
         a, b = S['spans'][k]; S['VC'][k] = VCc[k].to(DEV); CAP['on'] = True; CAP['H'] = {}
+        if LSE_CTRL.enabled: LSE_CTRL.begin_chunk()
         cache = fwd(S, a, b, cache, [k]); CAP['on'] = False; S['VC'].pop(k, None); L = b - a
+        if LSE_CTRL.enabled: LSE_CTRL.end_chunk()
         nprev = len(rtok)
         rtok = torch.cat([rtok, torch.arange(a, b, device=DEV)]); rchk = torch.cat([rchk, torch.full((L,), k, dtype=torch.long, device=DEV)])
         mrec = torch.cat([torch.ones(nprev, dtype=torch.bool, device=DEV), torch.zeros(L, dtype=torch.bool, device=DEV)])
@@ -29,11 +49,19 @@ def stream100(S, seed, VCc, nsched, nsec, hook=None, track=None, facl=None):
         for j, li in enumerate(FULL):
             ruse[j] = torch.cat([ruse[j], torch.zeros(NKV, L, device=DEV)], 1)
             if FACL_[j] == 0: continue
-            a_ = att_(queries(H, li, S['pos'][:, :, a:b], n=128), cache.layers[li].keys)
-            if nprev:
-                o = P + otok[j].shape[1]; ix = o + mrec.nonzero().squeeze(1)
-                ruse[j][:, mrec] += a_[:, :, ix].sum(1).view(NKV, -1, nprev).sum(1)
-            del a_
+            if LSE_CTRL.enabled and li in LSE_CTRL.lse:
+                if nprev:
+                    qv, qsel = queries_with_idx(H, li, S['pos'][:, :, a:b], n=128)
+                    o = P + otok[j].shape[1]
+                    ruse[j][:, mrec] += compute_lse_reconstructed_scores(qv, cache.layers[li].keys, o, nprev, L, LSE_CTRL.lse[li], query_pos=qsel)
+                else:
+                    torch.randperm(L, device=DEV)
+            else:
+                a_ = att_(queries(H, li, S['pos'][:, :, a:b], n=128), cache.layers[li].keys)
+                if nprev:
+                    o = P + otok[j].shape[1]; ix = o + mrec.nonzero().squeeze(1)
+                    ruse[j][:, mrec] += a_[:, :, ix].sum(1).view(NKV, -1, nprev).sum(1)
+                del a_
         nf = 0
         while True:
             rc = rchk[nf:]; rchunks = torch.unique(rc)

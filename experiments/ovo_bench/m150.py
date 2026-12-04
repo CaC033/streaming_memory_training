@@ -15,6 +15,16 @@ Smoke (--smoke N): shortest video, N questions; checks stream150(base) == stream
 base read bitwise."""
 import os, sys, json, time, argparse
 ap = argparse.ArgumentParser(); ap.add_argument('--part', type=int, default=0); ap.add_argument('--nparts', type=int, default=1); ap.add_argument('--outdir', default='results/r150/lvb'); ap.add_argument('--smoke', type=int, default=0)
+ap.add_argument('--read-compaction', choices=['none', 'monotonic', 'proportional'], default='none', help='Opt-in read-side 3D MRoPE temporal compaction (default: none)')
+ap.add_argument('--compaction-stride', type=int, default=2, help='Eviction-gap stride for monotonic compaction (default: 2)')
+ap.add_argument('--compaction-span', type=int, default=12288, help='Target temporal span for proportional compaction (default: 12288)')
+ap.add_argument('--soft-focus', action='store_true', default=False, help='Opt-in read-side cross-head Soft-Focus attention bias (pair with --read-compaction proportional for the high-accuracy preset)')
+ap.add_argument('--soft-focus-blocks', type=int, default=32, help='Temporal blocks for Soft-Focus (default: 32)')
+ap.add_argument('--soft-focus-top-frac', type=float, default=0.35, help='Top block fraction boosted by Soft-Focus (default: 0.35)')
+ap.add_argument('--soft-focus-bot-frac', type=float, default=0.30, help='Bottom block fraction damped by Soft-Focus (default: 0.30)')
+ap.add_argument('--soft-focus-top-boost', type=float, default=1.2, help='Positive logit bias for top Soft-Focus blocks (default: 1.2)')
+ap.add_argument('--soft-focus-bot-damp', type=float, default=-0.8, help='Negative logit bias for bottom Soft-Focus blocks (default: -0.8)')
+ap.add_argument('--singlepass-lse', action='store_true', default=False, help='Opt-in write-side exact single-pass CUDA LSE denominator reconstruction')
 args = ap.parse_args(); sys.argv = [sys.argv[0]]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from m104lib import *
@@ -40,7 +50,9 @@ def stream150(S, seed, VCc, nsched, nsec, facl, ret):
     st = dict(over_base_max=-10 ** 9, n_evict=0); vc = {f: 0 for f in set(FACL_) if f > 0}
     for k in range(nC):
         a, b = S['spans'][k]; S['VC'][k] = VCc[k].to(DEV); CAP['on'] = True; CAP['H'] = {}
+        if m100lib.LSE_CTRL.enabled: m100lib.LSE_CTRL.begin_chunk()
         cache = fwd(S, a, b, cache, [k]); CAP['on'] = False; S['VC'].pop(k, None); L = b - a
+        if m100lib.LSE_CTRL.enabled: m100lib.LSE_CTRL.end_chunk()
         nprev = len(rtok)
         rtok = torch.cat([rtok, torch.arange(a, b, device=DEV)]); rchk = torch.cat([rchk, torch.full((L,), k, dtype=torch.long, device=DEV)])
         mrec = torch.cat([torch.ones(nprev, dtype=torch.bool, device=DEV), torch.zeros(L, dtype=torch.bool, device=DEV)])
@@ -48,11 +60,19 @@ def stream150(S, seed, VCc, nsched, nsec, facl, ret):
         for j, li in enumerate(FULL):
             ruse[j] = torch.cat([ruse[j], torch.zeros(NKV, L, device=DEV)], 1)
             if FACL_[j] == 0: continue
-            a_ = att_(queries(H, li, S['pos'][:, :, a:b], n=128), cache.layers[li].keys)
-            if nprev:
-                o = P + otok[j].shape[1]; ix = o + mrec.nonzero().squeeze(1)
-                ruse[j][:, mrec] += a_[:, :, ix].sum(1).view(NKV, -1, nprev).sum(1)
-            del a_
+            if m100lib.LSE_CTRL.enabled and li in m100lib.LSE_CTRL.lse:
+                if nprev:
+                    qv, qsel = m100lib.queries_with_idx(H, li, S['pos'][:, :, a:b], n=128)
+                    o = P + otok[j].shape[1]
+                    ruse[j][:, mrec] += m100lib.compute_lse_reconstructed_scores(qv, cache.layers[li].keys, o, nprev, L, m100lib.LSE_CTRL.lse[li], query_pos=qsel)
+                else:
+                    torch.randperm(L, device=DEV)
+            else:
+                a_ = att_(queries(H, li, S['pos'][:, :, a:b], n=128), cache.layers[li].keys)
+                if nprev:
+                    o = P + otok[j].shape[1]; ix = o + mrec.nonzero().squeeze(1)
+                    ruse[j][:, mrec] += a_[:, :, ix].sum(1).view(NKV, -1, nprev).sum(1)
+                del a_
         nf = 0
         while True:
             rc = rchk[nf:]; rchunks = torch.unique(rc)
@@ -83,6 +103,8 @@ def stream150(S, seed, VCc, nsched, nsec, facl, ret):
         btot = sum(P + len(rtok) + (min(f * base, vc[f]) if f > 0 else 0) for f in FACL_); tot += NL * ns
         assert tot <= btot, ('budget', k, tot, btot); st['over_base_max'] = max(st['over_base_max'], tot - btot)
     for j in range(NL): assert bool((otok[j][:, 1:] > otok[j][:, :-1]).all())
+    if args.read_compaction != 'none' or args.soft_focus:
+        LAST_IDX['otok'] = otok; LAST_IDX['rtok'] = rtok
     lay = [dict(P=P, old=int(otok[j].shape[1]), rec=len(rtok)) for j in range(NL)]
     return cache, lay, st, oscr
 # ---- C: per-head read-time bias on the stored columns of each store layer
@@ -104,6 +126,33 @@ def set_bias(lay, oscr, zero=False):
         if lay[j]['old'] == 0: continue
         s = oscr[j].float(); b = torch.log(s + 1e-6); b = b - b.mean(1, keepdim=True)
         BIAS[li] = (lay[j]['P'], torch.zeros_like(b) if zero else b)
+from memory_opt import build_compacted_kv_view, build_probe_kv, compute_soft_focus_bias, rotate_keys_3d
+LAST_IDX = {}
+def _rot_keys_opt(K, delta_3d): return rotate_keys_3d(K, delta_3d, lm.rotary_emb, apply_rotary_pos_emb)
+@torch.no_grad()
+def extract_probe_queries(cache, mp_q, sid, kv_override=None):
+    st_ = lin_states(cache); orig_ = kv_of(cache)
+    src_kv = kv_override if kv_override is not None else orig_
+    set_kv(cache, build_probe_kv(src_kv, FULL, prefix_keep=32, recent_keep=WN))
+    CAP['on'] = True; CAP['H'] = {}
+    try:
+        L = len(sid); e = EMB(sid[None]); p = (mp_q + 1 + torch.arange(L, device=DEV)).view(1, 1, -1).expand(3, 1, -1)
+        lm(inputs_embeds=e, position_ids=p, past_key_values=cache, use_cache=True)
+        H_q = dict(CAP['H'])
+        return {li: m100lib.queries_all(H_q, li, p) for li in FULL}
+    finally:
+        CAP['on'] = False; CAP['H'] = {}; set_kv(cache, orig_); set_lin(cache, st_)
+def set_soft_focus_bias(lay, S, kv_view, q_dict, otok):
+    BIAS.clear()
+    orig_pos_t = S['pos'][0, 0, :]
+    for j, li in enumerate(FULL):
+        no = lay[j]['old']
+        if no == 0: continue
+        p_j = lay[j]['P']
+        k_store = kv_view[li][0][:, :, p_j:p_j + no, :]
+        old_t = orig_pos_t[otok[j]]
+        bh = compute_soft_focus_bias(q_dict[li], k_store, old_t, n_blocks=args.soft_focus_blocks, top_frac=args.soft_focus_top_frac, bot_frac=args.soft_focus_bot_frac, top_boost=args.soft_focus_top_boost, bot_damp=args.soft_focus_bot_damp)
+        BIAS[li] = (p_j, bh)
 with torch.no_grad(): cq = lm(input_ids=pq[None], position_ids=torch.arange(len(pq), device=DEV).view(1, 1, -1).expand(3, 1, -1), use_cache=True).past_key_values
 FIRST = [True]
 def one(v):
@@ -116,9 +165,13 @@ def one(v):
         for i in qs:
             for k in range(4): LG[i][f'Q@o{k}'] = rd(cq, len(pq) - 1, SID[(i, k)])
         for name, facl, ret in VARS:
-            t1 = time.time(); cache, lay, st, oscr = stream150(S, int(SIDX[v]), VCc, nsched, nsec, facl, ret); tim[f'stream_{name}'] = round(time.time() - t1, 1); LAY[name] = [d['old'] for d in lay]
+            t1 = time.time()
+            with m100lib.singlepass_lse_mode(args.singlepass_lse):
+                cache, lay, st, oscr = stream150(S, int(SIDX[v]), VCc, nsched, nsec, facl, ret)
+            tim[f'stream_{name}'] = round(time.time() - t1, 1); LAY[name] = [d['old'] for d in lay]
             if FIRST[0] and name == 'base':
-                ref, lay0, st0 = stream100(S, int(SIDX[v]), VCc, nsched, nsec)
+                with m100lib.singlepass_lse_mode(args.singlepass_lse):
+                    ref, lay0, st0 = stream100(S, int(SIDX[v]), VCc, nsched, nsec)
                 SM['stream150_base_eq_stream100'] = bool(all(torch.equal(cache.layers[li].keys, ref.layers[li].keys) and torch.equal(cache.layers[li].values, ref.layers[li].values) for li in FULL)); del ref
             for i in qs:
                 for k in range(4): LG[i][f'{name}@o{k}'] = rd(cache, mp, SID[(i, k)])
@@ -130,6 +183,25 @@ def one(v):
                     for i in qs:
                         for k in range(4): LG[i][f'C@o{k}'] = rd(cache, mp, SID[(i, k)])
                 finally: BIAS.clear()
+                if args.read_compaction != 'none' or args.soft_focus:
+                    orig_kv = kv_of(cache)
+                    otok_b, rtok_b = LAST_IDX['otok'], LAST_IDX['rtok']
+                    read_kv, mp_read = build_compacted_kv_view(orig_kv, FULL, S['pos'], P, otok_b, rtok_b, _rot_keys_opt, mode=args.read_compaction, time_stride=args.compaction_stride, target_span=args.compaction_span, orig_mp=mp)
+                    if args.read_compaction != 'none':
+                        set_kv(cache, read_kv)
+                        try:
+                            for i in qs:
+                                for k in range(4): LG[i][f'base_compact@o{k}'] = rd(cache, mp_read, SID[(i, k)])
+                        finally: set_kv(cache, orig_kv)
+                    if args.soft_focus:
+                        for i in qs:
+                            for k in range(4):
+                                q_dict = extract_probe_queries(cache, mp_read, SID[(i, k)], kv_override=read_kv)
+                                set_soft_focus_bias(lay, S, read_kv, q_dict, otok_b)
+                                set_kv(cache, read_kv)
+                                try: LG[i][f'base_soft_focus@o{k}'] = rd(cache, mp_read, SID[(i, k)])
+                                finally: BIAS.clear(); set_kv(cache, orig_kv)
+                    del read_kv
             del cache, oscr; torch.cuda.empty_cache()
         if FIRST[0]: SM['pass'] = bool(SM['stream150_base_eq_stream100'] and SM['C_zero_bias_eq_base'] == f'{len(qs)}/{len(qs)}'); print('CHECK', json.dumps(SM), flush=True); FIRST[0] = False
     rows = [dict(kind='q', id=i, video=v, task=QALL[i]['task'], gt=QALL[i]['gt'], nC=nC, lg=LG[i]) for i in qs]
