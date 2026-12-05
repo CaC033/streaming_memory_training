@@ -16,15 +16,16 @@ base read bitwise."""
 import os, sys, json, time, argparse
 ap = argparse.ArgumentParser(); ap.add_argument('--part', type=int, default=0); ap.add_argument('--nparts', type=int, default=1); ap.add_argument('--outdir', default='results/r150/lvb'); ap.add_argument('--smoke', type=int, default=0)
 ap.add_argument('--qdenoise', action='store_true', help='Opt-in read-side mid-depth differential Q-Denoise + causal CR gate (default off)')
-ap.add_argument('--qdenoise-keep-ratio', type=float, default=0.10, help='Fraction of stored old-memory tokens retained per KV head in Stage B')
-ap.add_argument('--qdenoise-min-cr', type=float, default=10.0, help='Causal online compression-ratio gate CR=L_stream/(L_old+L_rec); 0 disables')
-ap.add_argument('--qdenoise-min-old', type=int, default=2048, help='Minimum stored old-memory length required to trigger Q-Denoise')
+ap.add_argument('--qdenoise-mode', choices=('hard', 'soft', 'bayes_kl_gated', 'bayes_logprior'), default='hard', help='Read-side Q-Denoise mode: hard (Top-k gather), soft (3-tier bias), bayes_kl_gated (zero-tuning KL-gated log-prior), bayes_logprior')
+ap.add_argument('--qdenoise-keep-ratio', type=float, default=0.10, help='Fraction of stored old-memory tokens retained per KV head in Stage B (hard mode)')
+ap.add_argument('--qdenoise-min-cr', type=float, default=10.0, help='Causal online compression-ratio gate CR=L_stream/(L_old+L_rec) for hard/soft modes; 0 disables')
+ap.add_argument('--qdenoise-min-old', type=int, default=2048, help='Minimum stored old-memory length required to trigger hard/soft Q-Denoise')
 args = ap.parse_args(); sys.argv = [sys.argv[0]]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from m104lib import *
 import m100lib, m90lib
 from qdenoise_opt import QDenoiseConfig, QDenoiseProbeController, build_tok2chunk_table, compute_content_len, read_with_qdenoise
-QD_CFG = QDenoiseConfig(enabled=args.qdenoise, keep_ratio=args.qdenoise_keep_ratio, min_cr_trigger=args.qdenoise_min_cr, min_old_trigger=args.qdenoise_min_old)
+QD_CFG = QDenoiseConfig(enabled=args.qdenoise, mode=args.qdenoise_mode, keep_ratio=args.qdenoise_keep_ratio, min_cr_trigger=args.qdenoise_min_cr, min_old_trigger=args.qdenoise_min_old)
 QD_PROBE = QDenoiseProbeController()
 OD = f'{B}/{args.outdir}'; os.makedirs(OD, exist_ok=True); GPU = torch.cuda.get_device_name(0); JOB = os.environ.get('SLURM_JOB_ID', ''); NODE = os.environ.get('SLURMD_NODENAME', '')
 VALL = sorted({QALL[i]['video_rel'] for i in QALL}); SIDX = json.load(open(f'{B}/r47_seed_index.json'))
@@ -100,6 +101,9 @@ def attn150(module, query, key, value, attention_mask, **kw):
     li = getattr(module, 'layer_idx', None)
     if QD_PROBE.active and li in FULL:
         return QD_PROBE.handle_attention(module, query, key, value, m90lib.m78lib._sdpa, scaling=kw.get('scaling', getattr(module, 'scaling', None)))
+    if m90lib.TRN['on'] and QD_PROBE.has_bias(li):
+        m90lib.TRN['calls'] += 1
+        return QD_PROBE.handle_bias_attention(module, query, key, value, m90lib.m78lib._sdpa, scaling=kw.get('scaling', getattr(module, 'scaling', None)))
     if not (m90lib.TRN['on'] and li in BIAS): return _att90(module, query, key, value, attention_mask, **kw)
     nq, nk = query.shape[2], key.shape[2]; nc = nk - nq; Hq, Hk = query.shape[1], key.shape[1]; rep = Hq // Hk
     i = torch.arange(nq, device=query.device)[:, None]; j = torch.arange(nk, device=query.device)[None, :]
@@ -151,7 +155,7 @@ def one(v):
                                 QD_CFG, QD_PROBE, lm, EMB, cache, mp, sid_ik, clen_ik,
                                 FULL, lay, stream_meta['otok'], stream_meta['oscr'], t2c, nC,
                                 stream_meta['total_seq_len'], kv_of, set_kv, lin_states, set_lin, rd,
-                                question_stem=qx['question'],
+                                question_stem=qx['question'], num_hidden_layers=len(lm.layers),
                             )
             del cache, oscr; torch.cuda.empty_cache()
         if FIRST[0]: SM['pass'] = bool(SM['stream150_base_eq_stream100'] and SM['C_zero_bias_eq_base'] == f'{len(qs)}/{len(qs)}'); print('CHECK', json.dumps(SM), flush=True); FIRST[0] = False

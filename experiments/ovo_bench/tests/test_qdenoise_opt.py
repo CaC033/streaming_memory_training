@@ -15,15 +15,21 @@ from qdenoise_opt import (
     QDenoiseConfig,
     QDenoiseProbeController,
     QDenoiseProbeStop,
+    build_bayes_logprior_bias,
     build_chunk_relevance_timeline,
+    build_paramfree_chunk_timeline,
     build_qdenoise_kv_view,
+    build_qdenoise_soft_bias,
     build_tok2chunk_table,
     compute_content_len,
+    compute_continuous_cr_scale,
     compute_probe_token_stats,
     compute_stream_compression_ratio,
+    orthogonal_denoise_attention,
     parse_explicit_timestamps,
     read_with_qdenoise,
     select_judge_layer_weights,
+    select_mid_depth_judge_layers,
     should_trigger_qdenoise,
 )
 
@@ -533,5 +539,324 @@ def test_upstream_ast_and_inspect_getsource_anchors():
     for fname in ("m150.py", "m153.py"):
         src = (_OVO_DIR / fname).read_text(encoding="utf-8")
         assert "'--qdenoise', action='store_true'" in src
+        assert "'--qdenoise-mode', choices=('hard', 'soft', 'bayes_kl_gated', 'bayes_logprior'), default='hard'" in src
         assert "'--qdenoise-keep-ratio', type=float, default=0.10" in src
         assert "'--qdenoise-min-cr', type=float, default=10.0" in src
+
+
+def test_bayes_auto_layer_selection_arbitrary_depths():
+    # Qwen3.5-2B: 24 layers, FULL=[3,7,11,15,19,23], active=[3,7,11]
+    # 1-based relative depths: 4/24=0.167, 8/24=0.333, 12/24=0.500 -> [11]
+    sel_2b = select_mid_depth_judge_layers([3, 7, 11, 15, 19, 23], [14000, 14000, 14000, 0, 0, 0], 24)
+    assert sel_2b == [11]
+
+    # Qwen3.5-4B / 9B: 32 layers, FULL=[3,7,11,15,19,23,27,31], active=[3,7,11,15]
+    # 1-based relative depths: 4/32=0.125, 8/32=0.250, 12/32=0.375, 16/32=0.500 -> [11, 15]
+    sel_4b9b = select_mid_depth_judge_layers(
+        [3, 7, 11, 15, 19, 23, 27, 31], [14000, 14000, 14000, 14000, 0, 0, 0, 0], 32
+    )
+    assert sel_4b9b == [11, 15]
+
+    # Arbitrary 64-layer hybrid model (16 full layers, first 8 active)
+    full64 = [4 * i + 3 for i in range(16)]
+    old64 = [8000] * 8 + [0] * 8
+    assert select_mid_depth_judge_layers(full64, old64, 64) == [23, 27, 31]
+
+    # Dense 28-layer model (all active)
+    sel_dense = select_mid_depth_judge_layers(list(range(28)), [4000] * 28, 28)
+    assert all(0.35 <= (li + 1) / 28.0 <= 0.70 for li in sel_dense) and len(sel_dense) == 10
+
+    # Fallbacks: empty window (picks non-first closest to 0.5), single active, zero active
+    assert select_mid_depth_judge_layers([2, 6, 20], [5000, 5000, 0], 32) == [6]
+    assert select_mid_depth_judge_layers([3, 7], [5000, 0], 32) == [3]
+    assert select_mid_depth_judge_layers([3, 7], [0, 0], 32) == []
+
+
+def test_orthogonal_projection_and_kl_auto_weighting():
+    torch.manual_seed(42)
+    N = 1000
+    p_tmpl = torch.zeros(2, N)
+    p_tmpl[:, 5] = 0.40
+    p_tmpl[:, 12] = 0.25
+    # Arbitrary scale factor 3.7x on visual sinks + orthogonal evidence at token 300
+    p_cnt = 3.7 * p_tmpl.clone()
+    p_cnt[:, 300] = 0.15
+
+    r, lam = orthogonal_denoise_attention(p_cnt, p_tmpl)
+    assert torch.allclose(lam, torch.full_like(lam, 3.7), atol=1e-4)
+    assert float(r[:, 5].abs().max()) < 1e-5
+    assert float(r[:, 12].abs().max()) < 1e-5
+    assert torch.allclose(r[:, 300], torch.full((2,), 0.15), atol=1e-5)
+
+    # Zero-template fallback produces no NaN and keeps p_cnt untouched
+    r0, lam0 = orthogonal_denoise_attention(p_cnt, torch.zeros_like(p_tmpl))
+    assert torch.isfinite(r0).all() and torch.allclose(lam0, torch.zeros_like(lam0))
+    assert torch.allclose(r0, p_cnt)
+
+    # Per-layer KL auto weighting focuses on the sharp layer over the flat noisy layer
+    nC = 200
+    P, no, Hk = 14, 2000, 2
+    otok = torch.arange(P, P + no)[None].expand(Hk, -1)
+    tok2chunk = torch.zeros(P + no + 10, dtype=torch.long)
+    tok2chunk[P : P + no] = torch.arange(no) % nC
+
+    p_flat = torch.full((Hk, no), 0.001)
+    p_sharp = torch.zeros((Hk, no))
+    p_sharp[:, 80::nC] = 0.25
+    zero_t = torch.zeros((Hk, no))
+
+    probe_stats = {
+        11: {"p_cnt_max": p_flat, "p_cnt_mean": p_flat, "p_last": p_flat, "p_tmpl": zero_t},
+        15: {"p_cnt_max": p_sharp, "p_cnt_mean": p_sharp, "p_last": p_sharp, "p_tmpl": zero_t},
+    }
+    cs, meta = build_paramfree_chunk_timeline(
+        probe_stats, [11, 15], {11: otok, 15: otok}, tok2chunk, nC=nC, smooth_radius=6
+    )
+    assert meta["layer_kls"][15] > 4.0 and meta["layer_kls"][11] < 1e-4
+    assert meta["layer_weights"][15] > 0.999 and meta["layer_weights"][11] < 0.001
+    assert int(cs.argmax().item()) == 80
+
+    # Explicit timestamp anchor protection (+/-20s)
+    cs_ts, meta_ts = build_paramfree_chunk_timeline(
+        probe_stats, [11, 15], {11: otok, 15: otok}, tok2chunk, nC=nC, smooth_radius=6, ts_intervals=[(150.0, 155.0)]
+    )
+    assert float(cs_ts[150]) > float(cs_ts[80]) and meta_ts["n_ts_intervals"] == 1
+
+
+def test_continuous_cr_scale_and_bayes_logprior_invariants():
+    # Step-free C0 continuity: exact 0.0 for CR <= 1.2, monotone on (1.2, 10.0), exact 1.0 for CR >= 10.0
+    assert compute_continuous_cr_scale(1.0) == 0.0
+    assert compute_continuous_cr_scale(1.01) == 0.0
+    assert compute_continuous_cr_scale(1.20) == 0.0
+    assert 0.0 < compute_continuous_cr_scale(1.201) < 1e-3
+    vals = [compute_continuous_cr_scale(cr) for cr in [1.2, 1.5, 2.0, 4.0, 6.0, 8.0, 10.0]]
+    assert all(vals[i] < vals[i + 1] for i in range(len(vals) - 1))
+    assert abs(compute_continuous_cr_scale(10.0) - 1.0) < 1e-9
+    assert compute_continuous_cr_scale(32.18) == 1.0
+
+    torch.manual_seed(123)
+    full_layers = [3, 7, 11, 15, 19, 23, 27, 31]
+    P, no, Hk, nC = 14, 4000, 2, 200
+    otok = [
+        torch.arange(P, P + (no if j < 4 else 0))[None].expand(Hk, -1)
+        for j in range(len(full_layers))
+    ]
+    tok2chunk = torch.zeros(P + no + 100, dtype=torch.long)
+    tok2chunk[P : P + no] = torch.arange(no) * nC // no
+
+    cs_peak = torch.zeros(nC)
+    cs_peak[40:50] = 1.0
+    cs_flat = torch.ones(nC)
+
+    # 1) Short-clip bypass (CR=1.01 <= 1.2) -> exact zero-overhead bypass
+    b_s, trig_s, m_s = build_bayes_logprior_bias(
+        full_layers, otok, tok2chunk, P, cs_peak, compression_ratio=1.01, kl_gated=True
+    )
+    assert trig_s is False and b_s is None and m_s["reason"] == "cr_bypass"
+
+    # 2) Additive log-prior bias == multiplicative Bayesian power prior pi_tilde^s
+    cr_med = 4.0
+    s_med = compute_continuous_cr_scale(cr_med)
+    b_m, trig_m, _ = build_bayes_logprior_bias(
+        full_layers, otok, tok2chunk, P, cs_peak, compression_ratio=cr_med,
+        kl_gated=False, unif_mix_alpha=0.05, bias_clamp=10.0,
+    )
+    assert trig_m is True and set(b_m.keys()) == {3, 7, 11, 15}
+    raw_logits = torch.randn(Hk, no)
+    _, bh = b_m[11]
+    p_add = torch.softmax(raw_logits + bh, dim=-1)
+    c_idx = tok2chunk[otok[2]]
+    raw_s = cs_peak[c_idx]
+    pi_q = raw_s / raw_s.sum(dim=1, keepdim=True)
+    pi_tilde = 0.95 * pi_q + 0.05 * (1.0 / float(no))
+    p_mul = torch.softmax(raw_logits, dim=-1) * (pi_tilde ** s_med)
+    p_mul = p_mul / p_mul.sum(dim=-1, keepdim=True)
+    assert torch.allclose(p_add, p_mul, atol=1e-5)
+
+    # 3) Flat distribution reverts to exact 0.0 bias (plain equivalence)
+    b_f, _, m_f = build_bayes_logprior_bias(
+        full_layers, otok, tok2chunk, P, cs_flat, compression_ratio=25.0, kl_gated=True
+    )
+    assert float(b_f[11][1].abs().max()) < 1e-6 and m_f["g_eff_mean"] < 1e-5
+
+    # 4) Per-question entropy/KL gate g_eff = 1 - exp(-D_KL) differentiates peaked vs mild queries
+    cs_mild = torch.ones(nC) * 0.5
+    cs_mild[40:60] = 1.5
+    b_p, _, m_p = build_bayes_logprior_bias(
+        full_layers, otok, tok2chunk, P, cs_peak, compression_ratio=25.0, kl_gated=True
+    )
+    _, _, m_mild = build_bayes_logprior_bias(
+        full_layers, otok, tok2chunk, P, cs_mild, compression_ratio=25.0, kl_gated=True
+    )
+    assert m_p["g_eff_mean"] > 0.90 and 0.01 < m_mild["g_eff_mean"] < 0.20
+    assert abs(m_p["g_eff_mean"] - (1.0 - math.exp(-m_p["tok_kl_nats"]))) < 1e-3
+    for li, (s0, bh_) in b_p.items():
+        assert s0 == P and bh_.shape == (Hk, no)
+        assert torch.isfinite(bh_).all() and float(bh_.min()) >= -3.0001 and float(bh_.max()) <= 3.0001
+
+
+def test_bayes_kl_gated_end_to_end_read_and_short_bypass():
+    torch.manual_seed(7)
+    # 32-layer 4B/9B layout: FULL=[3,7,11,15,19,23,27,31], first 4 active -> auto-selects [11, 15]
+    full_layers = [3, 7, 11, 15, 19, 23, 27, 31]
+    lin_layers = [0, 1, 2]
+    P, no, nrec, nq, Hq, Hk, D, nC = 14, 1600, 64, 16, 4, 2, 16, 100
+
+    kv_map = {}
+    otok = []
+    oscr = []
+    for j, li in enumerate(full_layers):
+        nj = no if j < 4 else 0
+        kv_map[li] = (torch.randn(1, Hk, P + nj + nrec, D), torch.randn(1, Hk, P + nj + nrec, D))
+        otok.append(torch.arange(P, P + nj)[None].expand(Hk, -1))
+        oscr.append(torch.rand(Hk, nj))
+    cache = _DummyCache(full_layers, kv_map)
+    for li in lin_layers:
+        cache.layers[li].recurrent_states.fill_(float(li + 1))
+        cache.layers[li].conv_states.fill_(float(li + 5))
+
+    orig_kv_snap = {li: (cache.layers[li].keys.clone(), cache.layers[li].values.clone()) for li in full_layers}
+    orig_lin_snap = {
+        li: (cache.layers[li].recurrent_states.clone(), cache.layers[li].conv_states.clone())
+        for li in lin_layers
+    }
+
+    spans = [(P + i * 16, P + (i + 1) * 16) for i in range(nC)]
+    tok2chunk = build_tok2chunk_table(spans, P + nC * 16, torch.device("cpu"))
+    lay = [{"P": P, "old": no if j < 4 else 0, "rec": nrec} for j in range(8)]
+
+    def kv_of(c):
+        return {li: (c.layers[li].keys, c.layers[li].values) for li in full_layers}
+
+    def set_kv(c, kv):
+        for li, (k, v) in kv.items():
+            c.layers[li].keys = k
+            c.layers[li].values = v
+
+    def lin_states(c):
+        return {li: (c.layers[li].recurrent_states.clone(), c.layers[li].conv_states.clone()) for li in lin_layers}
+
+    def set_lin(c, st):
+        for li, (r, cv) in st.items():
+            c.layers[li].recurrent_states = r.clone()
+            c.layers[li].conv_states = cv.clone()
+
+    # 1) Short-clip bypass (CR = 1680 / (1600 + 64) = 1.0096 <= 1.2) -> zero probe calls, zero bias
+    ctrl = QDenoiseProbeController()
+    cfg_bayes = QDenoiseConfig(enabled=True, mode="bayes_kl_gated")
+    probe_calls = {"n": 0}
+
+    def fail_lm(**kwargs):
+        probe_calls["n"] += 1
+        raise AssertionError("Stage A probe must be bypassed when CR <= 1.2")
+
+    out_short = read_with_qdenoise(
+        cfg=cfg_bayes,
+        controller=ctrl,
+        lm=fail_lm,
+        emb=lambda x: torch.zeros(1, x.shape[1], D),
+        cache=cache,
+        mp=1680,
+        sid=torch.arange(nq),
+        content_len=8,
+        full_layers=full_layers,
+        lay=lay,
+        otok=otok,
+        oscr=oscr,
+        tok2chunk=tok2chunk,
+        nC=nC,
+        total_streamed_tokens=1680,
+        kv_of_fn=kv_of,
+        set_kv_fn=set_kv,
+        lin_states_fn=lin_states,
+        set_lin_fn=set_lin,
+        base_read_fn=lambda c, m, s: [0.5, 0.25, 0.15, 0.10],
+        num_hidden_layers=32,
+    )
+    assert out_short == [0.5, 0.25, 0.15, 0.10]
+    assert probe_calls["n"] == 0 and ctrl.active is False and ctrl.bias_active is False
+
+    # 2) Triggered long stream (CR = 40000 / (1600 + 64) = 24.04x >= 10.0) -> Stage A stops at L15, Stage B applies bias
+    visited_stage_a = []
+    stage_b_bias_layers = []
+    stage_b_kv_lens = {}
+
+    def fake_lm(inputs_embeds, position_ids, past_key_values, use_cache=True):
+        for li in lin_layers:
+            past_key_values.layers[li].recurrent_states.add_(77.0)
+        q_dummy = torch.randn(1, Hq, nq, D)
+        for li in full_layers:
+            visited_stage_a.append(li)
+            k_cur, v_cur = past_key_values.layers[li].keys, past_key_values.layers[li].values
+            k_cat = torch.cat([k_cur, torch.randn(1, Hk, nq, D)], dim=2)
+            v_cat = torch.cat([v_cur, torch.randn(1, Hk, nq, D)], dim=2)
+            past_key_values.layers[li].keys = k_cat
+            past_key_values.layers[li].values = v_cat
+            if ctrl.active:
+                ctrl.handle_attention(_DummyAttnModule(li, D**-0.5), q_dummy, k_cat, v_cat, _dummy_sdpa)
+        return None
+
+    def fake_base_read(c, mp, sid):
+        assert ctrl.bias_active is True
+        q_dummy = torch.randn(1, Hq, nq, D)
+        for li in full_layers:
+            stage_b_kv_lens[li] = int(c.layers[li].keys.shape[2])
+            if ctrl.has_bias(li):
+                stage_b_bias_layers.append(li)
+                k_cat = torch.cat([c.layers[li].keys, torch.randn(1, Hk, nq, D)], dim=2)
+                v_cat = torch.cat([c.layers[li].values, torch.randn(1, Hk, nq, D)], dim=2)
+                out_attn, _ = ctrl.handle_bias_attention(
+                    _DummyAttnModule(li, D**-0.5), q_dummy, k_cat, v_cat, _dummy_sdpa
+                )
+                assert out_attn.shape == (1, nq, Hq, D) and torch.isfinite(out_attn).all()
+        return [0.1, 0.7, 0.1, 0.1]
+
+    out_long = read_with_qdenoise(
+        cfg=cfg_bayes,
+        controller=ctrl,
+        lm=fake_lm,
+        emb=lambda x: torch.zeros(1, x.shape[1], D),
+        cache=cache,
+        mp=40000,
+        sid=torch.arange(nq),
+        content_len=8,
+        full_layers=full_layers,
+        lay=lay,
+        otok=otok,
+        oscr=oscr,
+        tok2chunk=tok2chunk,
+        nC=nC,
+        total_streamed_tokens=40000,
+        kv_of_fn=kv_of,
+        set_kv_fn=set_kv,
+        lin_states_fn=lin_states,
+        set_lin_fn=set_lin,
+        base_read_fn=fake_base_read,
+        question_stem="What happens in the kitchen?",
+        num_hidden_layers=32,
+    )
+    assert out_long == [0.1, 0.7, 0.1, 0.1]
+    # Stage A MUST stop immediately after layer 15 (auto-selected [11, 15] on 32L), never visiting 19/23/27/31!
+    assert visited_stage_a == [3, 7, 11, 15]
+    # Stage B applies soft bias to all 4 active store layers with ZERO hard token deletion!
+    assert stage_b_bias_layers == [3, 7, 11, 15]
+    for j, li in enumerate(full_layers):
+        expected_len = (P + no + nrec) if j < 4 else (P + nrec)
+        assert stage_b_kv_lens[li] == expected_len
+    # Controller and cache MUST be cleanly restored after Stage B
+    assert ctrl.active is False and ctrl.bias_active is False and ctrl.bias_map == {}
+    for li in full_layers:
+        assert torch.equal(cache.layers[li].keys, orig_kv_snap[li][0])
+        assert torch.equal(cache.layers[li].values, orig_kv_snap[li][1])
+    for li in lin_layers:
+        assert torch.equal(cache.layers[li].recurrent_states, orig_lin_snap[li][0])
+        assert torch.equal(cache.layers[li].conv_states, orig_lin_snap[li][1])
+
+    # 3) Verify fixed-config soft bias helper builds exact +0.5 / 0.0 / -3.0 tiers
+    b_soft, trig_soft = build_qdenoise_soft_bias(
+        full_layers, otok, tok2chunk, P, torch.linspace(0.0, 1.0, nC),
+        min_old_trigger=512, compression_ratio=20.0, min_cr_trigger=10.0,
+    )
+    assert trig_soft is True and set(b_soft.keys()) == {3, 7, 11, 15}
+    vals_u = torch.unique(b_soft[11][1]).tolist()
+    assert sorted(round(v, 2) for v in vals_u) == [-3.0, 0.0, 0.5]

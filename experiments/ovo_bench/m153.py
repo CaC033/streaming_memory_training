@@ -14,9 +14,10 @@ Tiles: results/r153/tiles (m152w.py). Smoke: --smoke N."""
 import os, sys, json, time, argparse
 ap = argparse.ArgumentParser(); ap.add_argument('--part', type=int, default=0); ap.add_argument('--nparts', type=int, default=1); ap.add_argument('--outdir', default='results/r153/vmme'); ap.add_argument('--smoke', type=int, default=0); ap.add_argument('--only8k', type=int, default=0); ap.add_argument('--vlist', default=''); ap.add_argument('--gpu', default='')
 ap.add_argument('--qdenoise', action='store_true', help='Opt-in read-side mid-depth differential Q-Denoise + causal CR gate on r0 store-only read (default off)')
-ap.add_argument('--qdenoise-keep-ratio', type=float, default=0.10, help='Fraction of stored old-memory tokens retained per KV head in Stage B')
-ap.add_argument('--qdenoise-min-cr', type=float, default=10.0, help='Causal online compression-ratio gate CR=L_stream/(L_old+L_rec); 0 disables')
-ap.add_argument('--qdenoise-min-old', type=int, default=2048, help='Minimum stored old-memory length required to trigger Q-Denoise')
+ap.add_argument('--qdenoise-mode', choices=('hard', 'soft', 'bayes_kl_gated', 'bayes_logprior'), default='hard', help='Read-side Q-Denoise mode: hard (Top-k gather), soft (3-tier bias), bayes_kl_gated (zero-tuning KL-gated log-prior), bayes_logprior')
+ap.add_argument('--qdenoise-keep-ratio', type=float, default=0.10, help='Fraction of stored old-memory tokens retained per KV head in Stage B (hard mode)')
+ap.add_argument('--qdenoise-min-cr', type=float, default=10.0, help='Causal online compression-ratio gate CR=L_stream/(L_old+L_rec) for hard/soft modes; 0 disables')
+ap.add_argument('--qdenoise-min-old', type=int, default=2048, help='Minimum stored old-memory length required to trigger hard/soft Q-Denoise')
 args = ap.parse_args(); sys.argv = [sys.argv[0]]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from m104lib import *
@@ -25,7 +26,7 @@ LZ.install(lm, FULL)
 import m111g as MG
 import m90lib as _m9
 from qdenoise_opt import QDenoiseConfig, QDenoiseProbeController, build_tok2chunk_table, compute_content_len, read_with_qdenoise
-QD_CFG = QDenoiseConfig(enabled=args.qdenoise, keep_ratio=args.qdenoise_keep_ratio, min_cr_trigger=args.qdenoise_min_cr, min_old_trigger=args.qdenoise_min_old)
+QD_CFG = QDenoiseConfig(enabled=args.qdenoise, mode=args.qdenoise_mode, keep_ratio=args.qdenoise_keep_ratio, min_cr_trigger=args.qdenoise_min_cr, min_old_trigger=args.qdenoise_min_old)
 QD_PROBE = QDenoiseProbeController()
 if QD_CFG.enabled:
     _att153_prev = _m9.ALL_ATTENTION_FUNCTIONS[model.config._attn_implementation]
@@ -33,6 +34,9 @@ if QD_CFG.enabled:
         li = getattr(module, 'layer_idx', None)
         if QD_PROBE.active and li in FULL:
             return QD_PROBE.handle_attention(module, query, key, value, _m9.m78lib._sdpa, scaling=kw.get('scaling', getattr(module, 'scaling', None)))
+        if _m9.TRN['on'] and QD_PROBE.has_bias(li):
+            _m9.TRN['calls'] += 1
+            return QD_PROBE.handle_bias_attention(module, query, key, value, _m9.m78lib._sdpa, scaling=kw.get('scaling', getattr(module, 'scaling', None)))
         return _att153_prev(module, query, key, value, attention_mask, **kw)
     _m9.ALL_ATTENTION_FUNCTIONS[model.config._attn_implementation] = _attn153_qd
 QALL.clear(); QALL.update({x['id']: x for x in map(json.loads, open(f'{B}/data/videomme/vmme_stream.jsonl'))})
@@ -104,7 +108,7 @@ def one(v):
                         QD_CFG, QD_PROBE, lm, EMB, cache, mp, sid_ik, clen_ik,
                         FULL, lay_k, meta_out['otok'], meta_out['oscr'], t2c, k + 1,
                         meta_out['total_seq_len'], kv_of, set_kv, lin_states, set_lin, rd,
-                        question_stem=qx['question'],
+                        question_stem=qx['question'], num_hidden_layers=len(lm.layers),
                     )
                 if seg:
                     MG.GATE['g'].data.fill_(GV)
