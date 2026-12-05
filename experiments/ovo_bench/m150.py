@@ -15,10 +15,17 @@ Smoke (--smoke N): shortest video, N questions; checks stream150(base) == stream
 base read bitwise."""
 import os, sys, json, time, argparse
 ap = argparse.ArgumentParser(); ap.add_argument('--part', type=int, default=0); ap.add_argument('--nparts', type=int, default=1); ap.add_argument('--outdir', default='results/r150/lvb'); ap.add_argument('--smoke', type=int, default=0)
+ap.add_argument('--qdenoise', action='store_true', help='Opt-in read-side mid-depth differential Q-Denoise + causal CR gate (default off)')
+ap.add_argument('--qdenoise-keep-ratio', type=float, default=0.10, help='Fraction of stored old-memory tokens retained per KV head in Stage B')
+ap.add_argument('--qdenoise-min-cr', type=float, default=10.0, help='Causal online compression-ratio gate CR=L_stream/(L_old+L_rec); 0 disables')
+ap.add_argument('--qdenoise-min-old', type=int, default=2048, help='Minimum stored old-memory length required to trigger Q-Denoise')
 args = ap.parse_args(); sys.argv = [sys.argv[0]]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from m104lib import *
 import m100lib, m90lib
+from qdenoise_opt import QDenoiseConfig, QDenoiseProbeController, build_tok2chunk_table, compute_content_len, read_with_qdenoise
+QD_CFG = QDenoiseConfig(enabled=args.qdenoise, keep_ratio=args.qdenoise_keep_ratio, min_cr_trigger=args.qdenoise_min_cr, min_old_trigger=args.qdenoise_min_old)
+QD_PROBE = QDenoiseProbeController()
 OD = f'{B}/{args.outdir}'; os.makedirs(OD, exist_ok=True); GPU = torch.cuda.get_device_name(0); JOB = os.environ.get('SLURM_JOB_ID', ''); NODE = os.environ.get('SLURMD_NODENAME', '')
 VALL = sorted({QALL[i]['video_rel'] for i in QALL}); SIDX = json.load(open(f'{B}/r47_seed_index.json'))
 need = {v: max(nvis(QALL[i]['realtime']) for i in QALL if QALL[i]['video_rel'] == v) for v in VALL}
@@ -31,7 +38,7 @@ VARS = [('base', FBASE, 'score'), ('A1', [1] * NL, 'score'), ('A2', [0] * (NL //
 def rd(cache, mp, sid): return [round(float(a), 4) for a in qpass(cache, mp, sid, None, None, lens=False, scorer=lscore)[0]]
 def rot(x, k): return dict(x, options=x['options'][k:] + x['options'][:k], gt=(x['gt'] - k) % 4)
 @torch.no_grad()
-def stream150(S, seed, VCc, nsched, nsec, facl, ret):
+def stream150(S, seed, VCc, nsched, nsec, facl, ret, meta_out=None):
     """m100lib.stream100 verbatim (hook/track removed) + ret switch on the score of entries leaving the recent window; returns oscr too."""
     FACL_ = facl; nstore = sum(1 for f in FACL_ if f > 0); torch.manual_seed(seed)
     nC = len(S['spans']); P = S['P']; cache = fwd(S, 0, P, None); NKV = cache.layers[FULL[0]].keys.shape[1]; NKVH['n'] = NKV
@@ -84,12 +91,15 @@ def stream150(S, seed, VCc, nsched, nsec, facl, ret):
         assert tot <= btot, ('budget', k, tot, btot); st['over_base_max'] = max(st['over_base_max'], tot - btot)
     for j in range(NL): assert bool((otok[j][:, 1:] > otok[j][:, :-1]).all())
     lay = [dict(P=P, old=int(otok[j].shape[1]), rec=len(rtok)) for j in range(NL)]
+    if meta_out is not None: meta_out.update(P=P, otok=otok, oscr=oscr, rtok=rtok, n_rec=len(rtok), total_seq_len=int(S['spans'][-1][1]))
     return cache, lay, st, oscr
 # ---- C: per-head read-time bias on the stored columns of each store layer
 BIAS = {}
 _att90 = m90lib.ALL_ATTENTION_FUNCTIONS[model.config._attn_implementation]
 def attn150(module, query, key, value, attention_mask, **kw):
     li = getattr(module, 'layer_idx', None)
+    if QD_PROBE.active and li in FULL:
+        return QD_PROBE.handle_attention(module, query, key, value, m90lib.m78lib._sdpa, scaling=kw.get('scaling', getattr(module, 'scaling', None)))
     if not (m90lib.TRN['on'] and li in BIAS): return _att90(module, query, key, value, attention_mask, **kw)
     nq, nk = query.shape[2], key.shape[2]; nc = nk - nq; Hq, Hk = query.shape[1], key.shape[1]; rep = Hq // Hk
     i = torch.arange(nq, device=query.device)[:, None]; j = torch.arange(nk, device=query.device)[None, :]
@@ -116,7 +126,8 @@ def one(v):
         for i in qs:
             for k in range(4): LG[i][f'Q@o{k}'] = rd(cq, len(pq) - 1, SID[(i, k)])
         for name, facl, ret in VARS:
-            t1 = time.time(); cache, lay, st, oscr = stream150(S, int(SIDX[v]), VCc, nsched, nsec, facl, ret); tim[f'stream_{name}'] = round(time.time() - t1, 1); LAY[name] = [d['old'] for d in lay]
+            t1 = time.time(); stream_meta = {} if (QD_CFG.enabled and name == 'base') else None
+            cache, lay, st, oscr = stream150(S, int(SIDX[v]), VCc, nsched, nsec, facl, ret, meta_out=stream_meta); tim[f'stream_{name}'] = round(time.time() - t1, 1); LAY[name] = [d['old'] for d in lay]
             if FIRST[0] and name == 'base':
                 ref, lay0, st0 = stream100(S, int(SIDX[v]), VCc, nsched, nsec)
                 SM['stream150_base_eq_stream100'] = bool(all(torch.equal(cache.layers[li].keys, ref.layers[li].keys) and torch.equal(cache.layers[li].values, ref.layers[li].values) for li in FULL)); del ref
@@ -130,6 +141,18 @@ def one(v):
                     for i in qs:
                         for k in range(4): LG[i][f'C@o{k}'] = rd(cache, mp, SID[(i, k)])
                 finally: BIAS.clear()
+                if QD_CFG.enabled:
+                    t2c = build_tok2chunk_table(S['spans'], stream_meta['total_seq_len'], DEV)
+                    for i in qs:
+                        for k in range(4):
+                            qx = rot(QALL[i], k); sid_ik = SID[(i, k)]
+                            clen_ik = compute_content_len(proc.tokenizer, '\n' + qtext(qx), len(sid_ik))
+                            LG[i][f'qdenoise@o{k}'] = read_with_qdenoise(
+                                QD_CFG, QD_PROBE, lm, EMB, cache, mp, sid_ik, clen_ik,
+                                FULL, lay, stream_meta['otok'], stream_meta['oscr'], t2c, nC,
+                                stream_meta['total_seq_len'], kv_of, set_kv, lin_states, set_lin, rd,
+                                question_stem=qx['question'],
+                            )
             del cache, oscr; torch.cuda.empty_cache()
         if FIRST[0]: SM['pass'] = bool(SM['stream150_base_eq_stream100'] and SM['C_zero_bias_eq_base'] == f'{len(qs)}/{len(qs)}'); print('CHECK', json.dumps(SM), flush=True); FIRST[0] = False
     rows = [dict(kind='q', id=i, video=v, task=QALL[i]['task'], gt=QALL[i]['gt'], nC=nC, lg=LG[i]) for i in qs]
@@ -137,7 +160,7 @@ def one(v):
     with open(f'{OD}/{v}.jsonl.tmp', 'w') as fo:
         for r_ in rows + [vrow]: fo.write(json.dumps(r_) + '\n')
     os.replace(f'{OD}/{v}.jsonl.tmp', f'{OD}/{v}.jsonl')
-    print(v, 'chunks', nC, 'q', len(qs), 'sec', tim, 'total', round(time.time() - t0, 1), 'right_o0', {n: sum(int(np.argmax(r['lg'][n + '@o0'])) == r['gt'] for r in rows) for n in ['Q', 'C'] + [x[0] for x in VARS]}, flush=True)
+    print(v, 'chunks', nC, 'q', len(qs), 'sec', tim, 'total', round(time.time() - t0, 1), 'right_o0', {n: sum(int(np.argmax(r['lg'][n + '@o0'])) == r['gt'] for r in rows) for n in ['Q', 'C'] + [x[0] for x in VARS] + (['qdenoise'] if QD_CFG.enabled else [])}, flush=True)
     del S; torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats()
 print('videos', vids, flush=True)
 for v in vids:

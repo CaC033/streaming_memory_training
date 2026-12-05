@@ -13,6 +13,10 @@ cyclic rotations k = 0 .. min(n, 4) - 1; main score = original order. No other-v
 Tiles: results/r153/tiles (m152w.py). Smoke: --smoke N."""
 import os, sys, json, time, argparse
 ap = argparse.ArgumentParser(); ap.add_argument('--part', type=int, default=0); ap.add_argument('--nparts', type=int, default=1); ap.add_argument('--outdir', default='results/r153/vmme'); ap.add_argument('--smoke', type=int, default=0); ap.add_argument('--only8k', type=int, default=0); ap.add_argument('--vlist', default=''); ap.add_argument('--gpu', default='')
+ap.add_argument('--qdenoise', action='store_true', help='Opt-in read-side mid-depth differential Q-Denoise + causal CR gate on r0 store-only read (default off)')
+ap.add_argument('--qdenoise-keep-ratio', type=float, default=0.10, help='Fraction of stored old-memory tokens retained per KV head in Stage B')
+ap.add_argument('--qdenoise-min-cr', type=float, default=10.0, help='Causal online compression-ratio gate CR=L_stream/(L_old+L_rec); 0 disables')
+ap.add_argument('--qdenoise-min-old', type=int, default=2048, help='Minimum stored old-memory length required to trigger Q-Denoise')
 args = ap.parse_args(); sys.argv = [sys.argv[0]]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from m104lib import *
@@ -20,6 +24,17 @@ import m110lora as LZ
 LZ.install(lm, FULL)
 import m111g as MG
 import m90lib as _m9
+from qdenoise_opt import QDenoiseConfig, QDenoiseProbeController, build_tok2chunk_table, compute_content_len, read_with_qdenoise
+QD_CFG = QDenoiseConfig(enabled=args.qdenoise, keep_ratio=args.qdenoise_keep_ratio, min_cr_trigger=args.qdenoise_min_cr, min_old_trigger=args.qdenoise_min_old)
+QD_PROBE = QDenoiseProbeController()
+if QD_CFG.enabled:
+    _att153_prev = _m9.ALL_ATTENTION_FUNCTIONS[model.config._attn_implementation]
+    def _attn153_qd(module, query, key, value, attention_mask, **kw):
+        li = getattr(module, 'layer_idx', None)
+        if QD_PROBE.active and li in FULL:
+            return QD_PROBE.handle_attention(module, query, key, value, _m9.m78lib._sdpa, scaling=kw.get('scaling', getattr(module, 'scaling', None)))
+        return _att153_prev(module, query, key, value, attention_mask, **kw)
+    _m9.ALL_ATTENTION_FUNCTIONS[model.config._attn_implementation] = _attn153_qd
 QALL.clear(); QALL.update({x['id']: x for x in map(json.loads, open(f'{B}/data/videomme/vmme_stream.jsonl'))})
 OD = f'{B}/{args.outdir}'; os.makedirs(OD, exist_ok=True); TLD = f'{B}/results/r153/tiles'; STEM = lambda v: v
 GPU = torch.cuda.get_device_name(0); JOB = os.environ.get('SLURM_JOB_ID', ''); NODE = os.environ.get('SLURMD_NODENAME', '')
@@ -71,7 +86,8 @@ def one(v):
     with torch.no_grad(): SOFT = {'own': PRJ(torch.from_numpy(z['tile'].astype(np.float32)).to(DEV))}
     TPOS = [maxpos(S, ke) + 1 for ke in kends]; t1 = time.time()
     RAW = {s_: [write_pre(SOFT[s_][t], TPOS[t]) for t in range(nT)] for s_ in ('own',)}; tim['prefix_writes'] = round(time.time() - t1, 1)   # user 2026-11-19: baselines + best version only, no other-video control
-    def reads(name, k, cache, seg=False):
+    t2c = build_tok2chunk_table(S['spans'], int(S['spans'][-1][1]), DEV) if QD_CFG.enabled else None
+    def reads(name, k, cache, seg=False, meta_out=None):
         mp = maxpos(S, k); nTk = sum(1 for ke in kends if ke <= k); SEC = None
         if seg and nTk > 0:
             G = groups_for(nTk); SEC = {s_: sec_mean({li: torch.cat([RAW[s_][t][li][0] for t in range(nTk)]) for li in FULL}, {li: torch.cat([RAW[s_][t][li][1] for t in range(nTk)]) for li in FULL}, G) for s_ in RAW}
@@ -79,6 +95,17 @@ def one(v):
             LG[i]['nseg'] = nTk
             for kk in range(NO[i]):
                 LG[i][f'{name}@o{kk}'] = rd(cache, mp, SID[(i, kk)])
+                if QD_CFG.enabled and name == 'r0' and meta_out is not None:
+                    qx = rot(QALL[i], kk); sid_ik = SID[(i, kk)]
+                    cnt_txt = '\n' + qx['question'] + '\n' + '\n'.join(f'{"ABCDE"[j]}. {o}' for j, o in enumerate(qx['options']))
+                    clen_ik = compute_content_len(proc.tokenizer, cnt_txt, len(sid_ik))
+                    lay_k = [dict(P=meta_out['P'], old=int(meta_out['otok'][j].shape[1]), rec=meta_out['n_rec']) for j in range(len(FULL))]
+                    LG[i][f'r0_qdenoise@o{kk}'] = read_with_qdenoise(
+                        QD_CFG, QD_PROBE, lm, EMB, cache, mp, sid_ik, clen_ik,
+                        FULL, lay_k, meta_out['otok'], meta_out['oscr'], t2c, k + 1,
+                        meta_out['total_seq_len'], kv_of, set_kv, lin_states, set_lin, rd,
+                        question_stem=qx['question'],
+                    )
                 if seg:
                     MG.GATE['g'].data.fill_(GV)
                     try:
@@ -87,9 +114,10 @@ def one(v):
     with torch.no_grad():
         for name, facl, nsched, nsec, seg in [x for x in (('full', [1] * len(FULL), [10 ** 12] * nC, [0] * nC, False),                                               ('r0', None, [min(MBUD, S['spans'][k][1]) for k in range(nC)], nsec_schedule(kends, nC, GWS, GMAX * GWS), True), ('Brec', None, [min(MBUD, S['spans'][k][1]) for k in range(nC)], [0] * nC, False), ('Brand', None, [min(MBUD, S['spans'][k][1]) for k in range(nC)], [0] * nC, False)) if (not args.only8k or x[0] in ('Brec', 'Brand'))]:
             t1 = time.time(); RETS['mode'] = {'Brec': 'recent', 'Brand': 'rand'}.get(name, 'score')
-            def hook(k, cache, name=name, seg=seg):
-                if k in KQ: reads(name, k, cache, seg)
-            cache, lay, st = stream100(S, 0, VCc, nsched, nsec, hook=hook, facl=facl); tim[f'stream_{name}'] = round(time.time() - t1, 1)
+            meta_r0 = {} if (QD_CFG.enabled and name == 'r0') else None
+            def hook(k, cache, name=name, seg=seg, meta_r0=meta_r0):
+                if k in KQ: reads(name, k, cache, seg, meta_out=meta_r0)
+            cache, lay, st = stream100(S, 0, VCc, nsched, nsec, hook=hook, facl=facl, meta_out=meta_r0); tim[f'stream_{name}'] = round(time.time() - t1, 1)
             if name == 'r0': SM['r0_over_base_max'] = st['over_base_max']
             if name == 'full': SM['full_old_per_layer'] = [d['old'] for d in lay]; SM['full_evictions'] = st['n_evict']
             del cache; torch.cuda.empty_cache()
@@ -100,7 +128,7 @@ def one(v):
         for r_ in rows + [vrow]: fo.write(json.dumps(r_) + '\n')
     os.replace(f'{OD}/{STEM(v)}.jsonl.tmp', f'{OD}/{STEM(v)}.jsonl')
     ok = lambda r, k: int(np.argmax(r['lg'][k + '@o0'][:r['n_opt']]) == r['gt'])
-    print(v, 'chunks', nC, 'q', len(qs), 'sec', tim, 'total', round(time.time() - t0, 1), 'right_o0', {k: sum(ok(r, k) for r in rows) for k in ('full', 'r0', 'g0.2:X:P:own', 'Brec', 'Brand') if k + '@o0' in rows[0]['lg']}, flush=True)
+    print(v, 'chunks', nC, 'q', len(qs), 'sec', tim, 'total', round(time.time() - t0, 1), 'right_o0', {k: sum(ok(r, k) for r in rows) for k in ('full', 'r0', 'r0_qdenoise', 'g0.2:X:P:own', 'Brec', 'Brand') if k + '@o0' in rows[0]['lg']}, flush=True)
     del S; torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats()
 if args.vlist:   # fill pass: videos answered before the 8K baselines were added, rerun Brec/Brand only on the same GPU type
     VL = [l.strip() for l in open(args.vlist) if l.strip()]; vids = VL[args.part::args.nparts]; assert args.only8k and args.gpu in GPU, ('fill', GPU, args.gpu)

@@ -13,7 +13,7 @@ FACL = [int(x) for x in _f.split(':')] if _f else [2] * (NL // 2) + [0] * (NL - 
 assert len(FACL) == NL, (FACL, NL)
 NSTORE = sum(1 for f in FACL if f > 0)
 @torch.no_grad()
-def stream100(S, seed, VCc, nsched, nsec, hook=None, track=None, facl=None):
+def stream100(S, seed, VCc, nsched, nsec, hook=None, track=None, facl=None, meta_out=None):
     FACL_ = facl or FACL; nstore = sum(1 for f in FACL_ if f > 0); torch.manual_seed(seed)
     nC = len(S['spans']); P = S['P']; cache = fwd(S, 0, P, None); NKV = cache.layers[FULL[0]].keys.shape[1]; NKVH['n'] = NKV
     otok = [torch.zeros(NKV, 0, dtype=torch.long, device=DEV) for _ in FULL]; oscr = [torch.zeros(NKV, 0, device=DEV) for _ in FULL]
@@ -58,6 +58,7 @@ def stream100(S, seed, VCc, nsched, nsec, hook=None, track=None, facl=None):
                 Lr.keys = torch.gather(Lr.keys, 2, ix.expand(-1, -1, -1, Lr.keys.shape[-1])); Lr.values = torch.gather(Lr.values, 2, ix.expand(-1, -1, -1, Lr.values.shape[-1]))
             otok[j] = ctok.gather(1, ki); oscr[j] = cscr.gather(1, ki); ruse[j] = ruse[j][:, nf:]; tot += Lr.keys.shape[2]
         rtok = rtok[nf:]; rchk = rchk[nf:]
+        if meta_out is not None: meta_out.update(P=P, otok=otok, oscr=oscr, rtok=rtok, n_rec=len(rtok), total_seq_len=int(S['spans'][k][1]))
         if hook is not None: hook(k, cache)
         btot = sum(P + len(rtok) + (min(f * base, vc[f]) if f > 0 else 0) for f in FACL_); tot += NL * ns
         assert tot <= btot, ('budget', k, tot, btot); st['over_base_max'] = max(st['over_base_max'], tot - btot)
