@@ -2,7 +2,8 @@
 Reads results/r172/<video>.npz (m172.py: U, DROP, SAL, UW_*), results/r166/<video>.npz (m166.py: A by age, for a_young) and
 results/r170/<video>.qatt.npz + .jsonl (m170.py: question attention per token on the full cache). Rules: tasks/T017_scoring_variants_replay.md
 section 4, written 2026-12-13 before any run. Replay, candidate set, attention kept and read tokens kept as an170.py (replay_end and
-spread copied unchanged); evidence seconds kept >= 1 as an169.py (memory = kept image tokens + image tokens still in the recent window).
+spread copied unchanged); evidence seconds kept >= 1 as an169.py (seconds clipped to the stream, seconds still in the recent window left out). Step 0 cell
+average is over the whole video (offline position baseline, not causal; the causal one is e_cell).
 Per video = mean over units (store layer, KV head) and questions; mean over videos; video-level bootstrap.
 Usage: python an172.py [results/r172] [results/r166] [results/r170] [--max_videos N]"""
 import sys, os, json, glob, collections
@@ -76,7 +77,7 @@ for f2 in files:
     arr, ext, cell = Z2['arr'], Z2['ext'], Z2['cell'].astype(int); nC = int(M2['nC']); img = cell >= 0; NCELL = int(M2['NCELL'])
     assert np.array_equal(arr, Z['arr']) and np.array_equal(ext, Z['ext']) and np.array_equal(cell, Z['cell'].astype(int)), (v, 'token layout differs from r166')
     t = np.nonzero(ext >= 0)[0]; ex = ext[t].astype(np.int64); life = (ext[t] - arr[t]).astype(int); n = len(t); sec_t = arr[t].astype(np.int64)
-    cand = t[img[t]]; recent_img = np.nonzero(img & (ext < 0))[0]
+    cand = t[img[t]]; rec_sec = np.unique(arr[img & (ext < 0)])
     key = np.where(cell[t] >= 0, cell[t], NCELL)
     evsec = {}
     for r in qrows:
@@ -108,7 +109,8 @@ for f2 in files:
                 kc = cell[t[mem[nm]]]; kc = kc[kc >= 0]
                 if len(kc): t5[nm].append(np.sort(np.bincount(kc, minlength=NCELL))[-5:].sum() / len(kc))
             # step 0: in-chunk salience of the candidates (at arrival), and its position-only version (mean over the cell)
-            sal = Z2[f'L{li}_SAL'][h, cand].astype(np.float64); cc = cell[cand]
+            sal = Z2[f'L{li}_SAL'][h, cand].astype(np.float64); cc = cell[cand]   # per chunk / mean of the chunk's visual tokens (= what the m172 weights use; review 172 #4)
+            ch_ = arr[cand]; csum = np.bincount(ch_, weights=sal, minlength=nC); ccnt = np.bincount(ch_, minlength=nC); sal = sal / np.maximum(csum / np.maximum(ccnt, 1), 1e-30)[ch_]
             cmean = np.bincount(cc, weights=sal, minlength=NCELL) / np.maximum(np.bincount(cc, minlength=NCELL), 1)
             rk = dict(sal=ranks(sal), cell=ranks(cmean[cc]), U=ranks(Z2[f'L{li}_U'][h, cand].astype(np.float64)))
             ts = np.argpartition(-sal, max(1, int(round(TOPS * len(cand)))) - 1)[:max(1, int(round(TOPS * len(cand))))]
@@ -122,12 +124,13 @@ for f2 in files:
                 if es is not None:
                     e = (arr[cand] >= es[0]) & (arr[cand] < es[1])
                     if e.any() and (~e).any(): enr_top.append((v, e[ts].mean() / e.mean()))
-                    secs = np.arange(es[0], es[1]);
+                    secs = np.arange(max(es[0], 0), min(es[1], nC)); secs = secs[~np.isin(secs, rec_sec)]   # as an169: clipped, recent-window seconds left out (review 172 #5)
                 for nm in RULES:
                     kp = keep[nm][cand]; vals[nm].append((att[kp].sum() / tot, kp[top].mean()))
-                    if es is not None:
-                        kept_s = np.unique(np.concatenate([arr[cand][kp], arr[recent_img]]))
+                    if es is not None and len(secs):
+                        kept_s = np.unique(arr[cand][kp])
                         evk[nm].append(np.isin(secs, kept_s).mean())
+    if not vals['current']: print(f'{v}: no usable question, skipped', flush=True); continue
     per_video[v] = {nm: [*np.mean(vals[nm], axis=0), np.mean(evk[nm]) if evk[nm] else np.nan, np.mean(t5[nm])] for nm in RULES}
     for nm_ in s0v: s0[nm_].append(np.nanmean(s0v[nm_]))
     print(f'{v}: done, {len(qrows)} questions', flush=True)
@@ -144,7 +147,7 @@ P(f'CHECK replay of U vs logged drops min {cm_["drop_match"]:.5f}; replay of e_o
 P(f'  same stream as the T009 log: drops equal to r166 min {cm_["drop_eq_r166"]:.5f}, U max rel. diff {umr:.2e} (a_young uses r166 A)')
 P('\nSTEP 0: does in-chunk salience mean anything? AUROC for the question\'s top-1% read tokens (mean over videos)')
 S0 = {k_: np.array(s0[k_]) for k_ in s0}
-for k_, lab in (('sal', 'in-chunk salience'), ('cell', 'cell average of salience (position only)'), ('U', 'current score U (reference)')):
+for k_, lab in (('sal', 'in-chunk salience / chunk mean'), ('cell', 'cell average of salience (position only)'), ('U', 'current score U (reference)')):
     P(f'  {lab:42s} {S0[k_].mean():.3f}')
 d_sc = boot(S0['sal'] - S0['cell'])
 P(f'  salience - cell average {d_sc[0]:+.3f} [{d_sc[1]:+.3f}, {d_sc[2]:+.3f}]')
@@ -161,8 +164,12 @@ pairs = [(r_, 'current') for r_ in ('e_one', 'e_sal', 'e_top', 'e_shuf', 'e_cell
 for a_, b_ in pairs:
     d = boot(X[a_][:, 0] - X[b_][:, 0]); de = boot(X[a_][:, 2] - X[b_][:, 2]); D_[f'{a_}-{b_}'] = dict(att=d, ev=de)
     P(f'  {a_:8s} - {b_:8s} {d[0]:+.3f} [{d[1]:+.3f}, {d[2]:+.3f}] | {de[0]:+.3f} [{de[1]:+.3f}, {de[2]:+.3f}]')
+metas = [json.load(open(f'{D2}/{v}.json')) for v in V]; okm = all(m['smoke'].get('pass', False) for m in metas)
+ok166 = cm_['drop_eq_r166'] >= 0.999
+P(f'CHECK m172 per-video checks all pass: {okm}; same drops as r166 (>= 0.999, needed for a_young): {ok166}')
+GATE = okr and okm   # review 172 #6: nothing is labelled unless the checks pass
 P('RULES (tasks/T017 section 4, written 2026-12-13 before any run):')
-dec = dict(salience_content=('beyond position' if d_sc[1] > 0 else 'position only or unclear'))
+dec = dict(salience_content=('not decided (checks failed)' if not GATE else 'beyond position' if d_sc[1] > 0 else 'position only or unclear'))
 P(f'  step 0: salience carries content beyond position (CI of salience - cell average above 0): {dec["salience_content"]}')
 cands = []
 for r_ in ('e_sal', 'e_top', 'a_young', 'b_cell'):
@@ -172,6 +179,7 @@ for r_ in ('e_sal', 'e_top', 'a_young', 'b_cell'):
         lab = 'candidate (content)' if ok and cs else 'gain but not content-specific' if ok else 'no'
     else: lab = 'candidate' if ok else 'no'
     conc = D_[f'{r_}-current']['ev'][0] < -0.05
+    if not GATE or (r_ == 'a_young' and not ok166): lab = 'not decided (checks failed)'
     dec[r_] = dict(label=lab, concentrates=bool(conc))
     P(f'  {r_:8s}: {lab}{"; evidence seconds kept drops > 0.05 (concentrates memory)" if conc else ""}')
 P('  a candidate goes to one accuracy run only after asking both humans; target evidence enrichment 1.20 (ovo-170): gains are on what questions read')

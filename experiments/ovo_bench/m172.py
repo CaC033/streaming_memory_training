@@ -10,7 +10,7 @@ Per store layer, KV head and chunk k:
     one   1 everywhere (check: UW_one must equal U)
     sal   sal / mean over visual rows, capped at WCAP, rescaled to mean 1
     top   the top TOPF visual rows by sal get nv / ntop, the other visual rows 0
-    shuf  the sal weights permuted among the visual rows (own CPU generator, seed 172 * 100003 + chunk; content control)
+    shuf  the sal weights permuted among the visual rows (own CPU generator, seed 172 * 100003 + 7 * chunk + KV head, same for every layer; content control)
     cell  mean sal of the same frame cell over chunks 0..k-1 of this unit, rescaled to mean 1 (1 where the cell has no history; position control)
   UW_<name>[t] = sum over the chunks during which t sits in the recent window of sum_rows weight(row) * attention(row -> t),
           i.e. U with weighted votes (U itself = UW_one up to summation order)
@@ -149,7 +149,9 @@ PICK = PICK[args.part::args.nparts]
 print('videos', PICK, 'gpu', GPU, flush=True)
 FIRST = [bool(args.smoke) or args.part == 0]; FAIL = [False]
 for v in PICK:
-    if os.path.exists(f'{OD}/{v}.npz') and os.path.exists(f'{OD}/{v}.json'): continue
+    if os.path.exists(f'{OD}/{v}.npz') and os.path.exists(f'{OD}/{v}.json'):   # resumed: a saved failed check still fails the job (review 172 #1)
+        if not json.load(open(f'{OD}/{v}.json'))['smoke'].get('pass', False): FAIL[0] = True; print('CHECK', v, 'saved earlier with a failed check', flush=True)
+        continue
     t0 = time.time(); V = Vid(v, all_frames=True); assert V.nC == need[v]; Bc = build_inp(V.arr, list(range(V.nC)), V.nC); V.arr = None
     S = build_gpu(Bc); S['ks'] = Bc['ks']; nC = len(S['spans']); VCc = vision_all(S)
     nsched = [min(MBUD, S['spans'][k_][1]) for k_ in range(nC)]; nsec = [0] * nC; SM = {}
