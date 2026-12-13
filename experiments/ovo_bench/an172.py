@@ -65,7 +65,9 @@ def auroc(rk, pos_):
 Q = {}
 for l in open('data/lvb_full_stream.jsonl'):
     q = json.loads(l); Q[q['id']] = q
-RULES = ['current', 'random', 'spread_score', 'e_one', 'e_sal', 'e_top', 'e_shuf', 'e_cell', 'a_young', 'b_cell']
+RULES = ['current', 'random', 'spread_score', 'e_one', 'e_sal', 'e_top', 'e_shuf', 'e_cell', 'a_young', 'b_cell', 'current166']
+# a_young is built from the r166 A log, so it is replayed with the r166 memory sizes and compared with the r166 logged memory (current166):
+# r166 and r172 may run on different GPU types (bf16 not bitwise equal), so a_young vs current would mix two streams (smoke 2026-12-13).
 per_video = {}; checks = []; s0 = collections.defaultdict(list); enr_top = []; nq_total = 0; top5_sal = []
 files = sorted(f for f in glob.glob(f'{D2}/*.npz') if not f.endswith('.tmp.npz'))
 if MAXV: files = files[:MAXV]
@@ -95,13 +97,15 @@ for f2 in files:
             U166 = Z[f'L{li}_U'][h, t].astype(np.float64); dr166 = Z[f'L{li}_DROP'][h, t].astype(np.int64)
             A = np.nan_to_num(Z[f'L{li}_A'][h, t].astype(np.float64)); Amax = A.shape[1]
             wa = np.ones(Amax); wa[:2] = YOUNG; Af = A * (np.arange(Amax)[None] < life[:, None])
-            scores = dict(random=RNG.random(n), a_young=(Af * wa[None]).sum(1), b_cell=cell_usual(U, ex, key, nC),
+            cap166 = np.cumsum(np.bincount(ex, minlength=nC)[:nC]) - np.cumsum(np.bincount(dr166[dr166 >= 0], minlength=nC)[:nC])
+            scores = dict(random=RNG.random(n), b_cell=cell_usual(U, ex, key, nC),
                           **{f'e_{nm}': Z2[f'L{li}_UW_{nm}'][h, t].astype(np.float64) for nm in ('one', 'sal', 'top', 'shuf', 'cell')})
-            d0, _ = replay_end(U, ex, cap, nC); d1, _ = replay_end(scores['e_one'], ex, cap, nC)
-            checks.append(dict(video=v, layer=li, head=h, drop_match=float(np.mean(d0 == dr)), e_one_drop_match=float(np.mean(d1 == dr)),
+            d0, _ = replay_end(U, ex, cap, nC); d1, _ = replay_end(scores['e_one'], ex, cap, nC); d2, _ = replay_end(U166, ex, cap166, nC)
+            checks.append(dict(video=v, layer=li, head=h, drop_match=float(np.mean(d0 == dr)), e_one_drop_match=float(np.mean(d1 == dr)), r166_drop_match=float(np.mean(d2 == dr166)),
                                U_vs_r166_maxrel=float(np.max(np.abs(U - U166) / np.maximum(np.abs(U166), 1e-6))), drop_eq_r166=float(np.mean(dr == dr166))))
-            mem = dict(current=np.nonzero(dr < 0)[0])
+            mem = dict(current=np.nonzero(dr < 0)[0], current166=np.nonzero(dr166 < 0)[0])
             for nm, s_ in scores.items(): mem[nm] = replay_end(s_, ex, cap, nC)[1]
+            mem['a_young'] = replay_end((Af * wa[None]).sum(1), ex, cap166, nC)[1]
             mem['spread_score'] = spread(sec_t, N, nC, U)
             keep = {nm: np.zeros(len(cell), bool) for nm in RULES}
             for nm in RULES:
@@ -140,10 +144,10 @@ def boot(d):
     d = d[~np.isnan(d)]; i = RNG.integers(0, len(d), (NBOOT, len(d))); m = d[i].mean(1)
     return float(d.mean()), float(np.percentile(m, 2.5)), float(np.percentile(m, 97.5))
 P = print
-cm_ = {k_: min(c_[k_] for c_ in checks) for k_ in ('drop_match', 'e_one_drop_match', 'drop_eq_r166')}; umr = max(c_['U_vs_r166_maxrel'] for c_ in checks)
-okr = cm_['drop_match'] >= 0.999 and cm_['e_one_drop_match'] >= 0.999
+cm_ = {k_: min(c_[k_] for c_ in checks) for k_ in ('drop_match', 'e_one_drop_match', 'r166_drop_match', 'drop_eq_r166')}; umr = max(c_['U_vs_r166_maxrel'] for c_ in checks)
+okr = cm_['drop_match'] >= 0.999 and cm_['e_one_drop_match'] >= 0.999 and cm_['r166_drop_match'] >= 0.999
 P(f'\nvideos {len(V)}, questions {nq_total}, units {len(checks)}')
-P(f'CHECK replay of U vs logged drops min {cm_["drop_match"]:.5f}; replay of e_one vs logged drops min {cm_["e_one_drop_match"]:.5f} -> {"pass" if okr else "FAIL: nothing below is decided"}')
+P(f'CHECK replay of U vs logged drops min {cm_["drop_match"]:.5f}; replay of e_one vs logged drops min {cm_["e_one_drop_match"]:.5f}; r166 U vs r166 drops min {cm_["r166_drop_match"]:.5f} -> {"pass" if okr else "FAIL: nothing below is decided"}')
 P(f'  same stream as the T009 log: drops equal to r166 min {cm_["drop_eq_r166"]:.5f}, U max rel. diff {umr:.2e} (a_young uses r166 A)')
 P('\nSTEP 0: does in-chunk salience mean anything? AUROC for the question\'s top-1% read tokens (mean over videos)')
 S0 = {k_: np.array(s0[k_]) for k_ in s0}
@@ -159,27 +163,26 @@ for nm in RULES:
     x = X[nm]; P(f'  {nm:13s} {x[:, 0].mean():15.3f} {x[:, 1].mean():17.3f} {np.nanmean(x[:, 2]):16.3f} {x[:, 3].mean():12.3f}')
 P('differences, video-level bootstrap (attention kept | evidence seconds kept):')
 D_ = {}
-pairs = [(r_, 'current') for r_ in ('e_one', 'e_sal', 'e_top', 'e_shuf', 'e_cell', 'a_young', 'b_cell', 'spread_score')] + \
+pairs = [(r_, 'current') for r_ in ('e_one', 'e_sal', 'e_top', 'e_shuf', 'e_cell', 'b_cell', 'spread_score')] + [('a_young', 'current166')] + \
         [('e_sal', 'e_shuf'), ('e_sal', 'e_cell'), ('e_top', 'e_shuf'), ('e_top', 'e_cell')]
 for a_, b_ in pairs:
     d = boot(X[a_][:, 0] - X[b_][:, 0]); de = boot(X[a_][:, 2] - X[b_][:, 2]); D_[f'{a_}-{b_}'] = dict(att=d, ev=de)
     P(f'  {a_:8s} - {b_:8s} {d[0]:+.3f} [{d[1]:+.3f}, {d[2]:+.3f}] | {de[0]:+.3f} [{de[1]:+.3f}, {de[2]:+.3f}]')
 metas = [json.load(open(f'{D2}/{v}.json')) for v in V]; okm = all(m['smoke'].get('pass', False) for m in metas)
-ok166 = cm_['drop_eq_r166'] >= 0.999
-P(f'CHECK m172 per-video checks all pass: {okm}; same drops as r166 (>= 0.999, needed for a_young): {ok166}')
+P(f'CHECK m172 per-video checks all pass: {okm} (r166 vs r172 drops equal {cm_["drop_eq_r166"]:.3f}: different GPU types; a_young is compared inside r166)')
 GATE = okr and okm   # review 172 #6: nothing is labelled unless the checks pass
 P('RULES (tasks/T017 section 4, written 2026-12-13 before any run):')
 dec = dict(salience_content=('not decided (checks failed)' if not GATE else 'beyond position' if d_sc[1] > 0 else 'position only or unclear'))
 P(f'  step 0: salience carries content beyond position (CI of salience - cell average above 0): {dec["salience_content"]}')
 cands = []
 for r_ in ('e_sal', 'e_top', 'a_young', 'b_cell'):
-    d = D_[f'{r_}-current']['att']; ok = d[0] >= 0.03 and d[1] > 0
+    ref_ = 'current166' if r_ == 'a_young' else 'current'; d = D_[f'{r_}-{ref_}']['att']; ok = d[0] >= 0.03 and d[1] > 0
     if r_ in ('e_sal', 'e_top'):
         cs = D_[f'{r_}-e_shuf']['att'][1] > 0 and D_[f'{r_}-e_cell']['att'][1] > 0
         lab = 'candidate (content)' if ok and cs else 'gain but not content-specific' if ok else 'no'
     else: lab = 'candidate' if ok else 'no'
-    conc = D_[f'{r_}-current']['ev'][0] < -0.05
-    if not GATE or (r_ == 'a_young' and not ok166): lab = 'not decided (checks failed)'
+    conc = D_[f'{r_}-{ref_}']['ev'][0] < -0.05
+    if not GATE: lab = 'not decided (checks failed)'
     dec[r_] = dict(label=lab, concentrates=bool(conc))
     P(f'  {r_:8s}: {lab}{"; evidence seconds kept drops > 0.05 (concentrates memory)" if conc else ""}')
 P('  a candidate goes to one accuracy run only after asking both humans; target evidence enrichment 1.20 (ovo-170): gains are on what questions read')
