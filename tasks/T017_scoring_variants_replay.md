@@ -1,6 +1,6 @@
 # T017 — Better later-use score: salience-weighted votes and two score corrections, replayed on the T009 videos
 
-Status: **In progress by Bryan (with Claude)**  (one of: In progress by <name> · Incomplete · Deleted · Done)
+Status: **Done (ovo-172, reports/172_2026-12-13_salience_weighted_votes.md): salience carries content beyond position; no variant keeps more question attention; no accuracy run**  (one of: In progress by <name> · Incomplete · Deleted · Done)
 Priority: **High** · Category (token life cycle): **LC2 scoring signal**
 Stage: **approved by Bryan 2026-12-13 ("please proceed, I think this is important"); rules below written before any run.** Experiment id: **ovo-172**.
 Proposer: Bryan (with Claude). One GPU re-log (≈ 1 GPU-h, 20 videos, 2B) + CPU replay. Offline diagnostic: uses the ovo-170 question
