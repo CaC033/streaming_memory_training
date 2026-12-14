@@ -268,8 +268,11 @@ def one(v):
                             for k in range(4): LG[i][f'{tag}@o{k}'] = rd(cache, mp, SID[(i, k)])
                     finally: BIAS.clear()
             del cache, oscr; torch.cuda.empty_cache()
-        if FIRST[0]: SM['pass'] = bool(SM['stream150_base_eq_stream100'] and SM['C_zero_bias_eq_base'] == f'{len(qs)}/{len(qs)}' and SM['other_self_eq_base'] == f'{len(qs)}/{len(qs)}'
-                                     and SM['other_shift_eq_base'] == f'{len(qs)}/{len(qs)}' and SM['other_shift_maxdiff'] <= 0.25); print('CHECK', json.dumps(SM), flush=True); FIRST[0] = False   # 2 bf16 steps at letter scores 16-32 (was < 0.1, below one step; changed 2026-12-11 after smoke 36627571, Bryan: "please proceed")
+        if FIRST[0]:   # 2026-12-14, Bryan: the content-control checks (other_self_eq_base, other_shift_eq_base, other_shift_maxdiff) are recorded
+            # only and no longer stop the run (part 1 of 36629070: answers 18/18 equal, max diff 0.375 = 3 bf16 steps); they are read in the report
+            SM['pass'] = bool(SM['stream150_base_eq_stream100'] and SM['C_zero_bias_eq_base'] == f'{len(qs)}/{len(qs)}')
+            SM['content_control_ok'] = bool(SM['other_self_eq_base'] == f'{len(qs)}/{len(qs)}' and SM['other_shift_eq_base'] == f'{len(qs)}/{len(qs)}' and SM['other_shift_maxdiff'] <= 0.25)
+            print('CHECK', json.dumps(SM), flush=True); FIRST[0] = False   # 2 bf16 steps at letter scores 16-32 (was < 0.1, below one step; changed 2026-12-11 after smoke 36627571, Bryan: "please proceed")
         if not SM.get('pass', True): sys.exit(3)   # a failed check ends the job with an error: the full run waits on afterok of the smoke job
     np.savez_compressed(f'{OD}/{v}.store.tmp.npz', **{f'{n_}__{k_}': a_ for n_, d_ in STK.items() for k_, a_ in d_.items()}); os.replace(f'{OD}/{v}.store.tmp.npz', f'{OD}/{v}.store.npz')   # T010
     rows = [dict(kind='q', id=i, video=v, task=QALL[i]['task'], gt=QALL[i]['gt'], nC=nC, lg=LG[i]) for i in qs]
