@@ -72,3 +72,4 @@ id,ovo-166,LC3 first-impression window,T009 attention log + T012 window-rule scr
 id,ovo-168,LC2 scoring signal,T015 highest-scoring tokens of the later-use score
 id,ovo-167,evaluation and controls,T014 first-option check
 id,ovo-169,LC5 stored memory,T016 evidence screen step 1
+label,LC2 scoring signal,LC2 scoring signal,ovo-172 / T018 label = group name (2026-12-14)
