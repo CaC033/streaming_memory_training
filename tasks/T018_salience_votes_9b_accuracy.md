@@ -1,8 +1,8 @@
 # T018 — Salience-weighted votes on Qwen3.5-9B: accuracy on full LVBench, paired with today's score
 
-Status: **Incomplete (waiting for Bryan's approval of ≈ 30 GPU-h; AGENTS.md §5: above 20 GPU-h)**  (one of: In progress by <name> · Incomplete · Deleted · Done)
+Status: **Incomplete (waiting for Bryan's approval of ≈ 46 GPU-h; AGENTS.md §5: above 20 GPU-h)**  (one of: In progress by <name> · Incomplete · Deleted · Done)
 Priority: **High** · Category (token life cycle): **LC2 scoring signal**
-Stage: **proposed 2026-12-14 by Bryan (with Claude) after ovo-172; scope set by Bryan: 9B, full LVBench, today's score in the same job.**
+Stage: **proposed 2026-12-14 by Bryan (with Claude) after ovo-172; scope set by Bryan: 9B, full LVBench, today's score in the same job; top-25% voters added by Bryan (voter-side, REFOCUS-inspired) with its own random-25% control.**
 Experiment id: **ovo-173** (claim in `experiments/RUNNING.md` before submitting). Evaluation only, no training.
 
 ## 0. Claim, expected result, and what each outcome means (written before any run)
@@ -20,6 +20,9 @@ first-option preference (ovo-167) and its tie with Random (ovo-153) make 2B unsu
 | salience − today CI above 0, salience − shuffled CI includes 0 | any re-weighting of votes helps, not salience | report as such; no method change |
 | point estimate > 0, CI includes 0 | not measurable at this size | report count and CI, flips each way; no method change |
 | salience − today CI below 0 | evidence-second coverage does not pay; question attention is the better proxy | close the vote-weighting line (closed.md) |
+Top 25% voters (Bryan, 2026-12-14; voter-side, inspired by REFOCUS; the key-side REFOCUS-style score of ovo-166 kept 0.997 of the
+memory and was left out): same table with `top` in place of salience and `rand25` in place of shuffled (fewer voters alone).
+ovo-172 replay: `top` kept 0.683 of today's memory, -0.022 question attention, +0.084 evidence seconds.
 Secondary (stated now, not deciding): the longer half of the videos (by length) and per question type; order-averaged accuracy.
 
 ## 1. Prior check
@@ -36,7 +39,9 @@ Qwen3.5-9B (`MEMC_MODEL`), frozen; 2 fps, 1-s chunks; M = 8,192 incl. recent win
 |---|---|
 | `base` (today's score) | every token of the new chunk votes 1 |
 | `sal` | visual voters weighted by in-chunk salience / chunk mean, capped at 5, rescaled to mean 1; text voters 1 (= ovo-172 `sal`) |
-| `shuf` (content control) | the `sal` weights permuted among the chunk's visual voters (own generator) |
+| `shuf` (content control for `sal`) | the `sal` weights permuted among the chunk's visual voters (own generator) |
+| `top` | the top 25% visual voters by salience vote 4, the other visual voters 0; text voters 1 (= ovo-172 `top`) |
+| `rand25` (control for `top`) | a random 25% of visual voters vote 4, the rest 0 (own generator): same number of votes, no salience |
 Plus question only (one read). The other-video read, Random, Newest only and DeltaS are in ovo-161 and are not repeated.
 Salience is taken from the score attention the stream already computes (no causal mask, cache includes the new chunk), per store
 layer and KV head; no extra forward pass.
@@ -44,15 +49,15 @@ layer and KV head; no extra forward pass.
 ## 3. Code and checks
 - `experiments/ovo_bench/m173.py`: m161.py stream with a vote-weight option (weights as `m172.py`); archived scripts not edited.
 - Smoke (shortest video): `base` bitwise equal to stream100; a `sal` stream with all weights forced to 1 bitwise equal to `base`;
-  weights mean 1 (|dev| < 1e-4); `sal` memory on that video equals the ovo-172-style replay of its logged weighted score (≥ 0.999 of drops).
+  weights mean 1 for `sal`, `shuf`, `top`, `rand25` (|dev| < 1e-4); `sal` memory on that video equals the ovo-172-style replay of its logged weighted score (≥ 0.999 of drops).
   A failed check exits 3; the full run waits on afterok.
 - Independent review of m173.py against m161.py / m172.py before the full run.
 - Analysis `an173.py` with `experiments/tools/evalkit.py`: accuracy, paired differences with 95% video-level bootstrap CI, flips each
   way, per question type, longer half; numbers copied from its printed table.
 
 ## 4. Resources
-≈ 30 GPU-h (from ovo-161 part 0: preparation 214 s, ≈ 375 s per stream, reads ≈ 400 s on an 8,396-chunk video; 3 streams ≈ 0.7 of
-ovo-161's ≈ 43 GPU-h). 32 parts, `--time` from ovo-161's measured part times; punim0478, partitions as ovo-161, QoS `publicgpu`
+≈ 46 GPU-h (from ovo-161 part 0: preparation 214 s, ≈ 375 s per stream, reads ≈ 400 s on an 8,396-chunk video; 5 streams ≈ 1.08 of
+ovo-161's ≈ 43 GPU-h). A 4-stream version without `rand25` (≈ 38 GPU-h) would leave a `top` result open to "fewer voters". 32 parts, `--time` from ovo-161's measured part times; punim0478, partitions as ovo-161, QoS `publicgpu`
 checked after submission (Slurm has put jobs on `publicgpu-xshort` three times). Runs after or alongside ovo-161; does not delay it.
 
 ## 5. Deliverables
