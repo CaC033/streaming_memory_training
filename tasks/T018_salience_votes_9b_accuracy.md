@@ -68,3 +68,4 @@ Report `reports/173_<date>_salience_votes_9b.md`, ledger row, issue comment; rec
   adds in another order (einsum) than the plain sum, so bitwise equality is not possible. The ovo-172 replay match is replaced by a check that
   the sal weights equal m172.py's formula; the shuf / top / rand25 weights are derived from the same normalised weights.
 - The full run uses 40 parts on deeplearn (punim0478 fair-share is low), not 32.
+- Bryan 2026-12-14: no delay for batching; the full run (36854191) uses the sequential mode, the smoke's batch speed is recorded only.
