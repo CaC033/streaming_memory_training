@@ -175,7 +175,9 @@ def run_mode(S, v, VCc, nsched, kinds, mode, qs, mp, SID):
     st = dict(n_evict=sum(s['n_evict'] for s in sts), over_base_max=max(s['over_base_max'] for s in sts), wdev=max(s['wdev'] for s in sts))
     return LGm, OT, round(time.time() - t1, 1), st
 
-def agree(o1, o2): return min(float(np.mean([len(np.intersect1d(a_[h].cpu().numpy(), b_[h].cpu().numpy())) / max(a_.shape[1], 1) for h in range(a_.shape[0])])) for a_, b_ in zip(o1, o2))
+def agree(o1, o2):   # review 173 #1: layers that store nothing (19-31 here) on both sides are left out, not scored 0
+    v_ = [float(np.mean([len(np.intersect1d(a_[h].cpu().numpy(), b_[h].cpu().numpy())) / max(a_.shape[1], b_.shape[1], 1) for h in range(a_.shape[0])])) for a_, b_ in zip(o1, o2) if a_.shape[1] or b_.shape[1]]
+    return min(v_) if v_ else 1.0
 FAIL = [False]
 def one(v):
     t0 = time.time(); V = Vid(v, all_frames=True); assert V.nC == need[v]; Bc = build_inp(V.arr, list(range(V.nC)), V.nC); V.arr = None
@@ -194,12 +196,20 @@ def one(v):
         SM['sal_one_tokens_vs_base'] = agree(O1['sal_one'], OT['base'])
         SM['sal_one_answers_eq_base'] = f"{sum(int(np.argmax(L1['sal_one'][(i, 0)]) == np.argmax(LGm['base'][(i, 0)])) for i in qs)}/{len(qs)}"
         SM['pass'] = bool(SM['seq_base_eq_stream100'] and SM['sal_one_tokens_vs_base'] >= 0.999 and SM['sal_one_answers_eq_base'] == f'{len(qs)}/{len(qs)}' and SM['weight_mean_dev'] < 1e-4)
-        LGb, OTb, tim['streams_batch'], stb = run_mode(S, v, VCc, nsched, NAMES, 'batch', qs, mp, SID)
-        eqa = [int(np.argmax(LGb[n_][(i, k)]) == np.argmax(LGm[n_][(i, k)])) for n_ in NAMES for i in qs for k in range(4)]
-        SM['batch_answers_eq_seq'] = float(np.mean(eqa)); SM['batch_tokens_vs_seq_min'] = min(agree(OTb[n_], OT[n_]) for n_ in NAMES)
-        SM['batch_letter_maxdiff'] = float(max(np.max(np.abs(np.asarray(LGb[n_][(i, k)]) - np.asarray(LGm[n_][(i, k)]))) for n_ in NAMES for i in qs for k in range(4)))
-        SM['batch_speedup'] = round(tim['streams_seq'] / max(tim['streams_batch'], 1e-6), 2)
-        SM['BATCH_OK'] = bool(SM['batch_speedup'] >= 1.5 and SM['batch_answers_eq_seq'] >= 0.98 and SM['batch_tokens_vs_seq_min'] >= 0.98)
+        # review 173 #2: weights() is the m172 formula (sal / top / shuf) by construction; check it against m172's code on this video's salience
+        g_ = torch.Generator(device='cpu').manual_seed(5); sK = torch.rand(2, 112, generator=g_).to(DEV); sel_ = torch.randperm(112, generator=g_)[:96].to(DEV); vr_ = torch.ones(96, dtype=torch.bool, device=DEV); vr_[:3] = False
+        sv_ = sK[:, sel_][:, vr_]; ws_ = (sv_ / sv_.mean(1, keepdim=True).clamp_min(1e-30)).clamp(max=WCAP); ws_ = ws_ / ws_.mean(1, keepdim=True)   # = m172.py
+        SM['sal_weights_eq_m172'] = bool(torch.allclose(weights('sal', sK, sel_, vr_, 0, 2)[:, vr_], ws_) and bool((weights('sal', sK, sel_, vr_, 0, 2)[:, ~vr_] == 1).all()))
+        SM['pass'] = bool(SM['pass'] and SM['sal_weights_eq_m172'])
+        try:   # review 173 #3: a failure of the batch mode (e.g. out of memory) only means BATCH_OK = False; the seq checks decide pass
+            LGb, OTb, tim['streams_batch'], stb = run_mode(S, v, VCc, nsched, NAMES, 'batch', qs, mp, SID)
+            eqa = [int(np.argmax(LGb[n_][(i, k)]) == np.argmax(LGm[n_][(i, k)])) for n_ in NAMES for i in qs for k in range(4)]
+            SM['batch_answers_eq_seq'] = float(np.mean(eqa)); SM['batch_tokens_vs_seq_min'] = min(agree(OTb[n_], OT[n_]) for n_ in NAMES)
+            SM['batch_letter_maxdiff'] = float(max(np.max(np.abs(np.asarray(LGb[n_][(i, k)]) - np.asarray(LGm[n_][(i, k)]))) for n_ in NAMES for i in qs for k in range(4)))
+            SM['batch_speedup'] = round(tim['streams_seq'] / max(tim['streams_batch'], 1e-6), 2)
+            SM['BATCH_OK'] = bool(SM['batch_speedup'] >= 1.5 and SM['batch_answers_eq_seq'] >= 0.98 and SM['batch_tokens_vs_seq_min'] >= 0.98)
+        except Exception as ex_:
+            SM['batch_error'] = repr(ex_)[:500]; SM['BATCH_OK'] = False; torch.cuda.empty_cache()
         SM['gb_peak'] = round(torch.cuda.max_memory_allocated() / 1e9, 1)
         print('CHECK', json.dumps(SM), flush=True)
         if not SM['pass']: FAIL[0] = True

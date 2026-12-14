@@ -62,3 +62,9 @@ checked after submission (Slurm has put jobs on `publicgpu-xshort` three times).
 
 ## 5. Deliverables
 Report `reports/173_<date>_salience_votes_9b.md`, ledger row, issue comment; records per AGENTS.md §4.
+
+## Changes after the code review (2026-12-14, reviews/173_review.md)
+- Smoke check "sal with all weights 1 = base" is token overlap >= 0.999 per stored layer plus equal answers, not bitwise: the weighted sum
+  adds in another order (einsum) than the plain sum, so bitwise equality is not possible. The ovo-172 replay match is replaced by a check that
+  the sal weights equal m172.py's formula; the shuf / top / rand25 weights are derived from the same normalised weights.
+- The full run uses 40 parts on deeplearn (punim0478 fair-share is low), not 32.
