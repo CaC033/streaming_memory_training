@@ -1,6 +1,6 @@
 # T007 — Check our DeltaS implementation against the authors' code (no GPU)
 
-Status: **Incomplete (blocked: the authors' repository is empty, checked 2026-12-07)**  (one of: In progress by <name> · Incomplete · Deleted · Done)
+Status: **Deleted 2026-12-14 (Bryan): the authors never released code (github.com/MaumAI-Company/DeltaS has no commits; created 2026-09-23, checked 2026-12-07 and 2026-12-14). DeltaS in our tables is the team's re-implementation from the paper (ovo-156 `DSorig`); the paper says so.**  (one of: In progress by <name> · Incomplete · Deleted · Done)
 Priority: **Must** · Category (token life cycle): **evaluation, controls and diagnosis**
 Stage: **approved by Bryan 2026-12-04; not started.** Proposer: Bryan (with Claude). No experiment id unless a rerun follows.
 

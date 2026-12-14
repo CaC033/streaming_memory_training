@@ -16,7 +16,7 @@ content (another video's memory in the same slots loses accuracy).
 |---|---|---|
 | Later-Use above every control, intervals exclude 0; other video clearly lower | main claim holds on 9B with a paired table | replace Table 1's 9B rows |
 | Later-Use ≈ Random (interval includes 0) | the score's advantage is small at 9B; the claim becomes size-dependent | report as is; ask both humans before changing the claim |
-| DeltaS ≥ Later-Use | either DeltaS is stronger at 9B or our DeltaS differs from the authors' | check T007's note first; then report |
+| DeltaS ≥ Later-Use | either DeltaS is stronger at 9B or our re-implementation differs from the authors' (their code was never released; T007 deleted 2026-12-14) | report, with the protocol note |
 | other video ≈ own video | the stored entries are not what answers the questions | stop: the method's premise fails; humans decide |
 **Order.** T007 (DeltaS code check) must finish first, so the DeltaS stream in this job is the right one. *Changed 2026-12-11 (Bryan): T007 is blocked (empty repository), so the job runs with the team's re-implementation; if the authors publish code, T007 compares it afterwards and only the DeltaS row would be rerun.*
 
