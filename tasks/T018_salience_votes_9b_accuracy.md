@@ -1,6 +1,6 @@
 # T018 — Salience-weighted votes on Qwen3.5-9B: accuracy on full LVBench, paired with today's score
 
-Status: **Incomplete (waiting for Bryan's approval of ≈ 46 GPU-h; AGENTS.md §5: above 20 GPU-h)**  (one of: In progress by <name> · Incomplete · Deleted · Done)
+Status: **In progress by Bryan (with Claude): approved 2026-12-14 ("please do"), up to ≈ 46 GPU-h; streams batched in one forward if the smoke shows ≥ 1.5x speed and the same answers, else one after another**  (one of: In progress by <name> · Incomplete · Deleted · Done)
 Priority: **High** · Category (token life cycle): **LC2 scoring signal**
 Stage: **proposed 2026-12-14 by Bryan (with Claude) after ovo-172; scope set by Bryan: 9B, full LVBench, today's score in the same job; top-25% voters added by Bryan (voter-side, REFOCUS-inspired) with its own random-25% control.**
 Experiment id: **ovo-173** (claim in `experiments/RUNNING.md` before submitting). Evaluation only, no training.
