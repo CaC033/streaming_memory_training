@@ -20,7 +20,7 @@ PY=${SMT_PY:-/data/gpfs/projects/punim2888/anaconda3/envs/videoGen/bin/python}
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader; hostname
 mkdir -p results/r173/logs
 echo "START $(date +%s)"
-$PY m173.py --smoke 1 --outdir results/r173_smoke/lvb
+$PY m173.py --smoke 1 --outdir ${SMOKE_OUT:-results/r173_smoke/lvb}   # SMOKE_OUT: second copy on another queue (2026-12-16)
 rc=$?
 echo "END $(date +%s) rc=$rc"
 exit $rc
