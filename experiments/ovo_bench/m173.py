@@ -125,7 +125,10 @@ def streamB(S, seed, VCc, nsched, kinds):
                         salK = R.sum(1).view(NKV, G, L).sum(1); del R
                         W = weights(kinds[s_], salK, sel, vrow, k, NKV)
                         if int(vrow.sum()): st['wdev'] = max(st['wdev'], float((W[:, vrow].mean(1) - 1).abs().max()))
-                        ruse[s_][j][:, mrec] += torch.einsum('kgqn,kq->kn', a_[:, :, ix].view(NKV, G, nq, nprev), W)
+                        add_ = torch.einsum('kgqn,kq->kn', a_[:, :, ix].view(NKV, G, nq, nprev), W)
+                        if kinds[s_] == 'sal_one':   # smoke (fix after 36854048): weighted sum with weights 1 vs the plain sum, same attention, same step
+                            ref_ = a_[:, :, ix].sum(1).view(NKV, -1, nprev).sum(1); st['one_maxrel'] = max(st.get('one_maxrel', 0.0), float((add_ - ref_).abs().max() / ref_.abs().max().clamp_min(1e-30)))
+                        ruse[s_][j][:, mrec] += add_
                 del a_
         nf = 0
         while True:
@@ -172,7 +175,7 @@ def run_mode(S, v, VCc, nsched, kinds, mode, qs, mp, SID):
             LGm[kind] = {(i, k): rd(c1, mp, SID[(i, k)]) for i in qs for k in range(4)}; OT[kind] = otok[s_]
             if c1 is not cache: del c1
         del cache; torch.cuda.empty_cache()
-    st = dict(n_evict=sum(s['n_evict'] for s in sts), over_base_max=max(s['over_base_max'] for s in sts), wdev=max(s['wdev'] for s in sts))
+    st = dict(n_evict=sum(s['n_evict'] for s in sts), over_base_max=max(s['over_base_max'] for s in sts), wdev=max(s['wdev'] for s in sts), one_maxrel=max(s.get('one_maxrel', 0.0) for s in sts))
     return LGm, OT, round(time.time() - t1, 1), st
 
 def agree(o1, o2):   # review 173 #1: layers that store nothing (19-31 here) on both sides are left out, not scored 0
@@ -192,10 +195,11 @@ def one(v):
         ref, _, _ = stream100(S, int(SIDX[v]), VCc, nsched, [0] * nC)
         cb, _, _ = streamB(S, int(SIDX[v]), VCc, nsched, ['base'])
         SM['seq_base_eq_stream100'] = bool(all(torch.equal(cb.layers[li].keys, ref.layers[li].keys) and torch.equal(cb.layers[li].values, ref.layers[li].values) for li in FULL)); del ref, cb
-        L1, O1, _, _ = run_mode(S, v, VCc, nsched, ['sal_one'], 'seq', qs, mp, SID)
-        SM['sal_one_tokens_vs_base'] = agree(O1['sal_one'], OT['base'])
+        L1, O1, _, st1 = run_mode(S, v, VCc, nsched, ['sal_one'], 'seq', qs, mp, SID)
+        SM['sal_one_score_maxrel'] = st1['one_maxrel']
+        SM['sal_one_tokens_vs_base'] = agree(O1['sal_one'], OT['base'])   # information only: float32 summation order flips near-ties and the streams then drift (0.986 in 36854048)
         SM['sal_one_answers_eq_base'] = f"{sum(int(np.argmax(L1['sal_one'][(i, 0)]) == np.argmax(LGm['base'][(i, 0)])) for i in qs)}/{len(qs)}"
-        SM['pass'] = bool(SM['seq_base_eq_stream100'] and SM['sal_one_tokens_vs_base'] >= 0.999 and SM['sal_one_answers_eq_base'] == f'{len(qs)}/{len(qs)}' and SM['weight_mean_dev'] < 1e-4)
+        SM['pass'] = bool(SM['seq_base_eq_stream100'] and SM['sal_one_score_maxrel'] < 1e-4 and SM['sal_one_answers_eq_base'] == f'{len(qs)}/{len(qs)}' and SM['weight_mean_dev'] < 1e-4)   # was tokens >= 0.999 (wrong check, see above)
         # review 173 #2: weights() is the m172 formula (sal / top / shuf) by construction; check it against m172's code on this video's salience
         g_ = torch.Generator(device='cpu').manual_seed(5); sK = torch.rand(2, 112, generator=g_).to(DEV); sel_ = torch.randperm(112, generator=g_)[:96].to(DEV); vr_ = torch.ones(96, dtype=torch.bool, device=DEV); vr_[:3] = False
         sv_ = sK[:, sel_][:, vr_]; ws_ = (sv_ / sv_.mean(1, keepdim=True).clamp_min(1e-30)).clamp(max=WCAP); ws_ = ws_ / ws_.mean(1, keepdim=True)   # = m172.py
