@@ -1,5 +1,7 @@
 """gemma1.py - first try of the Later-Use Memory retention rule on Gemma 4 E4B (2026-12-08; user: "我想试试gemma 4用我们这个later use memory行不行",
 "能不能先用lvbench的那个subset试试看"). No training. LVBench = ovo-51's 20 videos / 314 questions (data/qsel51.json; --vset all = all 103 videos / 1,549 questions), question at the video end.
+2026-12-14 (user: "gemma是不是只跑过lvbench，补一下videomme吧"): --bench videomme runs the same streams on Video-MME (all 900 videos / 2,700 MC,
+no subtitles, data/videomme/vmme_stream.jsonl, question at the video end); rows then also carry track (short/medium/long) and domain.
 
 Gemma 4 E4B: 42 layers; full-attention layers 5/11/17/23/29/35/41, the rest are sliding-window (512) layers; layers 24-41 reuse the keys/values of
 layers 22 (sliding) and 23 (full), so only layers 5/11/17/23 own long-range KV. Video is fed as a stream, 1 frame per second, one frame per step
@@ -25,6 +27,7 @@ from transformers.video_utils import VideoMetadata
 ap = argparse.ArgumentParser(); ap.add_argument('--part', type=int, default=0); ap.add_argument('--nparts', type=int, default=1)
 ap.add_argument('--outdir', default='results/rg1/lvb20'); ap.add_argument('--videos', default=''); ap.add_argument('--maxsec', type=int, default=0)
 ap.add_argument('--M', type=int, default=8192); ap.add_argument('--vset', default='sub20', choices=['sub20', 'all']); ap.add_argument('--streams', default='native32,full,ours,rand,recent')
+ap.add_argument('--bench', default='lvbench', choices=['lvbench', 'videomme'])
 args = ap.parse_args()
 B = os.path.dirname(os.path.abspath(__file__)); MP = '/data/gpfs/projects/punim2888/models/gemma-4-E4B-it'; DEV = 'cuda'; WN = 1024; NCHK = 32
 torch.set_grad_enabled(False); OD = f'{B}/{args.outdir}'; os.makedirs(OD, exist_ok=True)
@@ -165,17 +168,21 @@ def checks(F, FID, q, first, nper):
     # 2026-12-09: the argmax condition is dropped from the pass rule. Part 0 of the full LVBench run stopped on a question whose top two letters are
     # 0.125 apart in the Hugging Face forward (26.25 vs 26.125) while the logits agree within 0.27, like every other part; the argmax is still recorded.
     hs = sorted(hf); res['argmax_equal'] = int(np.argmax(mine)) == int(np.argmax(hf)); res['hf_top2_gap'] = round(hs[-1] - hs[-2], 4)
-    res['A_stream_matches_hf'] = bool(res['ids_equal'] and res['max_abs_diff'] < 0.5)
+    # 2026-12-16 (user chose this): limit 0.5 -> 1.5. On Video-MME, 3 of 37 part checks went over 0.5 (1.10, 0.65, 0.85; the others at most 0.47),
+    # each with the same token ids, the same argmax and ours-unlimited == full exactly, i.e. bf16 differences between feeding 32 frames one
+    # step at a time and the one-shot Hugging Face forward, not a wrong token or wrong position. ids_equal and B_unlimited_eq_full stay exact.
+    res['A_stream_matches_hf'] = bool(res['ids_equal'] and res['max_abs_diff'] < 1.5)
     top = torch.topk(out.logits[0, -1].float(), 5).indices.tolist(); res['hf_top5'] = [tok.decode([t]) for t in top]
     C, a, _ = stream(F[:m], FID[:m], 'ours', 10 ** 9); res['B_unlimited_eq_full'] = read(C, a, q, [0])[0] == mine; del C
     C, a, st = stream(F[:m], FID[:m], 'ours', 2048); res['small_budget'] = dict(st, letters=read(C, a, q, [0])[0]); del C
     res['pass'] = bool(res['A_stream_matches_hf'] and res['B_unlimited_eq_full']); return res
 
-QALL = [json.loads(l) for l in open(f'{B}/data/lvb_full_stream.jsonl')]; VALL = json.load(open(f'{B}/data/qsel51.json'))['videos'] if args.vset == 'sub20' else sorted({q['video_rel'] for q in QALL})
+QALL = [json.loads(l) for l in open(f'{B}/data/lvb_full_stream.jsonl' if args.bench == 'lvbench' else f'{B}/data/videomme/vmme_stream.jsonl')]
+VALL = json.load(open(f'{B}/data/qsel51.json'))['videos'] if args.bench == 'lvbench' and args.vset == 'sub20' else sorted({q['video_rel'] for q in QALL})
 if args.videos: mine_v = args.videos.split(',')
 else: mine_v = VALL[args.part::args.nparts]
 SEL = [x for x in args.streams.split(',') if x]; assert set(SEL) <= {'native32', 'full', 'ours', 'rand', 'recent'}, SEL
-print('videos', len(mine_v), 'questions', sum(q['video_rel'] in mine_v for q in QALL), 'gpu', torch.cuda.get_device_name(0), 'M', args.M, 'streams', SEL, flush=True)
+print('bench', args.bench, 'videos', len(mine_v), 'questions', sum(q['video_rel'] in mine_v for q in QALL), 'gpu', torch.cuda.get_device_name(0), 'M', args.M, 'streams', SEL, flush=True)
 FIRST = [True]
 def one(v):
     qs = [q for q in QALL if q['video_rel'] == v]; t0 = time.time(); torch.cuda.reset_peak_memory_stats(); sec = {}; SM = {}
@@ -199,7 +206,7 @@ def one(v):
         for q in qs:
             for k, x in read(C, a, q).items(): LG[q['id']][f'{name}@o{k}'] = x
         del C; torch.cuda.empty_cache()
-    rows = [dict(kind='q', id=q['id'], video=v, task=q['task'], n=len(q['options']), gt=q['gt'], realtime=q['realtime'], lg=LG[q['id']]) for q in qs]
+    rows = [dict(kind='q', id=q['id'], video=v, task=q['task'], track=q.get('track'), domain=q.get('domain'), n=len(q['options']), gt=q['gt'], realtime=q['realtime'], lg=LG[q['id']]) for q in qs]
     right = {nm: sum(int(np.argmax(LG[q['id']][f'{nm}@o0'])) == q['gt'] for q in qs) for nm in ['Q'] + SEL}
     summ = dict(kind='v', video=v, nF=nF, nper=nper, tok_per_frame=len(FID[1]) if nF > 1 else len(FID[0]), sec=sec, stats=ST, checks=SM, M=args.M, WN=WN,
                 gb_peak=round(torch.cuda.max_memory_allocated() / 1e9, 1), gpu=torch.cuda.get_device_name(0), job=os.environ.get('SLURM_JOB_ID'), total=round(time.time() - t0, 1))
