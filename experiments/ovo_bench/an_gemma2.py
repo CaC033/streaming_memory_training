@@ -44,7 +44,7 @@ for s in sorted({k for v in V for k in v["sec"]}):
 tt = sum(v["total"] for v in V); print("  %-18s %9.0f s  %6.2f h; peak GB max %s" % ("total", tt, tt / 3600, max(v["gb_peak"] for v in V)))
 print("stored-token age at the end: median over videos of the per-layer median age in frames (video length median %.0f frames)" % np.median([v["nF"] for v in V]))
 for s in sorted({k for v in V for k in v["stats"]}):
-    am = [v["stats"][s].get("age_med") for v in V if s in v["stats"]]; am = [x for x in am if x and x[0] is not None]
-    if am: print("  %-8s %s" % (s, np.round(np.median(np.array(am), 0), 0).tolist()))
+    am = [v["stats"][s].get("age_med") for v in V if s in v["stats"]]; am = [[np.nan if y is None else y for y in x] for x in am if x and any(y is not None for y in x)]
+    if am: print("  %-8s %s" % (s, np.round(np.nanmedian(np.array(am, dtype=float), 0), 0).tolist()))
 if any("donor" in v for v in V):
     dn = [v.get("donor") for v in V]; print("other-video donors: %d with a donor, %d without, %d self" % (sum(d is not None for d in dn), sum(d is None for d in dn), sum(d == v["video"] for d, v in zip(dn, V))))

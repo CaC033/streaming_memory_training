@@ -22,3 +22,22 @@ Notes kept for the report (not code errors):
 - `shared`: layer 23's score sums 4 reader layers (23/29/35/41), so it carries about 4/7 of the shared ranking; on Qwen every layer has one reader.
 - A job that processes a single video writes it with `donor = None` and no `ours.other` reads: filter on `donor` in the analysis.
 - The age / shared rankings are exercised only by the small-budget streams of the check (no reference to compare with); their logic was read against m155 / m157.
+
+## Second review: gemma2b.py (layout streams first2 / mid2), 2026-12-17
+
+Reviewer: another separate agent call (read-only, by hand; diff gemma2.py -> gemma2b.py, m157.py lines 56-112 for the placement factors).
+Reviewed: first build md5 ced7242c... **Verdict: READY**, no must-fix, two should-fix, both applied before any run (final md5 4e887efe...).
+
+No issue found in: streams with equal cache lengths (the hook returns None unless a hide read is active, `capj == cap`, same reserve, RNG untouched,
+so `ours` is computed exactly as in gemma2.py); the per-layer mask for owner layers and for 29/35/41 in streaming and in question reads (the length
+snapshot is taken before any cache update and cleared in `finally`, so it is empty during the plain Hugging Face forward of the check);
+per-layer offsets, the per-layer assert, the column gather, `age_med` with empty stores; total entries at steady state = 4M as in the uniform case.
+
+| # | Finding | Fix |
+|---|---|---|
+| 1 | `topk(0)` on the GPU for the factor-0 layers was never exercised by gemma2.py or m157.py (m157 guards it) | guarded: an empty index tensor when the layer's budget is 0 |
+| 2 | the layout check was partly vacuous: at M 2,048 on 32 frames the factor-2 layers never evict; softmax rows always sum to 1 | check at M 1,536 with the condition that the factor-2 layers did evict; row-sum test replaced by attention mass > 0 on the cached columns |
+
+Notes: hide reads pass one column range for all layers, which would be wrong on a layout stream (they are run on `ours` only); while fewer than
+2 x budget tokens have left the window a layout stream holds fewer entries than `ours` (as m157; irrelevant for long videos); the per-video print
+shows the first owning layer's length only (all lengths are in `stats`).
