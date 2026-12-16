@@ -254,7 +254,7 @@ def snaponly(v):
     stored ones (recorded only: the first run may have been on another GPU type)."""
     t0 = time.time(); old = {json.loads(l)['id']: json.loads(l)['lg'] for l in open(f'{OD}/{v}.jsonl') if '"kind": "q"' in l}
     V = Vid(v, all_frames=True); Bc = build_inp(V.arr, list(range(V.nC)), V.nC); V.arr = None
-    S = build_gpu(Bc); S['ks'] = Bc['ks']; nC = len(S['spans']); mp = maxpos(S, nC - 1); VCc = vision_all(S); qs = qof(v)
+    S = build_gpu(Bc); S['ks'] = Bc['ks']; nC = len(S['spans']); mp = maxpos(S, nC - 1); VCc = vision_all(S); qs = [i for i in qof(v) if i in old]
     SID = {(i, 0): suffix(rot(QALL[i], 0), post_q) for i in qs}; nsched = [min(MBUD, S['spans'][k_][1]) for k_ in range(nC)]; rec = {}
     with torch.no_grad():
         for name, facl, ret in VARS:
@@ -263,14 +263,16 @@ def snaponly(v):
             rec[name] = dict(restream_eq_bitwise=sum(int(now[(i, 0)] == old[i][f'{name}@o0']) for i in qs),
                              restream_same_answer=sum(int(np.argmax(now[(i, 0)]) == np.argmax(old[i][f'{name}@o0'])) for i in qs),
                              snap_eq=snap_check(v, name, qs, mp, SID, now), n=len(qs))
+    if any(r_['snap_eq'] != 'all' for r_ in rec.values()): print('SNAPSHOT READ-BACK MISMATCH (snaponly)', v, json.dumps(rec), flush=True); sys.exit(3)
     rec.update(video=v, mode='snaponly', gpu=GPU, job=JOB, node=NODE, total=round(time.time() - t0, 1))
     with open(f'{SNAPD}/{v}/done.json.tmp', 'w') as fo: json.dump(rec, fo)
     os.replace(f'{SNAPD}/{v}/done.json.tmp', f'{SNAPD}/{v}/done.json'); print(v, 'snaponly', json.dumps(rec), flush=True)
-    del S; torch.cuda.empty_cache()
+    del S, lay, st; torch.cuda.empty_cache()
+    return rec
 def one(v):
     t0 = time.time(); V = Vid(v, all_frames=True); assert V.nC == need[v]; Bc = build_inp(V.arr, list(range(V.nC)), V.nC); V.arr = None
     S = build_gpu(Bc); S['ks'] = Bc['ks']; nC = len(S['spans']); P = S['P']; mp = maxpos(S, nC - 1); tim = {'prep': 0.0}; VCc = vision_all(S); tim['prep'] = round(time.time() - t0, 1)
-    qs = qof(v)[:args.smoke] if args.smoke else qof(v); LG = {i: {} for i in qs}; SM = {}; LAY = {}; STK = {}
+    qs = qof(v)[:args.smoke] if args.smoke else qof(v); LG = {i: {} for i in qs}; SM = {}; LAY = {}; STK = {}; SQ = {}
     SID = {(i, k): suffix(rot(QALL[i], k), post_q) for i in qs for k in range(4)}
     nsched = [min(MBUD, S['spans'][k_][1]) for k_ in range(nC)]; nsec = [0] * nC
     with torch.no_grad():
@@ -313,23 +315,25 @@ def one(v):
                         for i in qs:
                             for k in range(4): LG[i][f'{tag}@o{k}'] = rd(cache, mp, SID[(i, k)])
                     finally: BIAS.clear()
-            SM[f'snap_eq_{name}'] = snap_check(v, name, qs, mp, SID, {(i, k): LG[i][f'{name}@o{k}'] for i in qs for k in (range(4) if args.smoke else [0])})   # m161k
+            SQ[name] = snap_check(v, name, qs, mp, SID, {(i, k): LG[i][f'{name}@o{k}'] for i in qs for k in (range(4) if args.smoke else [0])})   # m161k
             del cache, oscr; torch.cuda.empty_cache()
         if FIRST[0]:   # 2026-12-14, Bryan: the content-control checks (other_self_eq_base, other_shift_eq_base, other_shift_maxdiff) are recorded
             # only and no longer stop the run (part 1 of 36629070: answers 18/18 equal, max diff 0.375 = 3 bf16 steps); they are read in the report
             SM['pass'] = bool(SM['stream150_base_eq_stream100'] and SM['C_zero_bias_eq_base'] == f'{len(qs)}/{len(qs)}'
-                              and all(SM[f'snap_eq_{n_}'] == 'all' for n_, _, _ in VARS))   # m161k: snapshot read-back must be bitwise
+                              and all(SQ[n_] == 'all' for n_, _, _ in VARS))   # m161k: snapshot read-back must be bitwise
+            SM['snap_eq'] = dict(SQ)   # m161k (smoke check video only)
             SM['content_control_ok'] = bool(SM['other_self_eq_base'] == f'{len(qs)}/{len(qs)}' and SM['other_shift_eq_base'] == f'{len(qs)}/{len(qs)}' and SM['other_shift_maxdiff'] <= 0.25)
             print('CHECK', json.dumps(SM), flush=True); FIRST[0] = False   # 2 bf16 steps at letter scores 16-32 (was < 0.1, below one step; changed 2026-12-11 after smoke 36627571, Bryan: "please proceed")
+        if any(x_ != 'all' for x_ in SQ.values()): print('SNAPSHOT READ-BACK MISMATCH', v, SQ, flush=True); sys.exit(3)   # m161k
         if not SM.get('pass', True): sys.exit(3)   # a failed check ends the job with an error: the full run waits on afterok of the smoke job
     np.savez_compressed(f'{OD}/{v}.store.tmp.npz', **{f'{n_}__{k_}': a_ for n_, d_ in STK.items() for k_, a_ in d_.items()}); os.replace(f'{OD}/{v}.store.tmp.npz', f'{OD}/{v}.store.npz')   # T010
+    with open(f'{SNAPD}/{v}/done.json.tmp', 'w') as fo: json.dump(dict(video=v, mode='full', snap_eq=SQ, gpu=GPU, job=JOB, node=NODE), fo)
+    os.replace(f'{SNAPD}/{v}/done.json.tmp', f'{SNAPD}/{v}/done.json')   # m161k: before the jsonl, so a preempted job redoes one(v), never snaponly(v)
     rows = [dict(kind='q', id=i, video=v, task=QALL[i]['task'], gt=QALL[i]['gt'], nC=nC, lg=LG[i]) for i in qs]
-    vrow = dict(kind='video', video=v, nC=nC, P=P, mp=mp, sec=tim, old_per_layer=LAY, smoke=SM, gb_peak=round(torch.cuda.max_memory_allocated() / 1e9, 1), gpu=GPU, job=JOB, node=NODE, total=round(time.time() - t0, 1))
+    vrow = dict(kind='video', video=v, nC=nC, P=P, mp=mp, sec=tim, old_per_layer=LAY, smoke=SM, snap_eq=SQ, gb_peak=round(torch.cuda.max_memory_allocated() / 1e9, 1), gpu=GPU, job=JOB, node=NODE, total=round(time.time() - t0, 1))
     with open(f'{OD}/{v}.jsonl.tmp', 'w') as fo:
         for r_ in rows + [vrow]: fo.write(json.dumps(r_) + '\n')
     os.replace(f'{OD}/{v}.jsonl.tmp', f'{OD}/{v}.jsonl')
-    with open(f'{SNAPD}/{v}/done.json.tmp', 'w') as fo: json.dump(dict(video=v, mode='full', snap_eq={n_: SM[f'snap_eq_{n_}'] for n_, _, _ in VARS}, gpu=GPU, job=JOB, node=NODE), fo)
-    os.replace(f'{SNAPD}/{v}/done.json.tmp', f'{SNAPD}/{v}/done.json')   # m161k
     print(v, 'chunks', nC, 'q', len(qs), 'sec', tim, 'total', round(time.time() - t0, 1), 'right_o0', {n: sum(int(np.argmax(r['lg'][n + '@o0'])) == r['gt'] for r in rows) for n in ['Q'] + [x[0] for x in VARS] + (['other'] if 'other@o0' in rows[0]['lg'] else [])}, flush=True)
     del S; torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats()
 DON = {v: (vids[i - 1] if i > 0 else None) for i, v in enumerate(vids)}
@@ -346,6 +350,11 @@ for v in vids:
         if DON[v] is not None: need_donor(DON[v])
         one(v)
     elif not snap_done(v): snaponly(v)   # m161k: answered by m161.py, snapshots missing
+if args.smoke:   # m161k: exercise the snapshot-only path once
+    v = vids[0]; os.remove(f'{SNAPD}/{v}/done.json'); rec = snaponly(v)
+    ok = all(rec[n_]['restream_eq_bitwise'] == rec[n_]['n'] for n_, _, _ in VARS)
+    print('CHECK_SNAPONLY', json.dumps(dict(ok=ok, **{n_: rec[n_] for n_, _, _ in VARS})), flush=True)
+    if not ok: sys.exit(3)
 if len(vids) > 1 and not os.path.exists(f'{OD}/{vids[0]}.other.jsonl'):   # first video of the part: donor = second video
     v = vids[0]; need_donor(vids[1]); V = Vid(v, all_frames=True); Bc = build_inp(V.arr, list(range(V.nC)), V.nC); V.arr = None
     S = build_gpu(Bc); S['ks'] = Bc['ks']; nC = len(S['spans']); mp = maxpos(S, nC - 1); VCc = vision_all(S); qs = qof(v)
