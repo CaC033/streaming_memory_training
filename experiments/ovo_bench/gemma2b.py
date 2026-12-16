@@ -290,7 +290,7 @@ def checks(F, FID, q, first, nper):
         C, a, _ = stream(F[:m], FID[:m], nm, 10 ** 9); res[f'F_{nm}_unlimited_eq_full'] = read(C, a, q, [0])[0] == mine; del C
         C, a, st = stream(F[:m], FID[:m], nm, 2048); res[f'small_budget_{nm}'] = dict(st, letters=read(C, a, q, [0])[0]); del C
     for nm, fac in LAYOUT.items():   # layout streams: owning layers with caches of different lengths
-        C, a, st = stream(F[:m], FID[:m], nm, 1536); lens = {o: C.n[o] for o in OWN_G}   # 1536: the factor-2 layers evict too; CAP['on'] = True; CAP['W'] = {}
+        C, a, st = stream(F[:m], FID[:m], nm, 1536); lens = {o: C.n[o] for o in OWN_G}; CAP['on'] = True; CAP['W'] = {}   # M 1536: the factor-2 layers evict too
         try: let = read(C, a, q, [0])[0]
         finally: CAP['on'] = False
         W = {r: CAP['W'][r][0].float() for r in HSETS['hall']}; CAP['W'] = {}; Qn = W[OWN_G[0]].shape[1]; del C

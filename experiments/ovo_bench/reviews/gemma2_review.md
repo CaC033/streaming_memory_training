@@ -41,3 +41,8 @@ per-layer offsets, the per-layer assert, the column gather, `age_med` with empty
 Notes: hide reads pass one column range for all layers, which would be wrong on a layout stream (they are run on `ours` only); while fewer than
 2 x budget tokens have left the window a layout stream holds fewer entries than `ours` (as m157; irrelevant for long videos); the per-video print
 shows the first owning layer's length only (all lengths are in `stats`).
+
+Correction (2026-12-17, after smoke 37079884): the fix for finding 2 of the second review put a trailing comment in the middle of a line of the
+check block, which commented out `CAP['on'] = True; CAP['W'] = {}`; the smoke stopped in the layout check with KeyError 5 (no attention captured)
+after 1 min 42 s, before any video was written. The comment was moved to the end of the line (gemma2b.py md5 369d78ba...). Streams and reads
+were not touched; the full run 37079885 had not started.
