@@ -9,7 +9,8 @@ its outputs merge with the parts already done there. Results come back through t
 - Read `AGENTS.md` §7 (code rules) once. You **only create files**: outputs under `results/` and, for returning them, the results
   branch of §6. Do not edit any script, `experiments/*.md`, `experiments/ledger.csv` or `experiments/RUNNING.md`: Bryan's side updates
   the records.
-- Run jobs in this order: **A → B → D → E**. **Job C is on hold**: start it only after Bryan writes "go C" in the tracking issue.
+- Run jobs in this order: **A → B → C → D → E**. Job C is approved (Bryan and Yue, 2026-12-24). Job D is also queued on Spartan
+  (estimated start 2027-01-04): if your GPUs are busy, D may be left to Spartan; say so in the issue.
 - For every job: smoke first; start the full job only if the smoke passes (rules in each section). After each smoke and after each
   finished job, push the outputs (§6) and post a short comment in the tracking issue (template in §6).
 - Stop and comment in the issue (do not work around it) if: a smoke fails, any process exits with code 3, an import or file error
@@ -20,8 +21,8 @@ its outputs merge with the parts already done there. Results come back through t
 |---|---|---|---|---|
 | **A** | 9B main table on LVBench (ovo-161): Later-Use Memory vs Random / Recent / DeltaS, another video's memory, question only | **Must** | ~21 H100 / ~29 A100 | 65 |
 | **B** | Cost of scoring per chunk: time and peak memory, full KV vs Later-Use Memory vs DeltaS, 2B and 9B (ovo-164) | **Must** | ~2–4 (80 GB GPU) | 5 |
-| **D** | Salience-weighted votes on 9B, remaining parts (ovo-173) | High | ~15 H100 / ~25 A100 | 59 |
-| **C** | 9B: current score vs score on arrival (ovo-163) | High, **on hold** | ~20 | 103 |
+| **C** | 9B: current score vs score on arrival (ovo-163) | High | ~20 | 103 |
+| **D** | Salience-weighted votes on 9B, remaining parts (ovo-173); Spartan is the fallback | High | ~15 H100 / ~25 A100 | 59 |
 | **E** | Gemma 4 E4B: does the two-pass read also work on a second model family? Our store vs a random store (Yue) | Medium | ~15–18 | 103 |
 
 Scripts were reviewed before this handoff (`experiments/ovo_bench/reviews/161k_review.md`, `163_164_review.md`); A and D also ran on
@@ -108,7 +109,7 @@ Smoke pass = exit 0 and one `<video>.json` in the smoke folder. Done = log ends 
 An out-of-memory error on the longest video means the GPU is too small (full KV holds about 0.85 M tokens on 9B): comment in the issue.
 No need to discard the first chunks: the analysis drops them. Return: `results/r164/` and `results/r164_logs/`.
 
-## 4. Job D — ovo-173, parts 19–39 (High)
+## 4. Job D — ovo-173, parts 19–39 (High; run after job C)
 
 ```
 mkdir -p results/r173/logs results/r173_smoke
@@ -120,7 +121,7 @@ python m173.py --part P --nparts 40 --mode seq > results/r173/logs/m173_P.out 2>
 ```
 About 0.65 h per part on H100. Done = log ends with `ALL_DONE173`, exit 0. Return: `results/r173/lvb/` and `results/r173/logs/`.
 
-## 5. Job C — ovo-163, 9B arrival check (on hold until "go C" in the issue)
+## 5. Job C — ovo-163, 9B arrival check (High; approved 2026-12-24, run after job B)
 
 Two streams in one process per video: current score (`base`) and score on arrival only (`arrival`). Both must run in the same
 process: the comparison is paired per video, and the current score is not taken from the Spartan run. Needs all 103 videos.
