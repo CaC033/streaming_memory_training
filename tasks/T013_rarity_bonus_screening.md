@@ -1,6 +1,6 @@
 # T013 — Exploratory: does a small part of the video take over the store? (rarity bonus, screen first)
 
-Status: **Incomplete (on hold until after the paper deadline, Bryan 2026-12-24): nothing has run**  (one of: In progress by <name> · Incomplete · Deleted · Done)
+Status: **Incomplete (on hold, Bryan 2026-12-24): screen done (ovo-178): crowding median 0.40007 [0.393, 0.409], on the 0.40 threshold, not measurable; rarity bonus not built**  (one of: In progress by <name> · Incomplete · Deleted · Done)
 Priority: **Medium (step 2: Hold, LC4 blocked at level 1)** · Category (token life cycle): **LC4 ranking at the cut-off**
 Stage: **exploratory, approved by Bryan 2026-12-05.** Step 1 = screen on the T010 store logs (`an_evkept.py`, "T013 crowding"),
 tested on synthetic files. Step 2 (a bonus for rare moments) only if the rule below says so. Group: LC4 ranking at the cut-off.

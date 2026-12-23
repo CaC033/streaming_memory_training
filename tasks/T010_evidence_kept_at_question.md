@@ -1,6 +1,6 @@
 # T010 — Is the evidence still in memory when the question is read? (analysis on T003 / T004 / T005 runs)
 
-Status: **In progress by Bryan (with Claude)**  (one of: In progress by <name> · Incomplete · Deleted · Done)
+Status: **In progress by Bryan (with Claude): 2026-12-24: 2B part done (ovo-178: evidence kept ratio 1.07 vs random span); 9B part waits for ovo-161 (job A)**  (one of: In progress by <name> · Incomplete · Deleted · Done)
 Priority: **Must** · Category (token life cycle): **LC6 question-time read**
 Stage: **approved by Bryan 2026-12-05 ("just a quick analysis"); logging added to m161 / m162 / m163, analysis script written and
 tested on synthetic files.** No experiment id of its own: it rides on ovo-161 (T003), ovo-162 (T004), ovo-163 (T005) and later on T009b.
