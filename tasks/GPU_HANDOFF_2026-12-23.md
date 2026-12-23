@@ -147,6 +147,11 @@ run in one process per video, and every question is answered on both with these 
 | `sub_ts` | `sub` + timestamp rule = PR 14 as shipped |
 | `other` | bias taken from another question of the same video (control: must not help) |
 
+Code (all in this repository, branch `dev`; `git clone -b dev https://github.com/RenaGao/streaming_memory_training.git` gets everything):
+- [`experiments/ovo_bench/gemma3r.py`](../experiments/ovo_bench/gemma3r.py): runs the experiment (one file, imports nothing else from the repo)
+- [`experiments/ovo_bench/an_gemma3r.py`](../experiments/ovo_bench/an_gemma3r.py): prints the result tables
+- [`tasks/T001_data/qsel51.json`](T001_data/qsel51.json) and [`lvb_full_stream.template.jsonl`](GPU_HANDOFF_2026-12-23_data/lvb_full_stream.template.jsonl): video list and questions
+
 Extra setup (environment and data as in §1; `flash_attn`, `triton` and `flash-linear-attention` are not used by this job):
 ```
 export GEMMA_MODEL=/path/to/gemma-4-E4B-it
