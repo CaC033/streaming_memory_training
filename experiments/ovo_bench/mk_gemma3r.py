@@ -24,13 +24,13 @@ R = [
  ("print('CHECK', json.dumps(SM), flush=True); FIRST[0] = False\n", "print('CHECK', json.dumps(SM), flush=True)\n"),
  ("        if not SM['pass']: print('CHECK FAILED, stopping'); sys.exit(1)\n",
   "        SM['read'] = checks_read(F, FID, qs[0]); print('CHECK_READ', json.dumps(SM['read']), flush=True)\n"
-  "        if not (SM['pass'] and SM['read']['pass']): print('CHECK FAILED, stopping'); sys.exit(1)\n        FIRST[0] = False   # only after both checks: an OOM inside them must not leave later videos unchecked\n"),
+  "        if not (SM['pass'] and SM['read']['pass']): print('CHECK FAILED, stopping'); sys.exit(3)   # 3 = failed check, as in the GPU handoff\n        FIRST[0] = False   # only after both checks: an OOM inside them must not leave later videos unchecked\n"),
  ("    LG = {q['id']: {} for q in qs}; ST = {}; R = dict(v=v, qs=qs, LG=LG,", "    LG = {q['id']: {} for q in qs}; META = {q['id']: {} for q in qs}; RI = {}; ST = {}; R = dict(v=v, qs=qs, LG=LG, META=META, RI=RI,"),
  ("        if name == 'ours' and S > 0:\n",
   "        if name in ('ours', 'rand', 'recent'):\n            t2 = time.time(); RI[name] = two_pass(C, a, qs, nF, name, LG, META); sec['two_pass_' + name] = round(time.time() - t2, 1)\n"
   "        if args.extra and name == 'ours' and S > 0:\n"),
  ("R['LG'][qid][f'ours.other@o{k}'] = x", "R['LG'][qid][f'ours.othervid@o{k}'] = x"),   # --extra 1: another VIDEO's store; 'other' is another question's bias here
- ("print('ALL_DONE_GEMMA2', flush=True)", "left = [v for v in mine_v if not os.path.exists(f'{OD}/{v}.jsonl')]\nif left: print('NOT FINISHED', left, flush=True); sys.exit(3)\nprint('ALL_DONE_GEMMA3R', flush=True)"),
+ ("print('ALL_DONE_GEMMA2', flush=True)", "left = [v for v in mine_v if not os.path.exists(f'{OD}/{v}.jsonl')]\nif left: print('NOT FINISHED', left, flush=True); sys.exit(4)\nprint('ALL_DONE_GEMMA3R', flush=True)"),
 ]
 for a, b in R:
     assert s.count(a) == 1, (s.count(a), a[:90]); s = s.replace(a, b)

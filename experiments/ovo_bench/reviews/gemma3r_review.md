@@ -9,7 +9,7 @@ Independent reviewer (separate agent, did not write the code), 2026-12-23, by re
 | must 2 | an OOM inside checks_read left later videos unchecked | the first-video flag is cleared only after both checks pass |
 | must 3 | analysis: "larger gain on our store" could print when only the Random store lost | needs G0 and G2; separate sentence for G2 only |
 | should 4 | no check would catch wrong seconds of the stored entries | `ochk_ok`: token position -> second for every layer, keys = the full stream's keys in layer 5 |
-| should 5 | missing videos ended with exit 0 | exit 3 with the list |
+| should 5 | missing videos ended with exit 0 | exit code 4 with the list (3 until 2026-12-23; changed so that 3 = failed check, as in the GPU handoff) |
 | should 6 | 13 LVBench questions have the evidence end before the start | left out of the evidence table |
 | should 7 | job file: QoS line, log folder, other clusters | added / explained in T019 |
 | should 8 | analysis crashed when a layer had no evidence value | skipped |

@@ -22,59 +22,12 @@ Every question is answered on both stores with these reads:
 
 Setting: LVBench, 1 frame per second, question at the video end, 4 cyclic option orders, 8,192 stored entries per layer and KV head.
 
-## 2. Setup (once)
-**GPU.** One GPU per process, 40 GB or more. Mixed GPU types are fine.
+## 2. How to run it
+All setup and commands are in one place: **Job E in [GPU_HANDOFF_2026-12-23.md](GPU_HANDOFF_2026-12-23.md)** (section 1 for the setup, section 5b for
+the commands, section 6 for sending results back). Plain `python`, no cluster scripts. Smoke about 10 min, 20-video subset about 2-3 GPU-hours,
+full LVBench about 12-15 GPU-hours.
 
-**Packages** (the versions the code was written for):
-```
-python 3.10
-torch==2.10.0  torchvision==0.25.0  transformers==5.5.4  accelerate==1.13.0  safetensors==0.7.0
-decord==0.6.0  av==13.1.0  numpy==1.26.3  pillow==10.2.0
-```
-**Model and videos.** `google/gemma-4-E4B-it` from Hugging Face, and the 103 LVBench videos in one folder, named `<youtube id>.mp4`.
-
-**Code and question files.** The question files are in the repo; `restore_lvb.py` only fills in your video folder.
-```bash
-export GEMMA_MODEL=/path/to/gemma-4-E4B-it
-export SMT_VIDEO_DIR=/path/to/lvbench_videos
-export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-
-git clone https://github.com/RenaGao/streaming_memory_training.git && cd streaming_memory_training && git checkout dev
-mkdir -p experiments/ovo_bench/data experiments/ovo_bench/results/rg3/logs
-python tasks/T001_data/restore_lvb.py tasks/T001_data/lvb_full_stream.jsonl experiments/ovo_bench/data/lvb_full_stream.jsonl $SMT_VIDEO_DIR
-cp tasks/T001_data/qsel51.json experiments/ovo_bench/data/
-cd experiments/ovo_bench
-```
-
-## 3. Run
-**Step 1 — smoke, about 10 min.** Two videos, first 300 s.
-```bash
-python gemma3r.py --part 0 --nparts 10 --maxsec 300 --outdir results/rg3/smoke > results/rg3/logs/smoke.out 2>&1; echo "exit code $?"
-```
-Go on only if the exit code is 0 and the log has `CHECK_READ {... "pass": true}` and `ALL_DONE_GEMMA3R`. Accuracy from this step means nothing.
-
-**Step 2 — 20-video subset, about 2-3 GPU-hours.** Shows the direction; decides nothing.
-```bash
-for P in $(seq 0 4); do python gemma3r.py --part $P --nparts 5 --outdir results/rg3/lvb20 > results/rg3/logs/sub_$P.out 2>&1; done
-python an_gemma3r.py results/rg3/lvb20 | tee results/rg3/an_lvb20.out          # when 20 .jsonl files are there
-```
-**Step 3 — full LVBench, about 12-15 GPU-hours.** All 103 videos.
-```bash
-for P in $(seq 0 25); do python gemma3r.py --vset all --part $P --nparts 26 --outdir results/rg3/lvb_full > results/rg3/logs/full_$P.out 2>&1; done
-python an_gemma3r.py results/rg3/lvb_full | tee results/rg3/an_full.out        # when 103 .jsonl files are there
-```
-The parts are independent: with several GPUs, run one `P` per GPU instead of the loop.
-
-**If something stops**
-- Killed or crashed: run the same command again. Finished videos are skipped. Use one output folder per setting.
-- Exit code 3, `NOT FINISHED`: some videos of this part have no result, usually out of memory (`<video>.oom` in the output folder). Run the part again on an 80 GB GPU.
-- Exit code 1, `CHECK FAILED`: a built-in check failed. Do not change the check; send the log.
-
-## 4. Send back
-To Yue: the folders `results/rg3/lvb20` and `results/rg3/lvb_full` (`.jsonl` files), the two `an_*.out` files and `results/rg3/logs`.
-Yue's side writes the report and the ledger row.
-
-## 5. How the result is read (written before any run)
+## 3. How the result is read (written before any run)
 `an_gemma3r.py` prints accuracy per store and read, each read minus plain with a video-level 95% CI, and the gain on our store minus the gain on
 the random store. Full set only, `raw - plain`, mean of the 4 option orders:
 
@@ -86,7 +39,7 @@ the random store. Full set only, `raw - plain`, mean of the 4 option orders:
 
 `other` should be at or below plain. The rules use `raw` because the projection added nothing on Qwen3.5-9B.
 
-## 6. Notes
+## 4. Notes
 - Only `gemma3r.py`, `an_gemma3r.py` and the two question files are needed. `gemma3r.py` is built by `mk_gemma3r.py` from `gemma2b.py` + `gemma3r_new.py`.
 - The PR's depth rule picks layers 17 and 23 on Gemma. Layers 29 / 35 / 41 reuse layer 23's keys and values, so they get layer 23's bias. Hiding
   layer 23's store cost nothing in ovo-176, so layer 23 may be a weak pointer.

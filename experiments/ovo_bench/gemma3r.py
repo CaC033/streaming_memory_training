@@ -502,7 +502,7 @@ def one(v):
     if FIRST[0]:
         SM = checks(F, FID, qs[0], first, nper); print('CHECK', json.dumps(SM), flush=True)
         SM['read'] = checks_read(F, FID, qs[0]); print('CHECK_READ', json.dumps(SM['read']), flush=True)
-        if not (SM['pass'] and SM['read']['pass']): print('CHECK FAILED, stopping'); sys.exit(1)
+        if not (SM['pass'] and SM['read']['pass']): print('CHECK FAILED, stopping'); sys.exit(3)   # 3 = failed check, as in the GPU handoff
         FIRST[0] = False   # only after both checks: an OOM inside them must not leave later videos unchecked
     LG = {q['id']: {} for q in qs}; META = {q['id']: {} for q in qs}; RI = {}; ST = {}; R = dict(v=v, qs=qs, LG=LG, META=META, RI=RI, donor=None, donor_nF=None); keep = None
     C = GC(64); fwd(PRE, None, 0, C)
@@ -549,5 +549,5 @@ for v in mine_v:
         print('OOM', v, torch.cuda.get_device_name(0), flush=True)
 flush_pend(last=True)
 left = [v for v in mine_v if not os.path.exists(f'{OD}/{v}.jsonl')]
-if left: print('NOT FINISHED', left, flush=True); sys.exit(3)
+if left: print('NOT FINISHED', left, flush=True); sys.exit(4)
 print('ALL_DONE_GEMMA3R', flush=True)

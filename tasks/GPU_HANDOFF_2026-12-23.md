@@ -1,6 +1,6 @@
 # GPU handoff, 2026-12-23: top-priority jobs for the paper deadline
 
-Owner: Bryan (with Claude). Tracking issue: the GitHub issue titled "GPU handoff 2026-12-23" (comment there for every report).
+Owner: Bryan (with Claude); job E: Yue (with Claude). Tracking issue: the GitHub issue titled "GPU handoff 2026-12-23" (comment there for every report).
 Spartan's queues are too slow before the deadline, so these jobs run on a collaborator's own cluster. Everything needed is in this
 repository except the model weights and the LVBench videos. Each job uses the same code, seeds and video split as the Spartan runs, so
 its outputs merge with the parts already done there. Results come back through this repository (§6).
@@ -9,7 +9,7 @@ its outputs merge with the parts already done there. Results come back through t
 - Read `AGENTS.md` §7 (code rules) once. You **only create files**: outputs under `results/` and, for returning them, the results
   branch of §6. Do not edit any script, `experiments/*.md`, `experiments/ledger.csv` or `experiments/RUNNING.md`: Bryan's side updates
   the records.
-- Run jobs in this order: **A → B → D**. **Job C is on hold**: start it only after Bryan writes "go C" in the tracking issue.
+- Run jobs in this order: **A → B → D → E**. **Job C is on hold**: start it only after Bryan writes "go C" in the tracking issue.
 - For every job: smoke first; start the full job only if the smoke passes (rules in each section). After each smoke and after each
   finished job, push the outputs (§6) and post a short comment in the tracking issue (template in §6).
 - Stop and comment in the issue (do not work around it) if: a smoke fails, any process exits with code 3, an import or file error
@@ -22,14 +22,15 @@ its outputs merge with the parts already done there. Results come back through t
 | **B** | Cost of scoring per chunk: time and peak memory, full KV vs Later-Use Memory vs DeltaS, 2B and 9B (ovo-164) | **Must** | ~2–4 (80 GB GPU) | 5 |
 | **D** | Salience-weighted votes on 9B, remaining parts (ovo-173) | High | ~15 H100 / ~25 A100 | 59 |
 | **C** | 9B: current score vs score on arrival (ovo-163) | High, **on hold** | ~20 | 103 |
+| **E** | Gemma 4 E4B: does the two-pass read also work on a second model family? Our store vs a random store (T019, Yue) | Medium | ~15–18 | 103 |
 
 Scripts were reviewed before this handoff (`experiments/ovo_bench/reviews/161k_review.md`, `163_164_review.md`); A and D also ran on
-Spartan already.
+Spartan already. Job E was reviewed (`reviews/gemma3r_review.md`) but has **not run on a GPU yet**: its smoke matters most.
 
 ## 1. Setup (once)
 
-**GPU.** One GPU per process. 40 GB is enough for A, C and D (peak allocated 21.4 GB); 80 GB (A100-80GB or H100) preferred, and
-**required for job B**. Mixed GPU types are fine for A, C and D (each video's streams run in one process, so comparisons stay paired);
+**GPU.** One GPU per process. 40 GB is enough for A, C, D and E (peak allocated 21.4 GB on 9B; 23.3 GB in an earlier Gemma run); 80 GB (A100-80GB or H100) preferred, and
+**required for job B**. Mixed GPU types are fine for A, C, D and E (each video's streams run in one process, so comparisons stay paired);
 job B runs on one GPU type with nothing else on that GPU.
 
 **Environment** (versions used on Spartan; keep them):
@@ -44,11 +45,12 @@ If `flash-linear-attention` cannot be installed, the repo has a copy: `export PY
 
 **Code.** This repository, branch `dev` (the commit that contains this file or later).
 
-**Models** (Hugging Face): `Qwen/Qwen3.5-9B` (about 19 GB) for all jobs; `Qwen/Qwen3.5-2B` in addition for job B. The scripts load
+**Models** (Hugging Face): `Qwen/Qwen3.5-9B` (about 19 GB) for jobs A–D; `Qwen/Qwen3.5-2B` in addition for job B;
+`google/gemma-4-E4B-it` for job E only (folder in `GEMMA_MODEL`, §5b). The Qwen scripts load
 them with `attn_implementation='flash_attention_2'` from the folder in `MEMC_MODEL`.
 
 **Videos.** LVBench videos, file names `<youtube id>.mp4`. Needed: `tasks/GPU_HANDOFF_2026-12-23_data/videos_needed_jobs_A_D.txt`
-(85 videos, 47 GB; jobs A, B, D) and, for job C, `videos_needed_all103.txt` (all 103, 58 GB). If you cannot obtain them, comment in
+(85 videos, 47 GB; jobs A, B, D) and, for jobs C and E, `videos_needed_all103.txt` (all 103, 58 GB). If you cannot obtain them, comment in
 the issue and Bryan will arrange a copy.
 
 **Data files** (in this repo, `tasks/GPU_HANDOFF_2026-12-23_data/`):
@@ -129,17 +131,46 @@ Smoke pass = exit 0 and `CHECK {... "pass": true, "w_inf_eq_sum": true ...}`. In
 line with `"w_inf_eq_sum": "smoke only"`; exit code 3 = a failed check. About 0.7 h per part on H100. Done = `ALL_DONE163`, exit 0.
 Return: `results/r163/lvb/` and `results/r163/logs/`.
 
+## 5b. Job E — Gemma 4 E4B, two-pass read (T019, Medium; Yue)
+
+What it tests: the question is read twice; the second read is biased towards the stored seconds the question attended to in the first. It
+adds +1.6 points on Qwen3.5-9B (ovo-175). Does it also help on Gemma 4, and more on our store than on a random store? Reads, controls and
+the rules for reading the result: `tasks/T019_gemma_two_pass_read.md`. Script `gemma3r.py`; both stores run in one process per video.
+
+Extra setup (environment and data as in §1; `flash_attn`, `triton` and `flash-linear-attention` are not used by this job):
+```
+export GEMMA_MODEL=/path/to/gemma-4-E4B-it
+cp $SMT_ROOT/tasks/T001_data/qsel51.json $SMT_ROOT/experiments/ovo_bench/data/      # list of the 20-video subset
+mkdir -p results/rg3/logs
+```
+Smoke (2 videos, first 300 s, about 10 min):
+```
+python gemma3r.py --part 0 --nparts 10 --maxsec 300 --outdir results/rg3/smoke > results/rg3/logs/smoke.out 2>&1; echo "exit $?"
+```
+Smoke pass = exit 0, a line `CHECK_READ {... "pass": true}` and `ALL_DONE_GEMMA3R`. Accuracy from the smoke means nothing.
+20-video subset (about 2–3 GPU-h), then the full set (about 12–15 GPU-h); no need to wait for an answer in between:
+```
+python gemma3r.py --part P --nparts 5 --outdir results/rg3/lvb20 > results/rg3/logs/sub_P.out 2>&1                    # for P in 0 .. 4
+python an_gemma3r.py results/rg3/lvb20 > results/rg3/logs/an_lvb20.out                                                # 20 .jsonl files
+python gemma3r.py --vset all --part P --nparts 26 --outdir results/rg3/lvb_full > results/rg3/logs/full_P.out 2>&1    # for P in 0 .. 25
+python an_gemma3r.py results/rg3/lvb_full > results/rg3/logs/an_full.out                                              # 103 .jsonl files
+```
+A part is done when its log ends with `ALL_DONE_GEMMA3R` and exit code 0. Exit code 3 = a failed check: stop and comment. Exit code 4
+(`NOT FINISHED`) = some videos of the part have no result, usually out of memory: run the part again on an 80 GB GPU.
+Paste the tables of `an_lvb20.out` and `an_full.out` in the issue. Return: `results/rg3/lvb20/`, `results/rg3/lvb_full/`, `results/rg3/smoke/`
+and `results/rg3/logs/`.
+
 ## 6. Returning results and reporting
 
 **Results branch.** Push outputs to the branch `handoff-results-2026-12-23` (create it from `dev`; never merge it into `dev`), under
 `handoff_results/<job>/` with the folder structure kept, e.g. `handoff_results/A/r161/lvb/<video>.jsonl`,
 `handoff_results/A/r161/logs/m161_10.out`, `handoff_results/A/smoke/...`. Outputs are git-ignored (`*.jsonl`, `*.npz`, `*.out`), so add
 them with `git add -f handoff_results/`. Push after each smoke and each finished job; partial pushes during a long job are welcome.
-Expected sizes: A ≈ 20 MB, B < 5 MB, C ≈ 25 MB, D ≈ 10 MB.
+Expected sizes: A ≈ 20 MB, B < 5 MB, C ≈ 25 MB, D ≈ 10 MB, E < 20 MB.
 
 **Issue comment template** (after each smoke and each finished job):
 ```
-Job <A|B|C|D> — <smoke|full run> — <passed|failed|in progress>
+Job <A|B|C|D|E> — <smoke|full run> — <passed|failed|in progress>
 GPU: <model, memory>; GPU-hours used: <n>
 Parts done: <list> / failed or rerun: <list>
 CHECK line(s): <paste the CHECK line of the smoke or of each part's first video>
@@ -151,3 +182,4 @@ Problems: <none | description + log excerpt>
 - When job A or D starts, cancel the same parts on Spartan (A: job 37038612 parts 10–31; D: job 36922908 parts 19–39).
 - Copy each finished job from the results branch into the Spartan result folders; Claude checks every file (CHECK lines in the video
   rows, counts per part) before any analysis, then writes the reports, ledger rows and RUNNING.md updates.
+- Job E: Yue's side copies the results, checks them and writes the report, ledger row and RUNNING.md update.
