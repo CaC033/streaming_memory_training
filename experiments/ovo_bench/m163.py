@@ -1,5 +1,5 @@
-"""ovo-163 / T005 reshaped (2026-12-23, review before handoff, Bryan with Claude): run with --vars base,arrival,w1 (current score, score on
-arrival only, 1-s window) after ovo-162 found arrival and all windows tied on 2B. Two changes from the 2026-12-05 version, checks only (no
+"""ovo-163 / T005 reshaped (2026-12-23, review before handoff, Bryan with Claude): run with --vars base,arrival,sum (current score, score on
+arrival only, H2O-style running sum; 2026-12-24: w1 dropped, sum added; comment only) after ovo-162 found arrival and all windows tied on 2B. Two changes from the 2026-12-05 version, checks only (no
 stream or read changed): the window-mask check (2 extra streams) runs only in the smoke, not on the first video of every part; a failed
 check now ends the process with exit code 3 (as m161.py). The stream names in the old docstring below (w3, w30, "about 10 s") predate
 m162's final list; the window code is m162's, which ran the full 2B sweep.

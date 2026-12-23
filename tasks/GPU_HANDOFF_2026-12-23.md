@@ -21,7 +21,7 @@ its outputs merge with the parts already done there. Results come back through t
 |---|---|---|---|---|
 | **A** | 9B main table on LVBench (ovo-161): Later-Use Memory vs Random / Recent / DeltaS, another video's memory, question only | **Must** | ~21 H100 / ~29 A100 | 65 |
 | **B** | Cost of scoring per chunk: time and peak memory, full KV vs Later-Use Memory vs DeltaS, 2B and 9B (ovo-164) | **Must** | ~2–4 (80 GB GPU) | 5 |
-| **C** | 9B: current score vs score on arrival (ovo-163) | High | ~20 | 103 |
+| **C** | 9B: current score vs score on arrival vs never-frozen running sum (H2O-style) (ovo-163) | High | ~27 | 103 |
 | **D** | Salience-weighted votes on 9B, remaining parts (ovo-173); Spartan is the fallback | High | ~15 H100 / ~25 A100 | 59 |
 | **E** | Gemma 4 E4B: does the two-pass read also work on a second model family? Our store vs a random store (Yue) | Medium | ~15–18 | 103 |
 
@@ -121,17 +121,18 @@ python m173.py --part P --nparts 40 --mode seq > results/r173/logs/m173_P.out 2>
 ```
 About 0.65 h per part on H100. Done = log ends with `ALL_DONE173`, exit 0. Return: `results/r173/lvb/` and `results/r173/logs/`.
 
-## 5. Job C — ovo-163, 9B arrival check (High; approved 2026-12-24, run after job B)
+## 5. Job C — ovo-163, 9B arrival and running-sum check (High; approved 2026-12-24, run after job B)
 
-Two streams in one process per video: current score (`base`) and score on arrival only (`arrival`). Both must run in the same
+Three streams in one process per video: current score (`base`), score on arrival only (`arrival`) and the H2O-style running sum that
+is never frozen (`sum`, added 2026-12-24 by Bryan). All must run in the same
 process: the comparison is paired per video, and the current score is not taken from the Spartan run. Needs all 103 videos.
 ```
 mkdir -p results/r163/logs results/r163_smoke
-python m163.py --smoke 3 --vars base,arrival --outdir results/r163_smoke/lvb > results/r163_smoke/smoke.out 2>&1; echo "exit $?"
-python m163.py --part P --nparts 32 --vars base,arrival > results/r163/logs/m163_P.out 2>&1      # for P in 0 .. 31
+python m163.py --smoke 3 --vars base,arrival,sum --outdir results/r163_smoke/lvb > results/r163_smoke/smoke.out 2>&1; echo "exit $?"
+python m163.py --part P --nparts 32 --vars base,arrival,sum > results/r163/logs/m163_P.out 2>&1      # for P in 0 .. 31
 ```
 Smoke pass = exit 0 and `CHECK {... "pass": true, "w_inf_eq_sum": true ...}`. In the full run each part's first video prints a `CHECK`
-line with `"w_inf_eq_sum": "smoke only"`; exit code 3 = a failed check. About 0.7 h per part on H100. Done = `ALL_DONE163`, exit 0.
+line with `"w_inf_eq_sum": "smoke only"`; exit code 3 = a failed check. About 0.9 h per part on H100. Done = `ALL_DONE163`, exit 0.
 Return: `results/r163/lvb/` and `results/r163/logs/`.
 
 ## 5b. Job E — Gemma 4 E4B, two-pass read (Medium; Yue)
