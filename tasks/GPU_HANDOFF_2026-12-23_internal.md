@@ -12,8 +12,8 @@
 ## Coordination
 - When Job 1 starts: cancel Spartan 37038612 (m161k, parts 11–31). When Job 2 starts: cancel Spartan 36922908 (m173, parts 19–39);
   if the collaborator cannot take Job 2, Spartan's copy stays as the fallback.
-- Create the tracking issue "GPU handoff 2026-12-23" once the collaborator confirms (GPU type, video copy, repository write access,
-  Gemma licence).
+- Tracking issue: #20 (created 2026-12-24). Still to confirm with the collaborator: CPU RAM 120 GB per process, video copy, repository
+  write access, Gemma licence.
 - Merging: copy `handoff_results/job1/r161/lvb/*` into Spartan `results/r161/lvb/` (and logs), `job2/r173/...` into `results/r173/`;
   check every file (CHECK lines in the video rows, counts per part, GPU names) before analysis; then report, ledger row, RUNNING.
   Job 3: Yue's side copies, checks and writes the records.

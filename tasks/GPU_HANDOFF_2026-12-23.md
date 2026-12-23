@@ -3,7 +3,7 @@
 This file is a complete runbook for running three GPU jobs and returning their outputs. It is written to be executed by a coding agent
 with a human operator. Everything needed is in this repository (branch `dev`), except the model weights and the LVBench videos.
 
-**Report progress** in the GitHub issue titled **"GPU handoff 2026-12-23"** in this repository (template in §7).
+**Report progress** in the tracking issue [#20 "GPU handoff 2026-12-23"](https://github.com/RenaGao/streaming_memory_training/issues/20) (template in §7; its checklist mirrors this file).
 
 ## 0. Rules for the executing agent
 
