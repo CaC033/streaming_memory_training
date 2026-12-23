@@ -6,7 +6,7 @@ already done there. Questions → Bryan.
 
 | Job | What it gives the paper | Priority | Status | GPU-hours (est.) | Videos |
 |---|---|---|---|---|---|
-| **A** | 9B main table on LVBench (ovo-161): Later-Use Memory vs Random / Recent / DeltaS, other-video control, question only | **Must** | ready (smoke-tested on Spartan) | ~22 H100-h / ~30 A100-h | 69 |
+| **A** | 9B main table on LVBench (ovo-161): Later-Use Memory vs Random / Recent / DeltaS, other-video control, question only | **Must** | ready (`m161.py`, ran parts 0–7 on Spartan) | ~22 H100-h / ~30 A100-h | 69 |
 | **B** | Cost of scoring per chunk, time and peak memory (T006 / ovo-164) | **Must** | script written, **smoke not run yet** | ~2–4 | 5 |
 | **C** | 9B check: scoring on arrival vs the current score (T005 reshaped / ovo-163), because they tie on 2B (ovo-162) | High | **waits for Bryan + Yue's go and a code review**; do not start | ~30 | 103 |
 | **D** | Salience-weighted votes on 9B, remaining parts (T018 / ovo-173) | High | ready (smoke-tested on Spartan) | ~15 H100-h / ~25 A100-h | 59 |
@@ -62,20 +62,20 @@ cd $SMT_ROOT/experiments/ovo_bench
 
 ## 2. Job A — ovo-161, parts 10–31 (Must)
 
-Smoke (shortest video, 3 questions, about 20 min):
+Script: `m161.py`, which ran parts 0–7 (parts 8–9 ran with `m161k.py`, the same answers plus memory snapshots; snapshots are no longer needed, Bryan 2026-12-23).
+Smoke (shortest video, 3 questions, about 15 min):
 ```
-python m161k.py --smoke 3 --outdir results/r161k_smoke/lvb
+python m161.py --smoke 3 --outdir results/r161_smoke/lvb
 ```
-Pass = a line `CHECK {... "pass": true, "snap_eq": {"base": "all", ...}}`, a line `CHECK_SNAPONLY {"ok": true, ...}`, exit code 0.
+Pass = a line `CHECK {... "pass": true ...}`, exit code 0.
 
 Full run, one process per part, any order, in parallel:
 ```
-for P in $(seq 10 31); do python m161k.py --part $P --nparts 32 > results/r161/logs/m161k_${P}.out 2>&1; done   # or one GPU per P
+for P in $(seq 10 31); do python m161.py --part $P --nparts 32 > results/r161/logs/m161_${P}.out 2>&1; done   # or one GPU per P
 ```
 `mkdir -p results/r161/logs` first. Each part takes about 1.0 h on H100, 1.45 h on A100.
-Disk: snapshots of the memory at the end of each video, about 1.2 GB per video (~85 GB for the 69 videos) in `results/r161/snap/`.
-Send back: `results/r161/lvb/` (all `.jsonl`, `.other.jsonl`, `.store.npz`), `results/r161/snap/*/done.json`, the logs;
-the snapshot `.pt` files only if Bryan asks (large). Do not send `results/r161/donor/` (temporary).
+Send back: `results/r161/lvb/` (all `.jsonl`, `.other.jsonl`, `.store.npz`) and the logs. `results/r161/donor/` holds temporary
+files (about 0.3 GB each, deleted when a part finishes): do not send.
 
 ## 3. Job B — ovo-164, cost of scoring (Must)
 
