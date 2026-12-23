@@ -78,12 +78,13 @@ huggingface-cli download google/gemma-4-E4B-it --local-dir /path/to/models/gemma
 ### 2.5 Videos (LVBench)
 - File names are `<youtube id>.mp4`, all in one folder (below: `/path/to/lvbench_videos`).
 - Jobs 1 and 2 need the videos in `tasks/GPU_HANDOFF_2026-12-23_data/videos_needed_jobs_A_D.txt` (85 files, 47 GB; a few in the list
-  are not used, which is harmless). Job 3 needs all 103 in `videos_needed_all103.txt` (58 GB).
+  are not used, which is harmless). Job 3 needs all 103 in `videos_needed_all103.txt` (58 GB). Each line of these lists is a file name, optionally followed by a tab
+  and its size in bytes.
 - If you do not have them, say so in the issue before starting: the team will provide a copy.
 - Check that none is missing:
 ```bash
 cd $SMT_ROOT/tasks/GPU_HANDOFF_2026-12-23_data
-for f in $(cat videos_needed_all103.txt); do [ -s /path/to/lvbench_videos/$f ] || echo "missing $f"; done    # or videos_needed_jobs_A_D.txt
+for f in $(cut -f1 videos_needed_all103.txt); do [ -s /path/to/lvbench_videos/$f ] || echo "missing $f"; done    # or videos_needed_jobs_A_D.txt
 ```
 
 ### 2.6 Question file and seed file
@@ -183,7 +184,7 @@ P = json.load(open(os.environ['SMT_ROOT'] + '/tasks/GPU_HANDOFF_2026-12-23_data/
 for job, key, folder, parts in (('1', 'A_ovo161', 'results/r161/lvb', range(11, 32)), ('2', 'D_ovo173', 'results/r173/lvb', range(19, 40))):
     vids = [v for p in parts for v in P[key][str(p)]]
     print('Job', job, len(vids), 'videos, missing:', [v for v in vids if not os.path.exists(f'{folder}/{v}.jsonl')])
-vids = [l.strip()[:-4] for l in open(os.environ['SMT_ROOT'] + '/tasks/GPU_HANDOFF_2026-12-23_data/videos_needed_all103.txt') if l.strip()]
+vids = [l.split()[0][:-4] for l in open(os.environ['SMT_ROOT'] + '/tasks/GPU_HANDOFF_2026-12-23_data/videos_needed_all103.txt') if l.strip()]
 print('Job 3', len(vids), 'videos, missing:', [v for v in vids if not os.path.exists(f'results/rg3/lvb_full/{v}.jsonl')])
 EOF
 ```
