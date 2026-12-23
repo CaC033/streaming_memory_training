@@ -1,4 +1,9 @@
-"""ovo-163 / T005 (planned 2026-12-04; conditional on T004 / ovo-162): 9B window confirmation, full LVBench. Code = m162.py with only:
+"""ovo-163 / T005 reshaped (2026-12-23, review before handoff, Bryan with Claude): run with --vars base,arrival,w1 (current score, score on
+arrival only, 1-s window) after ovo-162 found arrival and all windows tied on 2B. Two changes from the 2026-12-05 version, checks only (no
+stream or read changed): the window-mask check (2 extra streams) runs only in the smoke, not on the first video of every part; a failed
+check now ends the process with exit code 3 (as m161.py). The stream names in the old docstring below (w3, w30, "about 10 s") predate
+m162's final list; the window code is m162's, which ran the full 2B sweep.
+ovo-163 / T005 (planned 2026-12-04; conditional on T004 / ovo-162): 9B window confirmation, full LVBench. Code = m162.py with only:
 MEMC_MODEL = Qwen3.5-9B (m163.slurm), outdir r163, and the stream list chosen on the command line (--vars, default
 base,arrival + the best window of ovo-162 / T009b, to be filled in (2026-12-05: running sum no longer needed; any name from m162's list, or wN for a window of N seconds).
 The other-video read is off (T003 / ovo-161 gives the 9B content control). m162 docstring follows."""
@@ -258,7 +263,8 @@ def one(v):
             for k in range(4): LG[i][f'Q@o{k}'] = rd(cq, len(pq) - 1, SID[(i, k)])
         for name, facl, ret in VARS:
             t1 = time.time(); cache, lay, st, oscr = stream150(S, int(SIDX[v]), VCc, nsched, nsec, facl, ret); tim[f'stream_{name}'] = round(time.time() - t1, 1); LAY[name] = [d['old'] for d in lay]; STK[name] = store_chunks(S, st)   # T010
-            if FIRST[0] and name == 'base':   # window-mask check on the first video only: unlimited window == raw running sum
+            if FIRST[0] and name == 'base' and not args.smoke: SM['w_inf_eq_sum'] = 'smoke only'   # 2026-12-23: 2 extra streams, smoke only
+            if FIRST[0] and name == 'base' and args.smoke:   # window-mask check (smoke): unlimited window == raw running sum
                 ref, _, _, _ = stream150(S, int(SIDX[v]), VCc, nsched, nsec, facl, 'w100000'); rsum, _, _, _ = stream150(S, int(SIDX[v]), VCc, nsched, nsec, facl, 'sum')
                 SM['w_inf_eq_sum'] = bool(all(torch.equal(rsum.layers[li].keys, ref.layers[li].keys) for li in FULL)); del ref, rsum
             if FIRST[0] and name == 'base':
@@ -284,7 +290,8 @@ def one(v):
                             for k in range(4): LG[i][f'{tag}@o{k}'] = rd(cache, mp, SID[(i, k)])
                     finally: BIAS.clear()
             del cache, oscr; torch.cuda.empty_cache()
-        if FIRST[0]: SM['pass'] = bool(SM['stream150_base_eq_stream100'] and SM['C_zero_bias_eq_base'] == f'{len(qs)}/{len(qs)}' and SM['w_inf_eq_sum']); print('CHECK', json.dumps(SM), flush=True); FIRST[0] = False
+        if FIRST[0]: SM['pass'] = bool(SM['stream150_base_eq_stream100'] and SM['C_zero_bias_eq_base'] == f'{len(qs)}/{len(qs)}' and SM['w_inf_eq_sum'] in (True, 'smoke only')); print('CHECK', json.dumps(SM), flush=True); FIRST[0] = False
+        if not SM.get('pass', True): sys.exit(3)   # 2026-12-23: a failed check ends the process with an error (as m161.py)
     np.savez_compressed(f'{OD}/{v}.store.tmp.npz', **{f'{n_}__{k_}': a_ for n_, d_ in STK.items() for k_, a_ in d_.items()}); os.replace(f'{OD}/{v}.store.tmp.npz', f'{OD}/{v}.store.npz')   # T010
     rows = [dict(kind='q', id=i, video=v, task=QALL[i]['task'], gt=QALL[i]['gt'], nC=nC, lg=LG[i]) for i in qs]
     vrow = dict(kind='video', video=v, nC=nC, P=P, mp=mp, sec=tim, old_per_layer=LAY, smoke=SM, gb_peak=round(torch.cuda.max_memory_allocated() / 1e9, 1), gpu=GPU, job=JOB, node=NODE, total=round(time.time() - t0, 1))

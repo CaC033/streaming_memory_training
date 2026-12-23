@@ -7,8 +7,8 @@ already done there. Questions → Bryan.
 | Job | What it gives the paper | Priority | Status | GPU-hours (est.) | Videos |
 |---|---|---|---|---|---|
 | **A** | 9B main table on LVBench (ovo-161): Later-Use Memory vs Random / Recent / DeltaS, other-video control, question only | **Must** | ready (`m161.py`, ran parts 0–7 on Spartan) | ~22 H100-h / ~30 A100-h | 69 |
-| **B** | Cost of scoring per chunk, time and peak memory (T006 / ovo-164) | **Must** | script written, **smoke not run yet** | ~2–4 | 5 |
-| **C** | 9B check: scoring on arrival vs the current score (T005 reshaped / ovo-163), because they tie on 2B (ovo-162) | High | **waits for Bryan + Yue's go and a code review**; do not start | ~30 | 103 |
+| **B** | Cost of scoring per chunk, time and peak memory (T006 / ovo-164) | **Must** | reviewed 2026-12-23 (`reviews/163_164_review.md`); smoke first | ~2–4 | 5 |
+| **C** | 9B check: scoring on arrival vs the current score (T005 reshaped / ovo-163), because they tie on 2B (ovo-162) | High | reviewed and fixed 2026-12-23; **waits for Bryan + Yue's go**; do not start | ~30 | 103 |
 | **D** | Salience-weighted votes on 9B, remaining parts (T018 / ovo-173) | High | ready (smoke-tested on Spartan) | ~15 H100-h / ~25 A100-h | 59 |
 
 Run in the order A → B → D; C only after a written go from Bryan. Jobs A and D can share GPUs: every part is an independent process.
@@ -85,12 +85,15 @@ MEMC_MODEL=/path/to/Qwen3.5-2B python m164.py --outdir results/r164/2B          
 MEMC_MODEL=/path/to/Qwen3.5-9B python m164.py --smoke 1 --outdir results/r164_smoke/9B
 MEMC_MODEL=/path/to/Qwen3.5-9B python m164.py --outdir results/r164/9B
 ```
-Run all four on **the same GPU type, nothing else on that GPU** (timings). Note the GPU model. Send back `results/r164/` and the logs.
-(Claude checks m164.py once more before you start; wait for Bryan's go on this job.)
+Run all four on **the same GPU type, nothing else on that GPU** (timings), and that GPU must have **80 GB** (A100-80GB or H100):
+full KV on the longest video holds about 0.85 M tokens, about 28 GB of keys and values on 9B on top of the weights. Note the GPU model.
+Send back `results/r164/` and the logs. (No need to discard the first chunks: the analysis drops them.)
 
 ## 4. Job C — ovo-163, 9B arrival check (High; do not start without a written go)
 
 Streams in one process per video: current score (`base`), score on arrival only (`arrival`), 1-s window (`w1`); full LVBench, 32 parts.
+Smoke pass = `CHECK {... "pass": true, "w_inf_eq_sum": true ...}`, exit code 0. In the full run each part's first video prints a
+`CHECK` line too (with `"w_inf_eq_sum": "smoke only"`); exit code 3 means a failed check: stop and send the log. About 1 h per part on H100.
 ```
 python m163.py --smoke 3 --vars base,arrival,w1 --outdir results/r163_smoke/lvb
 for P in $(seq 0 31); do python m163.py --part $P --nparts 32 --vars base,arrival,w1 > results/r163/logs/m163_${P}.out 2>&1; done
