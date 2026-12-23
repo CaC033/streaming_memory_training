@@ -123,8 +123,11 @@ new experiments suggested by a review. If a platform safety check blocks a step,
 - Setting (aligned with DeltaS): frozen Qwen3.5-9B, 2 fps, 1-s chunks, 8,192 KV entries per full-attention layer including a
   ~1,024-entry recent window; KV only at the 8 full-attention layers (3, 7, …, 31); the 24 Gated DeltaNet layers keep their
   fixed-size state. Full spec: `experiments/EVAL_STREAMING.md`.
-- Main table: LVBench, all 1,549 questions. Method claims must also hold on MLVU, LongVideoBench and Video-MME, reported per question
-  type. No routing by a benchmark's question-type labels or keywords.
+- Main table: LVBench, all 1,549 questions. Method claims must also hold on Video-MME (all 900 videos, no subtitles), reported per
+  question type and video length. No routing by a benchmark's question-type labels or keywords. Models in scope: Qwen3.5-9B (main),
+  Qwen3.5-2B (design study), Gemma 4 E4B (second model family). MLVU and LongVideoBench are out of scope (Bryan, 2026-12-23: GPU time
+  before the deadline; Yue informed): the finished LongVideoBench 2B run (ovo-165, ovo-165b) goes to the appendix, and both benchmarks
+  are named as limitations.
 - Report: accuracy, paired difference vs the closest control with a 95% CI from a **video-level bootstrap** (not question-level),
   number of questions that flipped each way. Use `experiments/tools/evalkit.py` (full question set only; needs own-vs-other control).
 - Verdicts: clear effect and control passes → keep, state size; control fails → kill; CI too wide → not measurable. Do not kill only
