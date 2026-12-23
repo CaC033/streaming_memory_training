@@ -18,7 +18,7 @@ its outputs merge with the parts already done there. Results come back through t
 
 | Job | What it gives the paper | Priority | GPU-hours (est.) | Videos |
 |---|---|---|---|---|
-| **A** | 9B main table on LVBench (ovo-161): Later-Use Memory vs Random / Recent / DeltaS, another video's memory, question only | **Must** | ~22 H100 / ~30 A100 | 69 |
+| **A** | 9B main table on LVBench (ovo-161): Later-Use Memory vs Random / Recent / DeltaS, another video's memory, question only | **Must** | ~21 H100 / ~29 A100 | 65 |
 | **B** | Cost of scoring per chunk: time and peak memory, full KV vs Later-Use Memory vs DeltaS, 2B and 9B (ovo-164) | **Must** | ~2–4 (80 GB GPU) | 5 |
 | **D** | Salience-weighted votes on 9B, remaining parts (ovo-173) | High | ~15 H100 / ~25 A100 | 59 |
 | **C** | 9B: current score vs score on arrival (ovo-163) | High, **on hold** | ~20 | 103 |
@@ -78,7 +78,7 @@ cd $SMT_ROOT/experiments/ovo_bench
 ```
 Keep each process's output: `python ... > <logdir>/<name>.out 2>&1`.
 
-## 2. Job A — ovo-161, parts 10–31 (Must)
+## 2. Job A — ovo-161, parts 11–31 (Must; part 10 finished on Spartan 2026-12-23)
 
 Script `m161.py` (it ran parts 0–7 on Spartan; parts 8–9 ran with `m161k.py`, which gives the same answers plus memory snapshots,
 no longer needed).
@@ -89,7 +89,7 @@ python m161.py --smoke 3 --outdir results/r161_smoke/lvb > results/r161_smoke/sm
 Smoke pass = exit 0 and a line `CHECK {... "pass": true ...}` (about 15 min).
 Full run, one process per part, any order, in parallel across GPUs:
 ```
-python m161.py --part P --nparts 32 > results/r161/logs/m161_P.out 2>&1      # for P in 10 .. 31
+python m161.py --part P --nparts 32 > results/r161/logs/m161_P.out 2>&1      # for P in 11 .. 31
 ```
 About 1.0 h per part on H100, 1.45 h on A100. A part is done when its log ends with `ALL_DONE161` and exit code 0.
 Return: `results/r161/lvb/` (all `.jsonl`, `.other.jsonl`, `.store.npz`) and `results/r161/logs/`. Not `results/r161/donor/` (temporary).
@@ -203,7 +203,7 @@ Problems: <none | description + log excerpt>
 ```
 
 ## 7. Bryan's side (not for the executing agent)
-- When job A or D starts, cancel the same parts on Spartan (A: job 37038612 parts 10–31; D: job 36922908 parts 19–39).
+- When job A or D starts, cancel the same parts on Spartan (A: job 37038612 parts 11–31; D: job 36922908 parts 19–39).
 - Copy each finished job from the results branch into the Spartan result folders; Claude checks every file (CHECK lines in the video
   rows, counts per part) before any analysis, then writes the reports, ledger rows and RUNNING.md updates.
 - Job E: Yue's side copies the results, checks them and writes the report, ledger row and RUNNING.md update.
