@@ -44,6 +44,8 @@ decord==0.6.0  av==13.1.0  numpy==1.26.3  einops==0.8.0  qwen-vl-utils==0.0.14
 If `flash-linear-attention` cannot be installed, the repo has a copy: `export PYTHONPATH=$SMT_ROOT/experiments/lvu_oracle_ecbench/pylib`.
 
 **Code.** This repository, branch `dev` (the commit that contains this file or later).
+**About the folder name:** all scripts are in `experiments/ovo_bench/`, but every job here runs on **LVBench**. The name is left over from the
+project's first experiments; OVO-Bench is not used and does not need to be downloaded.
 
 **Models** (Hugging Face): `Qwen/Qwen3.5-9B` (about 19 GB) for jobs A–D; `Qwen/Qwen3.5-2B` in addition for job B;
 `google/gemma-4-E4B-it` for job E only (folder in `GEMMA_MODEL`, §5b). The Qwen scripts load
@@ -148,7 +150,7 @@ run in one process per video, and every question is answered on both with these 
 | `other` | bias taken from another question of the same video (control: must not help) |
 
 Code (all in this repository, branch `dev`; `git clone -b dev https://github.com/RenaGao/streaming_memory_training.git` gets everything):
-- [`experiments/ovo_bench/gemma3r.py`](../experiments/ovo_bench/gemma3r.py): runs the experiment (one file, imports nothing else from the repo)
+- [`experiments/ovo_bench/gemma3r.py`](../experiments/ovo_bench/gemma3r.py): runs the experiment on LVBench (the folder name is historical; one file, imports nothing else from the repo)
 - [`experiments/ovo_bench/an_gemma3r.py`](../experiments/ovo_bench/an_gemma3r.py): prints the result tables
 - [`tasks/T001_data/qsel51.json`](T001_data/qsel51.json) and [`lvb_full_stream.template.jsonl`](GPU_HANDOFF_2026-12-23_data/lvb_full_stream.template.jsonl): video list and questions
 
