@@ -22,7 +22,7 @@ its outputs merge with the parts already done there. Results come back through t
 | **B** | Cost of scoring per chunk: time and peak memory, full KV vs Later-Use Memory vs DeltaS, 2B and 9B (ovo-164) | **Must** | ~2–4 (80 GB GPU) | 5 |
 | **D** | Salience-weighted votes on 9B, remaining parts (ovo-173) | High | ~15 H100 / ~25 A100 | 59 |
 | **C** | 9B: current score vs score on arrival (ovo-163) | High, **on hold** | ~20 | 103 |
-| **E** | Gemma 4 E4B: does the two-pass read also work on a second model family? Our store vs a random store (T019, Yue) | Medium | ~15–18 | 103 |
+| **E** | Gemma 4 E4B: does the two-pass read also work on a second model family? Our store vs a random store (Yue) | Medium | ~15–18 | 103 |
 
 Scripts were reviewed before this handoff (`experiments/ovo_bench/reviews/161k_review.md`, `163_164_review.md`); A and D also ran on
 Spartan already. Job E was reviewed (`reviews/gemma3r_review.md`) but has **not run on a GPU yet**: its smoke matters most.
@@ -131,11 +131,21 @@ Smoke pass = exit 0 and `CHECK {... "pass": true, "w_inf_eq_sum": true ...}`. In
 line with `"w_inf_eq_sum": "smoke only"`; exit code 3 = a failed check. About 0.7 h per part on H100. Done = `ALL_DONE163`, exit 0.
 Return: `results/r163/lvb/` and `results/r163/logs/`.
 
-## 5b. Job E — Gemma 4 E4B, two-pass read (T019, Medium; Yue)
+## 5b. Job E — Gemma 4 E4B, two-pass read (Medium; Yue)
 
 What it tests: the question is read twice; the second read is biased towards the stored seconds the question attended to in the first. It
-adds +1.6 points on Qwen3.5-9B (ovo-175). Does it also help on Gemma 4, and more on our store than on a random store? Reads, controls and
-the rules for reading the result: `tasks/T019_gemma_two_pass_read.md`. Script `gemma3r.py`; both stores run in one process per video.
+adds +1.6 points on Qwen3.5-9B (ovo-175; the read is `bayes_kl_gated` of [PR 14](https://github.com/RenaGao/streaming_memory_training/pull/14)). Does
+it also help on Gemma 4 with the same constants, and more on our store than on a random store? Script `gemma3r.py`; both stores (`ours`, `rand`)
+run in one process per video, and every question is answered on both with these reads:
+
+| Read | What it does |
+|---|---|
+| plain | normal read, the baseline |
+| `raw` | second read biased by the question's own attention |
+| `raw_nogate` | `raw` without the KL gate |
+| `sub` | the attention to the template tokens is projected out first |
+| `sub_ts` | `sub` + timestamp rule = PR 14 as shipped |
+| `other` | bias taken from another question of the same video (control: must not help) |
 
 Extra setup (environment and data as in §1; `flash_attn`, `triton` and `flash-linear-attention` are not used by this job):
 ```
@@ -159,6 +169,13 @@ A part is done when its log ends with `ALL_DONE_GEMMA3R` and exit code 0. Exit c
 (`NOT FINISHED`) = some videos of the part have no result, usually out of memory: run the part again on an 80 GB GPU.
 Paste the tables of `an_lvb20.out` and `an_full.out` in the issue. Return: `results/rg3/lvb20/`, `results/rg3/lvb_full/`, `results/rg3/smoke/`
 and `results/rg3/logs/`.
+
+How the result is read (written before any run; full set only, `raw - plain`, mean of the 4 option orders, video-level 95% CI):
+| Outcome | Meaning |
+|---|---|
+| gain on our store, and larger than on the random store (both CIs above 0) | the read transfers and suits our memory: discuss as an add-on, confirm on Video-MME |
+| gain on either store, no clear difference between them | the read transfers, but any baseline can use it: at most a side note |
+| no CI above 0 | no measurable gain on Gemma: do not call the read cross-model |
 
 ## 6. Returning results and reporting
 

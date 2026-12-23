@@ -11,9 +11,9 @@ Independent reviewer (separate agent, did not write the code), 2026-12-23, by re
 | should 4 | no check would catch wrong seconds of the stored entries | `ochk_ok`: token position -> second for every layer, keys = the full stream's keys in layer 5 |
 | should 5 | missing videos ended with exit 0 | exit code 4 with the list (3 until 2026-12-23; changed so that 3 = failed check, as in the GPU handoff) |
 | should 6 | 13 LVBench questions have the evidence end before the start | left out of the evidence table |
-| should 7 | job file: QoS line, log folder, other clusters | added / explained in T019 |
+| should 7 | job file: QoS line, log folder, other clusters | added / explained in the hand-over steps (GPU handoff, Job E) |
 | should 8 | analysis crashed when a layer had no evidence value | skipped |
-| nits | uniform check ungated; one-question videos out of `sub - other`; bias range printed; one outdir per setting; rules use `raw`, PR #14 as shipped is `sub_ts` | applied / noted in T019 |
+| nits | uniform check ungated; one-question videos out of `sub - other`; bias range printed; one outdir per setting; rules use `raw`, PR #14 as shipped is `sub_ts` | applied / noted in the hand-over steps (GPU handoff, Job E) |
 
 **Formulas** equal PR #14 (`bayes_kl_gated`) and m174.py. Deviations: bf16 softmax weights are captured instead of recomputed in float32; the
 timeline is summed in float64 on the CPU (reproducible); the bias is added in float32; layers 29 / 35 / 41 get layer 23's bias, but only layer

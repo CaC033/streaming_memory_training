@@ -1,5 +1,5 @@
 """gemma3r.py (gemma-3): the PR #14 two-pass read (bayes_kl_gated) on Gemma 4 E4B, on the Later-Use store and on a Random store in the same job.
-Built by mk_gemma3r.py = gemma2b.py + gemma3r_new.py; streams, stores and plain reads are gemma2b.py unchanged. How to run: tasks/T019_gemma_two_pass_read.md.
+Built by mk_gemma3r.py = gemma2b.py + gemma3r_new.py; streams, stores and plain reads are gemma2b.py unchanged. How to run: tasks/GPU_HANDOFF_2026-12-23.md, Job E.
 Reads per store (keys <store>@o<k> = plain, <store>.<arm>@o<k>): raw = bias from the question's own mid-depth attention; raw_nogate = the same without the KL gate;
 sub = after projecting out the template-token part; sub_ts = sub + timestamp rule (PR #14 as shipped); other = sub bias of another question of the same video (control).
 Extra env: GEMMA_MODEL (model folder), SMT_VIDEO_DIR (folder with the videos). The text below is gemma2b.py's own description.
