@@ -9,7 +9,8 @@ its outputs merge with the parts already done there. Results come back through t
 - Read `AGENTS.md` §7 (code rules) once. You **only create files**: outputs under `results/` and, for returning them, the results
   branch of §6. Do not edit any script, `experiments/*.md`, `experiments/ledger.csv` or `experiments/RUNNING.md`: Bryan's side updates
   the records.
-- Run jobs in this order: **A → B → D → E**. Job C was dropped (2026-12-24, §5); the letters of the other jobs are unchanged. Job D is also queued on Spartan
+- Run jobs in this order: **A → D → E**. Job B now runs on Spartan and job C was dropped (2026-12-24, §3, §5); the letters of the
+  other jobs are unchanged. Job D is also queued on Spartan
   (estimated start 2027-01-04): if your GPUs are busy, D may be left to Spartan; say so in the issue.
 - For every job: smoke first; start the full job only if the smoke passes (rules in each section). After each smoke and after each
   finished job, push the outputs (§6) and post a short comment in the tracking issue (template in §6).
@@ -20,7 +21,7 @@ its outputs merge with the parts already done there. Results come back through t
 | Job | What it gives the paper | Priority | GPU-hours (est.) | Videos |
 |---|---|---|---|---|
 | **A** | 9B main table on LVBench (ovo-161): Later-Use Memory vs Random / Recent / DeltaS, another video's memory, question only | **Must** | ~21 H100 / ~29 A100 | 65 |
-| **B** | Cost of scoring per chunk: time and peak memory, full KV vs Later-Use Memory vs DeltaS, 2B and 9B (ovo-164) | **Must** | ~2–4 (80 GB GPU) | 5 |
+| ~~B~~ | Moved to Spartan 2026-12-24 (§3) | – | – | – |
 | ~~C~~ | Dropped 2026-12-24 (§5) | – | – | – |
 | **D** | Salience-weighted votes on 9B, remaining parts (ovo-173); Spartan is the fallback | High | ~15 H100 / ~25 A100 | 59 |
 | **E** | Gemma 4 E4B: does the two-pass read also work on a second model family? Our store vs a random store (Yue) | Medium | ~15–18 | 103 |
@@ -30,9 +31,8 @@ Spartan already. Job E was reviewed (`reviews/gemma3r_review.md`) but has **not 
 
 ## 1. Setup (once)
 
-**GPU.** One GPU per process. 40 GB is enough for A, D and E (peak allocated 21.4 GB on 9B; 23.3 GB in an earlier Gemma run); 80 GB (A100-80GB or H100) preferred, and
-**required for job B**. Mixed GPU types are fine for A, D and E (each video's streams run in one process, so comparisons stay paired);
-job B runs on one GPU type with nothing else on that GPU.
+**GPU.** One GPU per process. 40 GB is enough for A, D and E (peak allocated 21.4 GB on 9B; 23.3 GB in an earlier Gemma run); 80 GB (A100-80GB or H100) preferred.
+Mixed GPU types are fine (each video's streams run in one process, so comparisons stay paired).
 
 **Environment** (versions used on Spartan; keep them):
 ```
@@ -48,12 +48,12 @@ If `flash-linear-attention` cannot be installed, the repo has a copy: `export PY
 **About the folder name:** all scripts are in `experiments/ovo_bench/`, but every job here runs on **LVBench**. The name is left over from the
 project's first experiments; OVO-Bench is not used and does not need to be downloaded.
 
-**Models** (Hugging Face): `Qwen/Qwen3.5-9B` (about 19 GB) for jobs A–D; `Qwen/Qwen3.5-2B` in addition for job B;
+**Models** (Hugging Face): `Qwen/Qwen3.5-9B` (about 19 GB) for jobs A and D;
 `google/gemma-4-E4B-it` for job E only (folder in `GEMMA_MODEL`, §5b). The Qwen scripts load
 them with `attn_implementation='flash_attention_2'` from the folder in `MEMC_MODEL`.
 
 **Videos.** LVBench videos, file names `<youtube id>.mp4`. Needed: `tasks/GPU_HANDOFF_2026-12-23_data/videos_needed_jobs_A_D.txt`
-(85 videos, 47 GB; jobs A, B, D) and, for job E, `videos_needed_all103.txt` (all 103, 58 GB). If you cannot obtain them, comment in
+(85 videos, 47 GB; jobs A and D; it also lists the 5 videos of the former job B, which can be skipped) and, for job E, `videos_needed_all103.txt` (all 103, 58 GB). If you cannot obtain them, comment in
 the issue and Bryan will arrange a copy.
 
 **Data files** (in this repo, `tasks/GPU_HANDOFF_2026-12-23_data/`):
@@ -95,21 +95,11 @@ python m161.py --part P --nparts 32 > results/r161/logs/m161_P.out 2>&1      # f
 About 1.0 h per part on H100, 1.45 h on A100. A part is done when its log ends with `ALL_DONE161` and exit code 0.
 Return: `results/r161/lvb/` (all `.jsonl`, `.other.jsonl`, `.store.npz`) and `results/r161/logs/`. Not `results/r161/donor/` (temporary).
 
-## 3. Job B — ovo-164, cost of scoring (Must)
+## 3. Job B — moved to Spartan (Bryan, 2026-12-24); do not run
 
-Same GPU type for all four commands, 80 GB, nothing else running on it. Note the GPU model in the issue.
-```
-mkdir -p results/r164_logs
-MEMC_MODEL=/path/to/Qwen3.5-2B python m164.py --smoke 1 --outdir results/r164_smoke/2B > results/r164_logs/smoke_2B.out 2>&1
-MEMC_MODEL=/path/to/Qwen3.5-2B python m164.py --outdir results/r164/2B > results/r164_logs/run_2B.out 2>&1
-MEMC_MODEL=/path/to/Qwen3.5-9B python m164.py --smoke 1 --outdir results/r164_smoke/9B > results/r164_logs/smoke_9B.out 2>&1
-MEMC_MODEL=/path/to/Qwen3.5-9B python m164.py --outdir results/r164/9B > results/r164_logs/run_9B.out 2>&1
-```
-Smoke pass = exit 0 and one `<video>.json` in the smoke folder. Done = log ends with `ALL_DONE164`, 5 `.json` files per model.
-An out-of-memory error on the longest video means the GPU is too small (full KV holds about 0.85 M tokens on 9B): comment in the issue.
-No need to discard the first chunks: the analysis drops them. Return: `results/r164/` and `results/r164_logs/`.
+The cost measurement (ovo-164) runs on Spartan's A100 short queue (`m164_ab.slurm`), one job per model on the same GPU type.
 
-## 4. Job D — ovo-173, parts 19–39 (High; run after job B)
+## 4. Job D — ovo-173, parts 19–39 (High; run after job A)
 
 ```
 mkdir -p results/r173/logs results/r173_smoke
@@ -185,11 +175,11 @@ How the result is read (written before any run; full set only, `raw - plain`, me
 `handoff_results/<job>/` with the folder structure kept, e.g. `handoff_results/A/r161/lvb/<video>.jsonl`,
 `handoff_results/A/r161/logs/m161_10.out`, `handoff_results/A/smoke/...`. Outputs are git-ignored (`*.jsonl`, `*.npz`, `*.out`), so add
 them with `git add -f handoff_results/`. Push after each smoke and each finished job; partial pushes during a long job are welcome.
-Expected sizes: A ≈ 20 MB, B < 5 MB, D ≈ 10 MB, E < 20 MB.
+Expected sizes: A ≈ 20 MB, D ≈ 10 MB, E < 20 MB.
 
 **Issue comment template** (after each smoke and each finished job):
 ```
-Job <A|B|D|E> — <smoke|full run> — <passed|failed|in progress>
+Job <A|D|E> — <smoke|full run> — <passed|failed|in progress>
 GPU: <model, memory>; GPU-hours used: <n>
 Parts done: <list> / failed or rerun: <list>
 CHECK line(s): <paste the CHECK line of the smoke or of each part's first video>
