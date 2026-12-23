@@ -1,194 +1,227 @@
-# GPU handoff, 2026-12-23: top-priority jobs for the paper deadline
+# GPU handoff: three evaluation jobs on LVBench (runbook)
 
-Owner: Bryan (with Claude); job E: Yue (with Claude). Tracking issue: the GitHub issue titled "GPU handoff 2026-12-23" (comment there for every report).
-Spartan's queues are too slow before the deadline, so these jobs run on a collaborator's own cluster. Everything needed is in this
-repository except the model weights and the LVBench videos. Each job uses the same code, seeds and video split as the Spartan runs, so
-its outputs merge with the parts already done there. Results come back through this repository (§6).
+This file is a complete runbook for running three GPU jobs and returning their outputs. It is written to be executed by a coding agent
+with a human operator. Everything needed is in this repository (branch `dev`), except the model weights and the LVBench videos.
 
-## 0. Instructions for the agent executing this file
-- Read `AGENTS.md` §7 (code rules) once. You **only create files**: outputs under `results/` and, for returning them, the results
-  branch of §6. Do not edit any script, `experiments/*.md`, `experiments/ledger.csv` or `experiments/RUNNING.md`: Bryan's side updates
-  the records.
-- Run jobs in this order: **A → D → E**. Job B now runs on Spartan and job C was dropped (2026-12-24, §3, §5); the letters of the
-  other jobs are unchanged. Job D is also queued on Spartan
-  (estimated start 2027-01-04): if your GPUs are busy, D may be left to Spartan; say so in the issue.
-- For every job: smoke first; start the full job only if the smoke passes (rules in each section). After each smoke and after each
-  finished job, push the outputs (§6) and post a short comment in the tracking issue (template in §6).
-- Stop and comment in the issue (do not work around it) if: a smoke fails, any process exits with code 3, an import or file error
-  appears, or a job needs more than twice its estimated GPU-hours.
-- If a process dies (preemption, node failure), rerun the same command: every script resumes from the files it has already written.
+**Report progress** in the GitHub issue titled **"GPU handoff 2026-12-23"** in this repository (template in §7).
 
-| Job | What it gives the paper | Priority | GPU-hours (est.) | Videos |
-|---|---|---|---|---|
-| **A** | 9B main table on LVBench (ovo-161): Later-Use Memory vs Random / Recent / DeltaS, another video's memory, question only | **Must** | ~21 H100 / ~29 A100 | 65 |
-| ~~B~~ | Moved to Spartan 2026-12-24 (§3) | – | – | – |
-| ~~C~~ | Dropped 2026-12-24 (§5) | – | – | – |
-| **D** | Salience-weighted votes on 9B, remaining parts (ovo-173); Spartan is the fallback | High | ~15 H100 / ~25 A100 | 59 |
-| **E** | Gemma 4 E4B: does the two-pass read also work on a second model family? Our store vs a random store (Yue) | Medium | ~15–18 | 103 |
+## 0. Rules for the executing agent
 
-Scripts were reviewed before this handoff (`experiments/ovo_bench/reviews/161k_review.md`, `163_164_review.md`); A and D also ran on
-Spartan already. Job E was reviewed (`reviews/gemma3r_review.md`) but has **not run on a GPU yet**: its smoke matters most.
+1. **Follow this file only.** The repository's `AGENTS.md` / `CLAUDE.md` describe the research team's internal workflow (experiment
+   ids, `RUNNING.md` rows, ledger, reports). None of that applies here: do not create experiment ids, reports or ledger rows, and do not
+   edit `RUNNING.md`, `experiments/*.md`, `experiments/ledger.csv` or `tasks/`.
+2. **Do not change any code.** Run the scripts exactly as given. If something fails, stop and report it (§7); do not patch around it.
+3. **You only create files**: outputs under `experiments/ovo_bench/results/` and, to return them, commits on the results branch (§6).
+4. **Smoke first.** Every job starts with a short smoke run. Start the full run only if the smoke passes (criteria in each job).
+5. **Stop and report** if: a smoke fails, any process exits with a non-zero code you cannot resolve by simply rerunning (exit code 3 =
+   a built-in correctness check failed: never rerun past it), an import or file-not-found error appears, or a job needs more than twice
+   its estimated GPU-hours.
+6. **Resuming is safe.** Every script writes one output file per video and skips videos already done. After a crash, preemption or
+   out-of-memory error, rerun the same command.
+7. Keep every process's log (`> <log> 2>&1`); logs are part of the returned results.
 
-## 1. Setup (once)
+## 1. The jobs
 
-**GPU.** One GPU per process. 40 GB is enough for A, D and E (peak allocated 21.4 GB on 9B; 23.3 GB in an earlier Gemma run); 80 GB (A100-80GB or H100) preferred.
-Mixed GPU types are fine (each video's streams run in one process, so comparisons stay paired).
+| Job | Model | What it runs | Priority | GPU-hours (est.) | Videos |
+|---|---|---|---|---|---|
+| **1** | Qwen3.5-9B | Main comparison: our memory vs random / recent / DeltaS memories, another video's memory, question only (`m161.py`, parts 11–31 of 32) | **Highest** | ~21 on H100, ~29 on A100 | 65 |
+| **2** | Qwen3.5-9B | Five ways of weighting the memory score (`m173.py`, parts 19–39 of 40) | High | ~14 on H100, ~25 on A100 | 59 |
+| **3** | Gemma 4 E4B | Two-pass question read on two memories (`gemma3r.py`; 20-video subset, then all 103 videos) | Medium | ~15–18 | 103 |
 
-**Environment** (versions used on Spartan; keep them):
+Run them in this order when GPUs are scarce (1, then 2, then 3); with enough GPUs they can run in parallel. If you can only do part of
+the work, do Job 1 and say so in the issue. Parts are independent processes: run as many in parallel as you have GPUs.
+
+The part numbers are fixed: the other parts of Jobs 1 and 2 were run elsewhere with the same code, seeds and video split, and your outputs
+are merged with them. Use exactly the part numbers and `--nparts` values given.
+
+## 2. Setup (once)
+
+### 2.1 Hardware
+- One GPU per process. **40 GB is enough** for all jobs (peak ≈ 21 GB for Qwen3.5-9B, ≈ 23 GB for Gemma 4 E4B); 80 GB cards
+  (A100 80GB, H100) are faster. Mixed GPU types are fine.
+- **CPU RAM: request 120 GB per process.** Each video is decoded into memory in full (measured peak 93 GB for Job 1). Disk: ≈ 60 GB
+  for videos, ≈ 35 GB for models, < 100 MB of outputs.
+
+### 2.2 Code
+```bash
+git clone -b dev https://github.com/RenaGao/streaming_memory_training.git
+cd streaming_memory_training
+export SMT_ROOT=$PWD
 ```
-python 3.10
-torch==2.10.0+cu128  torchvision==0.25.0+cu128  triton==3.6.0
-transformers==5.5.4  accelerate==1.13.0  safetensors==0.7.0
-flash_attn==2.8.3  flash-linear-attention==0.5.2  fla-core==0.5.2
-decord==0.6.0  av==13.1.0  numpy==1.26.3  einops==0.8.0  qwen-vl-utils==0.0.14
+All scripts live in `experiments/ovo_bench/` (the folder name is historical: every job here runs on **LVBench**; OVO-Bench is not used).
+Run every command of §3–§5 from that folder. For Job 3, run `gemma3r.py` (not `gemma3r_new.py`, which is a build fragment).
+
+### 2.3 Python environment (Python 3.10; keep these versions)
+```bash
+pip install torch==2.10.0 torchvision==0.25.0 triton==3.6.0 --index-url https://download.pytorch.org/whl/cu128
+pip install transformers==5.5.4 accelerate==1.13.0 safetensors==0.7.0 numpy==1.26.3 einops==0.8.0 \
+            decord==0.6.0 av==13.1.0 qwen-vl-utils==0.0.14 flash-linear-attention==0.5.2 fla-core==0.5.2
+pip install flash-attn==2.8.3 --no-build-isolation
 ```
-If `flash-linear-attention` cannot be installed, the repo has a copy: `export PYTHONPATH=$SMT_ROOT/experiments/lvu_oracle_ecbench/pylib`.
+- `flash-attn` must match the installed torch / CUDA; a prebuilt wheel for torch 2.10 + cu128 is the easiest route.
+- If `flash-linear-attention` cannot be installed, use the copy in the repository: `export PYTHONPATH=$SMT_ROOT/experiments/lvu_oracle_ecbench/pylib`
+  (otherwise keep `PYTHONPATH` empty).
+- Check: `python -c "import torch, transformers, flash_attn, fla, decord; print(torch.__version__, transformers.__version__, torch.cuda.is_available())"`
+  must print `2.10.0+cu128 5.5.4 True`.
 
-**Code.** This repository, branch `dev` (the commit that contains this file or later).
-**About the folder name:** all scripts are in `experiments/ovo_bench/`, but every job here runs on **LVBench**. The name is left over from the
-project's first experiments; OVO-Bench is not used and does not need to be downloaded.
+### 2.4 Models (Hugging Face)
+| Model | For | Size | Note |
+|---|---|---|---|
+| `Qwen/Qwen3.5-9B` | Jobs 1, 2 | ≈ 19 GB | |
+| `google/gemma-4-E4B-it` | Job 3 | | if the model page asks you to accept a licence, do so with your Hugging Face account first (and pass a token to the download) |
 
-**Models** (Hugging Face): `Qwen/Qwen3.5-9B` (about 19 GB) for jobs A and D;
-`google/gemma-4-E4B-it` for job E only (folder in `GEMMA_MODEL`, §5b). The Qwen scripts load
-them with `attn_implementation='flash_attention_2'` from the folder in `MEMC_MODEL`.
-
-**Videos.** LVBench videos, file names `<youtube id>.mp4`. Needed: `tasks/GPU_HANDOFF_2026-12-23_data/videos_needed_jobs_A_D.txt`
-(85 videos, 47 GB; jobs A and D; it also lists the 5 videos of the former job B, which can be skipped) and, for job E, `videos_needed_all103.txt` (all 103, 58 GB). If you cannot obtain them, comment in
-the issue and Bryan will arrange a copy.
-
-**Data files** (in this repo, `tasks/GPU_HANDOFF_2026-12-23_data/`):
+```bash
+huggingface-cli download Qwen/Qwen3.5-9B --local-dir /path/to/models/Qwen3.5-9B
+huggingface-cli download google/gemma-4-E4B-it --local-dir /path/to/models/gemma-4-E4B-it
 ```
-export SMT_ROOT=/path/to/this/repo
+
+### 2.5 Videos (LVBench)
+- File names are `<youtube id>.mp4`, all in one folder (below: `/path/to/lvbench_videos`).
+- Jobs 1 and 2 need the videos in `tasks/GPU_HANDOFF_2026-12-23_data/videos_needed_jobs_A_D.txt` (85 files, 47 GB; a few in the list
+  are not used, which is harmless). Job 3 needs all 103 in `videos_needed_all103.txt` (58 GB).
+- If you do not have them, say so in the issue before starting: the team will provide a copy.
+- Check that none is missing:
+```bash
+cd $SMT_ROOT/tasks/GPU_HANDOFF_2026-12-23_data
+for f in $(cat videos_needed_all103.txt); do [ -s /path/to/lvbench_videos/$f ] || echo "missing $f"; done    # or videos_needed_jobs_A_D.txt
+```
+
+### 2.6 Question file and seed file
+```bash
 H=$SMT_ROOT/tasks/GPU_HANDOFF_2026-12-23_data
-mkdir -p $SMT_ROOT/experiments/ovo_bench/data
-sed "s#__VIDEO_DIR__#/path/to/lvbench_videos#g" $H/lvb_full_stream.template.jsonl > $SMT_ROOT/experiments/ovo_bench/data/lvb_full_stream.jsonl
-cp $H/r47_seed_index.json $SMT_ROOT/experiments/ovo_bench/r47_seed_index.json
+O=$SMT_ROOT/experiments/ovo_bench
+mkdir -p $O/data
+sed "s#__VIDEO_DIR__#/path/to/lvbench_videos#g" $H/lvb_full_stream.template.jsonl > $O/data/lvb_full_stream.jsonl
+cp $H/r47_seed_index.json $O/r47_seed_index.json
+cp $SMT_ROOT/tasks/T001_data/qsel51.json $O/data/qsel51.json          # Job 3 only: list of its 20-video subset
+grep -c '"video": "/path/to/lvbench_videos/' $O/data/lvb_full_stream.jsonl   # must print 1549
 ```
-Check: `grep -c '"video": "/path/to/lvbench_videos/' $SMT_ROOT/experiments/ovo_bench/data/lvb_full_stream.jsonl` must print 1549,
-and every video path in it that your jobs need must exist. `parts_and_videos.json` lists the videos of each part (for checking only;
-the scripts compute it themselves).
 
-**Environment variables** (every run):
-```
-export SMT_ROOT=/path/to/this/repo
-export MEMC_MODEL=/path/to/Qwen3.5-9B
-export PYTHONPATH=            # empty when flash-linear-attention is installed in the env
+### 2.7 Environment variables (in every shell that runs a job)
+```bash
+export SMT_ROOT=/path/to/streaming_memory_training
+export MEMC_MODEL=/path/to/models/Qwen3.5-9B            # Jobs 1 and 2
+export GEMMA_MODEL=/path/to/models/gemma-4-E4B-it       # Job 3
+export PYTHONPATH=                                       # or the fallback path of §2.3
 export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-export TRITON_CACHE_DIR=/tmp/triton_$$
+export TRITON_CACHE_DIR=/tmp/triton_$$                  # one per process if processes share a node
 cd $SMT_ROOT/experiments/ovo_bench
 ```
-Keep each process's output: `python ... > <logdir>/<name>.out 2>&1`.
+With a scheduler (e.g. SLURM), put these lines and one command of §3–§5 in each job script, one GPU per job.
 
-## 2. Job A — ovo-161, parts 11–31 (Must; part 10 finished on Spartan 2026-12-23)
+## 3. Job 1 — Qwen3.5-9B main comparison (`m161.py`, parts 11–31)
 
-Script `m161.py` (it ran parts 0–7 on Spartan; parts 8–9 ran with `m161k.py`, which gives the same answers plus memory snapshots,
-no longer needed).
-```
+**Smoke** (one short video, 3 questions, ≈ 15 min):
+```bash
 mkdir -p results/r161/logs results/r161_smoke
 python m161.py --smoke 3 --outdir results/r161_smoke/lvb > results/r161_smoke/smoke.out 2>&1; echo "exit $?"
 ```
-Smoke pass = exit 0 and a line `CHECK {... "pass": true ...}` (about 15 min).
-Full run, one process per part, any order, in parallel across GPUs:
+Pass = exit 0 and a line starting `CHECK {` that contains `"pass": true`.
+
+**Full run**, one process per part, P = 11, 12, …, 31 (21 parts, 2–4 videos each; ≈ 1.0 h per part on H100, 1.45 h on A100):
+```bash
+python m161.py --part P --nparts 32 > results/r161/logs/m161_P.out 2>&1
 ```
-python m161.py --part P --nparts 32 > results/r161/logs/m161_P.out 2>&1      # for P in 11 .. 31
-```
-About 1.0 h per part on H100, 1.45 h on A100. A part is done when its log ends with `ALL_DONE161` and exit code 0.
-Return: `results/r161/lvb/` (all `.jsonl`, `.other.jsonl`, `.store.npz`) and `results/r161/logs/`. Not `results/r161/donor/` (temporary).
+A part is done when the process exits 0 and its log ends with `ALL_DONE161`. The first video of each part prints a `CHECK` line; it
+must contain `"pass": true` (otherwise the process exits 3).
 
-## 3. Job B — moved to Spartan (Bryan, 2026-12-24); do not run
+**Outputs to return:** `results/r161/lvb/` (per video: `<video>.jsonl`, `<video>.other.jsonl`, `<video>.store.npz`), `results/r161/logs/`,
+`results/r161_smoke/`. Do not return `results/r161/donor/` (temporary files, deleted automatically).
 
-The cost measurement (ovo-164) runs on Spartan's A100 short queue (`m164_ab.slurm`), one job per model on the same GPU type.
+## 4. Job 2 — Qwen3.5-9B score weighting (`m173.py`, parts 19–39)
 
-## 4. Job D — ovo-173, parts 19–39 (High; run after job A)
-
-```
+**Smoke** (≈ 25 min):
+```bash
 mkdir -p results/r173/logs results/r173_smoke
 python m173.py --smoke 1 --outdir results/r173_smoke/lvb --mode seq > results/r173_smoke/smoke.out 2>&1; echo "exit $?"
 ```
-Smoke pass = exit 0 and `CHECK {... "pass": true ...}` (the smoke also times a batched mode; ignore `BATCH_OK`, the full run uses `seq`).
+Pass = exit 0 and a `CHECK {` line with `"pass": true`. The smoke also times a batched mode and prints `BATCH_OK`: ignore it, the full
+run uses `--mode seq`.
+
+**Full run**, P = 19, 20, …, 39 (21 parts; ≈ 0.65 h per part on H100):
+```bash
+python m173.py --part P --nparts 40 --mode seq > results/r173/logs/m173_P.out 2>&1
 ```
-python m173.py --part P --nparts 40 --mode seq > results/r173/logs/m173_P.out 2>&1      # for P in 19 .. 39
-```
-About 0.65 h per part on H100. Done = log ends with `ALL_DONE173`, exit 0. Return: `results/r173/lvb/` and `results/r173/logs/`.
+Done = exit 0 and the log ends with `ALL_DONE173`. `CHECK_FAILED173` with exit code 3 = a failed check: stop and report.
 
-## 5. Job C — dropped (Bryan, 2026-12-24); do not run
+**Outputs to return:** `results/r173/lvb/`, `results/r173/logs/`, `results/r173_smoke/`.
 
-It was to test on 9B whether scoring a token on arrival ties the current score, as on 2B (ovo-162). Not needed: Qwen3.5 merges two
-frames into one set of visual tokens (`temporal_patch_size` 2), so at 2 fps a 1-s chunk is one frame, and "on arrival" already scores a
-token by the later tokens of its own frame, the shortest later-use range possible. On 2B every range from that up to 16 s ties, so a
-9B rerun of one row cannot change the claim; a 9B check would have to repeat the whole sweep. `m163.py` stays in the repository unused.
+## 5. Job 3 — Gemma 4 E4B two-pass read (`gemma3r.py`)
 
-## 5b. Job E — Gemma 4 E4B, two-pass read (Medium; Yue)
+Each question is answered on two memories (ours and a random one), with a plain read and five variants of a second, re-weighted read.
+`flash_attn`, `triton` and `flash-linear-attention` are not used by this job.
 
-What it tests: the question is read twice; the second read is biased towards the stored seconds the question attended to in the first. It
-adds +1.6 points on Qwen3.5-9B (ovo-175; the read is `bayes_kl_gated` of [PR 14](https://github.com/RenaGao/streaming_memory_training/pull/14)). Does
-it also help on Gemma 4 with the same constants, and more on our store than on a random store? Script `gemma3r.py`; both stores (`ours`, `rand`)
-run in one process per video, and every question is answered on both with these reads:
-
-| Read | What it does |
-|---|---|
-| plain | normal read, the baseline |
-| `raw` | second read biased by the question's own attention |
-| `raw_nogate` | `raw` without the KL gate |
-| `sub` | the attention to the template tokens is projected out first |
-| `sub_ts` | `sub` + timestamp rule = PR 14 as shipped |
-| `other` | bias taken from another question of the same video (control: must not help) |
-
-Code (all in this repository, branch `dev`; `git clone -b dev https://github.com/RenaGao/streaming_memory_training.git` gets everything):
-- [`experiments/ovo_bench/gemma3r.py`](../experiments/ovo_bench/gemma3r.py): runs the experiment on LVBench (the folder name is historical; one file, imports nothing else from the repo)
-- [`experiments/ovo_bench/an_gemma3r.py`](../experiments/ovo_bench/an_gemma3r.py): prints the result tables
-- [`tasks/T001_data/qsel51.json`](T001_data/qsel51.json) and [`lvb_full_stream.template.jsonl`](GPU_HANDOFF_2026-12-23_data/lvb_full_stream.template.jsonl): video list and questions
-
-Extra setup (environment and data as in §1; `flash_attn`, `triton` and `flash-linear-attention` are not used by this job):
-```
-export GEMMA_MODEL=/path/to/gemma-4-E4B-it
-cp $SMT_ROOT/tasks/T001_data/qsel51.json $SMT_ROOT/experiments/ovo_bench/data/      # list of the 20-video subset
+**Smoke** (2 videos, first 300 s, ≈ 10 min):
+```bash
 mkdir -p results/rg3/logs
-```
-Smoke (2 videos, first 300 s, about 10 min):
-```
 python gemma3r.py --part 0 --nparts 10 --maxsec 300 --outdir results/rg3/smoke > results/rg3/logs/smoke.out 2>&1; echo "exit $?"
 ```
-Smoke pass = exit 0, a line `CHECK_READ {... "pass": true}` and `ALL_DONE_GEMMA3R`. Accuracy from the smoke means nothing.
-20-video subset (about 2–3 GPU-h), then the full set (about 12–15 GPU-h); no need to wait for an answer in between:
+Pass = exit 0, a line `CHECK_READ {` with `"pass": true`, and `ALL_DONE_GEMMA3R` at the end. Accuracy printed by the smoke is meaningless.
+
+**20-video subset** (≈ 2–3 GPU-h), P = 0 … 4, then its summary:
+```bash
+python gemma3r.py --part P --nparts 5 --outdir results/rg3/lvb20 > results/rg3/logs/sub_P.out 2>&1
+python an_gemma3r.py results/rg3/lvb20 > results/rg3/logs/an_lvb20.out          # after all 5 parts: needs 20 .jsonl files
 ```
-python gemma3r.py --part P --nparts 5 --outdir results/rg3/lvb20 > results/rg3/logs/sub_P.out 2>&1                    # for P in 0 .. 4
-python an_gemma3r.py results/rg3/lvb20 > results/rg3/logs/an_lvb20.out                                                # 20 .jsonl files
-python gemma3r.py --vset all --part P --nparts 26 --outdir results/rg3/lvb_full > results/rg3/logs/full_P.out 2>&1    # for P in 0 .. 25
-python an_gemma3r.py results/rg3/lvb_full > results/rg3/logs/an_full.out                                              # 103 .jsonl files
+**Full set** (≈ 12–15 GPU-h), P = 0 … 25, then its summary (no need to wait for anyone after the subset):
+```bash
+python gemma3r.py --vset all --part P --nparts 26 --outdir results/rg3/lvb_full > results/rg3/logs/full_P.out 2>&1
+python an_gemma3r.py results/rg3/lvb_full > results/rg3/logs/an_full.out        # after all 26 parts: needs 103 .jsonl files
 ```
-A part is done when its log ends with `ALL_DONE_GEMMA3R` and exit code 0. Exit code 3 = a failed check: stop and comment. Exit code 4
-(`NOT FINISHED`) = some videos of the part have no result, usually out of memory: run the part again on an 80 GB GPU.
-Paste the tables of `an_lvb20.out` and `an_full.out` in the issue. Return: `results/rg3/lvb20/`, `results/rg3/lvb_full/`, `results/rg3/smoke/`
-and `results/rg3/logs/`.
+Done = exit 0 and `ALL_DONE_GEMMA3R` at the end of the log. Exit code 3 = a failed check: stop and report. Exit code 4 (`NOT FINISHED`) =
+some videos of that part have no result, usually out of memory: rerun that part on an 80 GB GPU.
 
-How the result is read (written before any run; full set only, `raw - plain`, mean of the 4 option orders, video-level 95% CI):
-| Outcome | Meaning |
-|---|---|
-| gain on our store, and larger than on the random store (both CIs above 0) | the read transfers and suits our memory: discuss as an add-on, confirm on Video-MME |
-| gain on either store, no clear difference between them | the read transfers, but any baseline can use it: at most a side note |
-| no CI above 0 | no measurable gain on Gemma: do not call the read cross-model |
+**Outputs to return:** `results/rg3/` (smoke, lvb20, lvb_full, logs). Paste the tables printed in `an_lvb20.out` and `an_full.out` into the issue.
 
-## 6. Returning results and reporting
+## 6. Check completeness, then return the results
 
-**Results branch.** Push outputs to the branch `handoff-results-2026-12-23` (create it from `dev`; never merge it into `dev`), under
-`handoff_results/<job>/` with the folder structure kept, e.g. `handoff_results/A/r161/lvb/<video>.jsonl`,
-`handoff_results/A/r161/logs/m161_10.out`, `handoff_results/A/smoke/...`. Outputs are git-ignored (`*.jsonl`, `*.npz`, `*.out`), so add
-them with `git add -f handoff_results/`. Push after each smoke and each finished job; partial pushes during a long job are welcome.
-Expected sizes: A ≈ 20 MB, D ≈ 10 MB, E < 20 MB.
-
-**Issue comment template** (after each smoke and each finished job):
+**Completeness check** (run from `experiments/ovo_bench`; prints one line per job; every `missing` list must be empty):
+```bash
+python - <<'EOF'
+import json, os
+P = json.load(open(os.environ['SMT_ROOT'] + '/tasks/GPU_HANDOFF_2026-12-23_data/parts_and_videos.json'))
+for job, key, folder, parts in (('1', 'A_ovo161', 'results/r161/lvb', range(11, 32)), ('2', 'D_ovo173', 'results/r173/lvb', range(19, 40))):
+    vids = [v for p in parts for v in P[key][str(p)]]
+    print('Job', job, len(vids), 'videos, missing:', [v for v in vids if not os.path.exists(f'{folder}/{v}.jsonl')])
+vids = [l.strip()[:-4] for l in open(os.environ['SMT_ROOT'] + '/tasks/GPU_HANDOFF_2026-12-23_data/videos_needed_all103.txt') if l.strip()]
+print('Job 3', len(vids), 'videos, missing:', [v for v in vids if not os.path.exists(f'results/rg3/lvb_full/{v}.jsonl')])
+EOF
 ```
-Job <A|D|E> — <smoke|full run> — <passed|failed|in progress>
-GPU: <model, memory>; GPU-hours used: <n>
-Parts done: <list> / failed or rerun: <list>
-CHECK line(s): <paste the CHECK line of the smoke or of each part's first video>
+Expected: Job 1 = 65 videos, Job 2 = 59, Job 3 = 103.
+
+**Return through git.** Create the branch `handoff-results-2026-12-23` from `dev` (never merge it into `dev`) and copy outputs into
+`handoff_results/job<N>/`, keeping the folder structure. Outputs are git-ignored, so add them with `-f`:
+```bash
+cd $SMT_ROOT && git checkout -b handoff-results-2026-12-23 origin/dev        # first time; later: git checkout handoff-results-2026-12-23
+mkdir -p handoff_results/job1 && cp -r experiments/ovo_bench/results/r161 experiments/ovo_bench/results/r161_smoke handoff_results/job1/
+rm -rf handoff_results/job1/r161/donor
+git add -f handoff_results/job1 && git commit -m "handoff results: job 1 (<parts done>)" && git push origin handoff-results-2026-12-23
+```
+Job 2: `results/r173`, `results/r173_smoke` → `handoff_results/job2/`. Job 3: `results/rg3` → `handoff_results/job3/`.
+Push after each smoke and each finished job; partial pushes during a long job are welcome. Sizes: Job 1 ≈ 20 MB, Job 2 ≈ 10 MB,
+Job 3 < 20 MB. If you cannot push to this repository, attach a `.tar.gz` of the same folders to the issue or share a download link.
+
+## 7. Reporting in the issue
+
+Post a comment after each smoke, when each full run starts, and when it finishes (or fails):
+```
+Job <1|2|3> — <smoke | full run started | full run finished | failed>
+GPU: <model, memory>; GPU-hours used so far: <n>
+Parts done: <list>; failed or rerun: <list and why>
+CHECK line(s): <paste the smoke's CHECK line; for full runs, confirm every part's CHECK line has "pass": true>
+Completeness check (§6): <output line for this job>
 Pushed: handoff-results-2026-12-23 @ <commit>
-Problems: <none | description + log excerpt>
+Problems: <none | description + the last 20 lines of the log>
 ```
 
-## 7. Bryan's side (not for the executing agent)
-- When job A or D starts, cancel the same parts on Spartan (A: job 37038612 parts 11–31; D: job 36922908 parts 19–39).
-- Copy each finished job from the results branch into the Spartan result folders; Claude checks every file (CHECK lines in the video
-  rows, counts per part) before any analysis, then writes the reports, ledger rows and RUNNING.md updates.
-- Job E: Yue's side copies the results, checks them and writes the report, ledger row and RUNNING.md update.
+## 8. Troubleshooting
+
+| Symptom | What to do |
+|---|---|
+| `torch.OutOfMemoryError` / CUDA out of memory | Rerun the same part on an 80 GB GPU (outputs resume). Job 3 signals this with exit code 4. |
+| Process killed (preemption, time limit, node failure) | Rerun the same command; finished videos are skipped. |
+| Exit code 3, or a `CHECK` line without `"pass": true` | Stop that job and report (§7) with the log; do not rerun past it. |
+| `FileNotFoundError` for a video | Check §2.5 and the path used in §2.6. |
+| `FileNotFoundError` for `data/lvb_full_stream.jsonl`, `r47_seed_index.json` or `data/qsel51.json` | Redo §2.6. |
+| `ImportError` for `fla` / `flash_attn` | Recheck §2.3; for `fla`, the repository fallback via `PYTHONPATH`. |
+| A part finishes in seconds with `ALL_DONE…` | Its videos were already done (resume); check the outputs exist with §6. |
