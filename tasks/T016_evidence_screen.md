@@ -1,6 +1,6 @@
 # T016 — Does the memory keep the questions' evidence seconds, compared with matched seconds and an even spread in time? (T009 log)
 
-Status: **In progress by Bryan (with Claude): step 1 done (ovo-169, report 169); step 2 done (ovo-170, reports/170_2026-12-11_question_reads.md); headroom rule met, T017 to be proposed**  (one of: In progress by <name> · Incomplete · Deleted · Done)
+Status: **Done (ovo-169, ovo-170): follow-up T017 done (ovo-172); 9B accuracy test = T018; issue #18 closed 2026-12-23**  (one of: In progress by <name> · Incomplete · Deleted · Done)
 Priority: **High** · Category (token life cycle): **LC5 stored memory (evidence screen)**
 Stage: **approved by Bryan 2026-12-10 ("please proceed"); step 1 rules below written before the run.** Experiment id: **ovo-169**.
 Proposer: Bryan (with Claude). Step 1: CPU on the T009 log (`results/r166`). Step 2: one GPU pass (≈ 2 GPU-h), run after step 1. Issue: #18.

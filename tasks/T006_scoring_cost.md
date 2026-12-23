@@ -1,6 +1,6 @@
 # T006 — Cost of scoring: time and memory per chunk (2B and 9B)
 
-Status: **In progress by Bryan (with Claude)**  (one of: In progress by <name> · Incomplete · Deleted · Done)
+Status: **In progress by Bryan (with Claude): 2026-12-24: moved from the GPU handoff to Spartan, m164_ab.slurm, 2B 37538236 / 9B 37538237 (gpu-a100-short)**  (one of: In progress by <name> · Incomplete · Deleted · Done)
 Priority: **High** · Category (token life cycle): **evaluation, controls and diagnosis**
 Stage: **approved by Bryan 2026-12-04; script written, not yet smoke-tested.** Experiment id: **ovo-164**. Proposer: Bryan (with Claude).
 Measurement only: no questions, no accuracy claim.

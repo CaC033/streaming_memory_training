@@ -1,6 +1,6 @@
 # T003 — Qwen3.5-9B main-table rows in one job (full LVBench)
 
-Status: **In progress by Bryan (with Claude)**  (one of: In progress by <name> · Incomplete · Deleted · Done)
+Status: **In progress by Bryan (with Claude): 2026-12-24: 38/103 videos done on Spartan (parts 0-10); parts 11-31 = job A of tasks/GPU_HANDOFF_2026-12-23.md**  (one of: In progress by <name> · Incomplete · Deleted · Done)
 Priority: **Must** · Category (token life cycle): **evaluation, controls and diagnosis**
 Stage: **approved by Bryan 2026-12-04; started 2026-12-11 (Bryan: "this is important, we should start asap"): T007 no longer blocks it, DeltaS runs from the team's re-implementation (ovo-156 `DSorig`) and the paper notes that the authors' code is not public (their repository was empty on 2026-12-07); smoke and independent review before the full run.** Experiment id: **ovo-161** (claim it in
 `experiments/RUNNING.md` before submitting). Proposer: Bryan (with Claude). Evaluation only, no training.

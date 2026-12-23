@@ -1,6 +1,6 @@
 # T008 — MLVU, videos of 20 minutes or more, Qwen3.5-2B
 
-Status: **Incomplete (step 1 done 2026-12-07: below the stop line, decision needed)**  (one of: In progress by <name> · Incomplete · Deleted · Done)
+Status: **Deleted 2026-12-23 (Bryan): benchmarks narrowed to LVBench + Video-MME (AGENTS §8, 29760a0); LongVideoBench 2B (ovo-165/165b) to the appendix; issue #10 closed**  (one of: In progress by <name> · Incomplete · Deleted · Done)
 Priority: **High** · Category (token life cycle): **evaluation, controls and diagnosis**
 Stage: **approved by Bryan 2026-12-04; step 1 (data check) not started.** Experiment id: claim at submit time (next free ovo id).
 Proposer: Bryan (with Claude). Evaluation only, no training; MLVU never enters any training data.

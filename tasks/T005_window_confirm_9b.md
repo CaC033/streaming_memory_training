@@ -1,6 +1,6 @@
 # T005 — 9B window confirmation (full LVBench)
 
-Status: **Incomplete (waits for T004)**  (one of: In progress by <name> · Incomplete · Deleted · Done)
+Status: **Deleted 2026-12-24 (Bryan): own-frame scoring is already the shortest later-use range (one 1-s chunk = one merged frame); all ranges tie on 2B (ovo-162); a 9B check would need the full sweep**  (one of: In progress by <name> · Incomplete · Deleted · Done)
 Priority: **High** · Category (token life cycle): **LC3 first-impression window**
 Stage: **approved by Bryan 2026-12-04, conditional on T004 (ovo-162).** Experiment id: **ovo-163**. Proposer: Bryan (with Claude).
 Evaluation only, no training.

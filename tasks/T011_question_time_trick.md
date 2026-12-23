@@ -1,6 +1,6 @@
 # T011 — How much of the memory does a question use? (Rena's coverage bound, on the memory that survives to the question)
 
-Status: **In progress by Bryan (with Claude)**  (one of: In progress by <name> · Incomplete · Deleted · Done)
+Status: **Incomplete (on hold until after the paper deadline, Bryan 2026-12-24): step 1 capture done in ovo-162 (.qatt.npz, 103 videos); analysis needs no GPU**  (one of: In progress by <name> · Incomplete · Deleted · Done)
 Priority: **Medium (step 2: Hold)** · Category (token life cycle): **LC6 question-time read**
 Stage: **step 1 approved by Bryan 2026-12-05 (analysis first); capture added to m162 (T004), analysis script written and tested on
 synthetic files.** Step 2 (a question-time method) only if the rule in §5 says so. No experiment id of its own: rides on ovo-162 (T004).
