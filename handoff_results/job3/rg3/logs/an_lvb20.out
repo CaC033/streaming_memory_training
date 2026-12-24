@@ -1,0 +1,56 @@
+# gemma-3 results/rg3/lvb20: 20 videos, 314 questions; full LVBench: False; first-video checks recorded: 8
+ours: judge layers [(17, 23)]; probe read = plain read 1256/1256; suffix split ok 1256/1256; videos bypassed 0; cr_scale min 1.0
+rand: judge layers [(17, 23)]; probe read = plain read 1256/1256; suffix split ok 1256/1256; videos bypassed 0; cr_scale min 1.0
+
+| read | ours, original | ours, mean of orders | rand, original | rand, mean of orders |
+|---|---|---|---|---|
+| plain | 48.1 | 49.0 | 41.1 | 39.2 |
+| raw | 49.4 | 51.0 | 41.4 | 39.8 |
+| raw_nogate | 46.8 | 48.5 | 44.9 | 43.7 |
+| sub | 49.7 | 50.4 | 43.3 | 40.7 |
+| sub_ts | 49.7 | 50.5 | 43.3 | 41.6 |
+| other | 47.5 | 48.7 | 41.4 | 38.6 |
+
+| store | difference | original order | flips + / - | mean of orders |
+|---|---|---|---|---|
+| ours | raw - plain | +1.3 [-2.2, +4.6] | 16 / 12 | +2.0 [-0.4, +4.4] |
+| ours | raw_nogate - plain | -1.3 [-5.0, +2.5] | 22 / 26 | -0.5 [-3.3, +2.4] |
+| ours | sub - plain | +1.6 [-3.0, +6.2] | 18 / 13 | +1.4 [-0.8, +3.8] |
+| ours | sub_ts - plain | +1.6 [-2.8, +6.0] | 18 / 13 | +1.5 [-0.7, +3.8] |
+| ours | other - plain | -0.6 [-4.4, +3.1] | 14 / 16 | -0.2 [-2.4, +1.8] |
+| ours | sub - raw | +0.3 [-2.3, +2.8] | 8 / 7 | -0.6 [-1.7, +0.6] |
+| ours | raw - raw_nogate | +2.5 [+0.0, +5.3] | 18 / 10 | +2.5 [+1.0, +4.1] |
+| ours | sub - other | +2.2 [-1.3, +5.4] | 22 / 15 | +1.7 [-0.5, +3.8] |
+| rand | raw - plain | +0.3 [-1.8, +2.3] | 5 / 4 | +0.6 [-0.4, +1.8] |
+| rand | raw_nogate - plain | +3.8 [+0.3, +7.3] | 24 / 12 | +4.5 [+1.6, +7.3] |
+| rand | sub - plain | +2.2 [+0.6, +4.1] | 11 / 4 | +1.5 [+0.4, +2.8] |
+| rand | sub_ts - plain | +2.2 [+0.6, +4.1] | 11 / 4 | +2.5 [+1.1, +4.0] |
+| rand | other - plain | +0.3 [-1.4, +1.9] | 3 / 2 | -0.6 [-1.2, +0.0] |
+| rand | sub - raw | +1.9 [+0.3, +3.8] | 9 / 3 | +0.9 [+0.2, +1.5] |
+| rand | raw - raw_nogate | -3.5 [-6.8, -0.3] | 10 / 21 | -3.9 [-6.3, -1.6] |
+| rand | sub - other | +1.9 [-0.3, +4.2] | 11 / 5 | +2.1 [+0.6, +3.7] |
+
+plain read, ours - rand: original +7.0 [+2.1, +12.2], mean of orders +9.8 [+5.3, +14.7]
+
+| read | gain(ours) - gain(rand), original | mean of orders |
+|---|---|---|
+| raw | +1.0 [-2.6, +4.5] | +1.4 [-1.7, +4.3] |
+| raw_nogate | -5.1 [-9.4, -1.0] | -5.0 [-9.1, -0.8] |
+| sub | -0.6 [-6.0, +4.9] | -0.1 [-2.9, +2.7] |
+| sub_ts | -0.6 [-5.8, +4.6] | -1.0 [-3.8, +2.0] |
+| other | -1.0 [-5.0, +2.8] | +0.3 [-1.7, +2.2] |
+
+Rules (raw read, mean of orders): G0 False | G1 False | G2 False
+Reading: SUBSET, decides nothing; look at the checks, the direction and the evidence table
+
+Evidence (offline): attention on the evidence seconds / stored entries there, median over questions (span <= 120 s, original order; 1 = no better than chance)
+| store | layer | raw | sub | raw > 1 | n |
+|---|---|---|---|---|---|
+| ours | 17 | 2.96 | 3.41 | 0.84 | 260 |
+| ours | 23 | 2.01 | 1.95 | 0.83 | 271 |
+| rand | 17 | 2.03 | 2.26 | 0.83 | 277 |
+| rand | 23 | 1.77 | 1.88 | 0.79 | 277 |
+
+Bias strength (logits, original order): ours.raw -1.77..1.78; ours.raw_nogate -2.75..2.76; ours.sub -1.77..1.53; ours.sub_ts -2.15..2.04; ours.other -1.77..1.53; rand.raw -0.23..0.37; rand.raw_nogate -1.38..2.11; rand.sub -0.44..0.56; rand.sub_ts -1.10..1.51; rand.other -0.44..0.56
+
+GPU time (per-video totals): 2.22 h; peak 21.6 GB; GPUs ['NVIDIA A100-SXM4-80GB', 'NVIDIA H20', 'NVIDIA L20']; jobs ['482729130', '482729649', '482961720', '483119641', '483138638', '483166476', '483254231', '483282200']

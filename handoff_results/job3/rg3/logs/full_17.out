@@ -1,0 +1,6 @@
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  61%|██████    | 1269/2076 [00:00<00:00, 12689.07it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 12849.50it/s]
+layers 42 own_g [5, 11, 17, 23] readers {5: [5], 11: [11], 17: [17], 23: [23, 29, 35, 41]} n own_s 20 SW 512 NH 8 PAD 0 LET [236776, 236799, 236780, 236796, 236788] PRE [2, 105, 2364, 107]
+P0 4 hide sets {'h5': [5], 'h11': [11], 'h17': [17], 'h23': [23, 29, 35, 41], 'h23self': [23], 'hlate': [29, 35, 41], 'hall': [5, 11, 17, 23, 29, 35, 41]}
+bench lvbench videos 4 questions 50 gpu NVIDIA H20 M 8192 streams ['ours', 'rand']
+ALL_DONE_GEMMA3R
+[W1224 07:54:34.298425643 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
