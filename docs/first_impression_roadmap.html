@@ -327,8 +327,8 @@ const R=[
  ['Question reads only the windows covering 90% of its attention','LC6',T('T011','hold: step 2'),'—','—','—'],
  ['g','Qwen3.5-9B'],
  ['Full KV: every token kept','reference',v('59.6%','1,533 q','ovo-03, older pipeline'),no('needs 2 GPUs per long video'),no('2B shows the pattern'),no('as left')],
- ['Later-Use Memory, X = current','LC3 (current)',v('874','56.4%','ovo-70; rerun in T003'),no('MLVU runs on 2B first'),no('2B shows the pattern'),no('as left')],
- ['Random / newest only / DeltaS / another video, current layout','controls',T('T003','older store: DeltaS 47.8%, newest 38.3%'),no('2B first'),no('as left'),no('as left')],
+ ['Later-Use Memory, X = current','LC3 (current)',v('874','56.4%','ovo-70; rerun in T003'),no('MLVU runs on 2B first'),v('1,986','73.6%','ovo-171'),no('as left')],
+ ['Random / newest only / DeltaS / another video, current layout','controls',T('T003','older store: DeltaS 47.8%, newest 38.3%'),no('2B first'),v('1,928 / 1,754','71.4 / 65.0%','ovo-171: Random / newest only'),no('as left')],
  ['Best X from T004 / T009b, with own chunk only','LC3',T('T005'),no('2B first'),no('as left'),no('as left')]
 ];
 document.getElementById('res').innerHTML=R.map(r=>r[0]==='g'?`<tr class="grp"><td colspan="6">${r[1]}</td></tr>`:`<tr>${r.map((c,i)=>`<td${i>1?' class="num-ok"':''}>${c}</td>`).join('')}</tr>`).join('');
