@@ -25,5 +25,5 @@ Full set only, `raw - plain`, mean of the 4 option orders, 95% video-level CI.
 | gain on our store, and larger than on the random store (both CIs above 0) | the read transfers and suits our memory: discuss as an add-on, confirm on Video-MME |
 | gain on either store, no clear difference between them | the read transfers, but any baseline can use it: at most a side note |
 | no CI above 0 | no measurable gain on Gemma: do not call the read cross-model |
-Context: on Qwen3.5-9B the read adds +1.6 points (ovo-175). Reads: plain, raw, raw_nogate, sub, sub_ts (PR #14 as shipped), other (control).
-Code reviewed in `experiments/ovo_bench/reviews/gemma3r_review.md`; not yet run on a GPU.
+Context: on Qwen3.5-9B the read adds +1.6 points on our store (ovo-175) and +1.6 on a random store (ovo-177), so there it is a generic read. Reads: plain, raw, raw_nogate, sub, sub_ts (PR #14 as shipped), other (control).
+Code reviewed in `experiments/ovo_bench/reviews/gemma3r_review.md`; smoke passed on Spartan 2026-12-23 (job 37512147, L40S, 2.5 min, peak 20.3 GB).
