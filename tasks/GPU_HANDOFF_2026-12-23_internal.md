@@ -3,14 +3,14 @@
 ## Job mapping
 | Runbook | Internal | Experiment | Parts | Owner of records |
 |---|---|---|---|---|
-| Job 1 | job A | ovo-161 / T003, 9B main table | 11–31 of 32 (65 videos) | Bryan |
-| Job 2 | job D | ovo-173 / T018, salience-weighted votes on 9B | 19–39 of 40 (59 videos) | Bryan |
+| Job 1 | job A | ovo-161 / T003, 9B main table | 12–31 of 32 (62 videos; part 11 runs on Spartan 2026-12-24) | Bryan |
+| Job 2 | job D | ovo-173 / T018, salience-weighted votes on 9B | 23–39 of 40 (47 videos; parts 19–22 finished on Spartan 2026-12-24) | Bryan |
 | Job 3 | job E | gemma-3 (rg3), PR #14 two-pass read on Gemma 4 E4B | 20-video subset, then 103 | Yue |
 | – | job B | ovo-164 / T006, cost per chunk | runs on Spartan: 2B 37538236, 9B 37538237 (`m164_ab.slurm`) | Bryan |
 | – | job C | ovo-163 / T005 | dropped 2026-12-24 (#9) | – |
 
 ## Coordination
-- When Job 1 starts: cancel Spartan 37038612 (m161k, parts 11–31). When Job 2 starts: cancel Spartan 36922908 (m173, parts 19–39);
+- When Job 1 starts: cancel Spartan 37038612 (m161k, parts 12–31; part 11 running there). When Job 2 starts: cancel Spartan 36922908 (m173, parts 23–39);
   if the collaborator cannot take Job 2, Spartan's copy stays as the fallback.
 - Tracking issue: #20 (created 2026-12-24). Still to confirm with the collaborator: CPU RAM 120 GB per process, video copy, repository
   write access, Gemma licence.

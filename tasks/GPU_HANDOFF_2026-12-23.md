@@ -24,8 +24,8 @@ with a human operator. Everything needed is in this repository (branch `dev`), e
 
 | Job | Model | What it runs | Priority | GPU-hours (est.) | Videos |
 |---|---|---|---|---|---|
-| **1** | Qwen3.5-9B | Main comparison: our memory vs random / recent / DeltaS memories, another video's memory, question only (`m161.py`, parts 11–31 of 32) | **Highest** | ~21 on H100, ~29 on A100 | 65 |
-| **2** | Qwen3.5-9B | Five ways of weighting the memory score (`m173.py`, parts 19–39 of 40) | High | ~14 on H100, ~25 on A100 | 59 |
+| **1** | Qwen3.5-9B | Main comparison: our memory vs random / recent / DeltaS memories, another video's memory, question only (`m161.py`, parts 12–31 of 32) | **Highest** | ~20 on H100, ~28 on A100 | 62 |
+| **2** | Qwen3.5-9B | Five ways of weighting the memory score (`m173.py`, parts 23–39 of 40) | High | ~11 on H100, ~20 on A100 | 47 |
 | **3** | Gemma 4 E4B | Two-pass question read on two memories (`gemma3r.py`; 20-video subset, then all 103 videos) | Medium | ~15–18 | 103 |
 
 Run them in this order when GPUs are scarce (1, then 2, then 3); with enough GPUs they can run in parallel. If you can only do part of
@@ -110,7 +110,7 @@ cd $SMT_ROOT/experiments/ovo_bench
 ```
 With a scheduler (e.g. SLURM), put these lines and one command of §3–§5 in each job script, one GPU per job.
 
-## 3. Job 1 — Qwen3.5-9B main comparison (`m161.py`, parts 11–31)
+## 3. Job 1 — Qwen3.5-9B main comparison (`m161.py`, parts 12–31)
 
 **Smoke** (one short video, 3 questions, ≈ 15 min):
 ```bash
@@ -119,7 +119,7 @@ python m161.py --smoke 3 --outdir results/r161_smoke/lvb > results/r161_smoke/sm
 ```
 Pass = exit 0 and a line starting `CHECK {` that contains `"pass": true`.
 
-**Full run**, one process per part, P = 11, 12, …, 31 (21 parts, 2–4 videos each; ≈ 1.0 h per part on H100, 1.45 h on A100):
+**Full run**, one process per part, P = 12, 13, …, 31 (20 parts, 2–4 videos each; ≈ 1.0 h per part on H100, 1.45 h on A100):
 ```bash
 python m161.py --part P --nparts 32 > results/r161/logs/m161_P.out 2>&1
 ```
@@ -129,7 +129,7 @@ must contain `"pass": true` (otherwise the process exits 3).
 **Outputs to return:** `results/r161/lvb/` (per video: `<video>.jsonl`, `<video>.other.jsonl`, `<video>.store.npz`), `results/r161/logs/`,
 `results/r161_smoke/`. Do not return `results/r161/donor/` (temporary files, deleted automatically).
 
-## 4. Job 2 — Qwen3.5-9B score weighting (`m173.py`, parts 19–39)
+## 4. Job 2 — Qwen3.5-9B score weighting (`m173.py`, parts 23–39)
 
 **Smoke** (≈ 25 min):
 ```bash
@@ -139,7 +139,7 @@ python m173.py --smoke 1 --outdir results/r173_smoke/lvb --mode seq > results/r1
 Pass = exit 0 and a `CHECK {` line with `"pass": true`. The smoke also times a batched mode and prints `BATCH_OK`: ignore it, the full
 run uses `--mode seq`.
 
-**Full run**, P = 19, 20, …, 39 (21 parts; ≈ 0.65 h per part on H100):
+**Full run**, P = 23, 24, …, 39 (17 parts; ≈ 0.65 h per part on H100):
 ```bash
 python m173.py --part P --nparts 40 --mode seq > results/r173/logs/m173_P.out 2>&1
 ```
@@ -181,14 +181,14 @@ some videos of that part have no result, usually out of memory: rerun that part 
 python - <<'EOF'
 import json, os
 P = json.load(open(os.environ['SMT_ROOT'] + '/tasks/GPU_HANDOFF_2026-12-23_data/parts_and_videos.json'))
-for job, key, folder, parts in (('1', 'A_ovo161', 'results/r161/lvb', range(11, 32)), ('2', 'D_ovo173', 'results/r173/lvb', range(19, 40))):
+for job, key, folder, parts in (('1', 'A_ovo161', 'results/r161/lvb', range(12, 32)), ('2', 'D_ovo173', 'results/r173/lvb', range(23, 40))):
     vids = [v for p in parts for v in P[key][str(p)]]
     print('Job', job, len(vids), 'videos, missing:', [v for v in vids if not os.path.exists(f'{folder}/{v}.jsonl')])
 vids = [l.split()[0][:-4] for l in open(os.environ['SMT_ROOT'] + '/tasks/GPU_HANDOFF_2026-12-23_data/videos_needed_all103.txt') if l.strip()]
 print('Job 3', len(vids), 'videos, missing:', [v for v in vids if not os.path.exists(f'results/rg3/lvb_full/{v}.jsonl')])
 EOF
 ```
-Expected: Job 1 = 65 videos, Job 2 = 59, Job 3 = 103.
+Expected: Job 1 = 62 videos, Job 2 = 47, Job 3 = 103.
 
 **Return through git.** Create the branch `handoff-results-2026-12-23` from `dev` (never merge it into `dev`) and copy outputs into
 `handoff_results/job<N>/`, keeping the folder structure. Outputs are git-ignored, so add them with `-f`:
